@@ -1,16 +1,29 @@
-# Local Postgres for development and the end-to-end test.
-#   npm run db:start    start it and apply migrations
-#   npm run db:stop     stop it (data is kept)
-#   npm run db:reset    wipe it and start fresh
 services:
+  app:
+    build:
+      context: .
+      network: host
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      STORAGE_DRIVER: local
+      STORAGE_LOCAL_DIR: /app/.data/storage
+    ports:
+      - "127.0.0.1:8888:3000"
+    volumes:
+      - signudoc-storage:/app/.data/storage
+    depends_on:
+      db:
+        condition: service_healthy
+
   db:
     image: postgres:17
+    restart: unless-stopped
     environment:
       POSTGRES_USER: signudoc
-      POSTGRES_PASSWORD: signudoc
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: signudoc
-    ports:
-      - "127.0.0.1:5432:5432"
     volumes:
       - signudoc-db:/var/lib/postgresql/data
     healthcheck:
@@ -21,3 +34,4 @@ services:
 
 volumes:
   signudoc-db:
+  signudoc-storage:
