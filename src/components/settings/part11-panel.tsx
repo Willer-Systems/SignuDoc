@@ -1,4 +1,9 @@
 "use client";
+import { messages as residualMessages } from "@/lib/i18n";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useState } from "react";
 
@@ -44,25 +49,9 @@ export function Part11Panel({ initialEnabled }: { initialEnabled: boolean }) {
   return (
     <div className="space-y-5 border-t border-(--border) pt-8" id="part11">
       <div className="space-y-2">
-        <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-          FDA 21 CFR Part 11 mode
-        </h3>
-        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-          For regulated records. While it is on, envelopes are sent only to
-          people with an account here whose identity an administrator has
-          confirmed under People. Each signer gives their email address and
-          password to open the document and again to sign, and confirms what the
-          signature means, which is printed beside it with their name and the
-          time. Five wrong passwords lock the account for signing and email the
-          administrators. Finished envelopes are never deleted by the retention
-          period or a data request, and a void needs a reason.
-        </p>
-        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-          Turning it on does not by itself make this site compliant. Your
-          organization still validates the system, writes and follows its own
-          procedures, trains its people and certifies its electronic signatures
-          to the FDA.
-        </p>
+        <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsSettingsPart11Panel.fda21CfrPart11Mode}</h3>
+        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsPart11Panel.forRegulatedRecordsWhileItIs}</p>
+        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsPart11Panel.turningItOnDoesNotBy}</p>
       </div>
 
       {error ? (
@@ -73,7 +62,7 @@ export function Part11Panel({ initialEnabled }: { initialEnabled: boolean }) {
 
       <div className="flex flex-wrap items-center gap-3">
         <span className={`pill ${enabled ? "pill-success" : "pill-neutral"}`}>
-          {enabled ? "On" : "Off"}
+          {enabled ? residualMessages.residualUi.src_components_settings_part11_panel.m4f6e : residualMessages.residualUi.src_components_settings_part11_panel.m4f6666}
         </span>
         <button
           className={enabled ? "btn-quiet btn-quiet-danger" : "btn-quiet"}
@@ -82,10 +71,10 @@ export function Part11Panel({ initialEnabled }: { initialEnabled: boolean }) {
           type="button"
         >
           {isSaving
-            ? "Saving..."
+            ? residualMessages.residualUi.src_components_settings_part11_panel.m536176696e672e2e2e
             : enabled
-              ? "Turn off Part 11 mode"
-              : "Turn on Part 11 mode"}
+              ? residualMessages.residualUi.src_components_settings_part11_panel.m5475726e206f66662050617274203131206d6f6465
+              : residualMessages.residualUi.src_components_settings_part11_panel.m5475726e206f6e2050617274203131206d6f6465}
         </button>
       </div>
     </div>

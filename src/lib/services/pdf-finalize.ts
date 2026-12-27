@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../i18n/index.ts";
 import { randomUUID } from "node:crypto";
 
 import { PDFDocument, type PDFImage, type PDFPage, rgb } from "pdf-lib";
@@ -1906,7 +1907,7 @@ function buildAuditLines(input: {
 
   if (approvers.length > 0) {
     pushParagraph(
-      "Approvers reviewed the document and approved or rejected it. They placed no signature and nothing of theirs is stamped on the document.",
+      localizedMessages.extracted.libServicesPdfFinalize.approversReviewedTheDocumentAndApproved,
       input.fonts.regular,
       bodyFontSize,
     );
@@ -1918,7 +1919,7 @@ function buildAuditLines(input: {
   // below says so.
   if (hasSharedSigningStep(input.signers)) {
     pushParagraph(
-      "Signers with the same number were asked to sign at the same time. Each number started once everyone with the number before it had signed.",
+      localizedMessages.extracted.libServicesPdfFinalize.signersWithTheSameNumberWere,
       input.fonts.regular,
       bodyFontSize,
     );
@@ -1949,7 +1950,7 @@ function buildAuditLines(input: {
   );
 
   if (decided.length > 0) {
-    pushParagraph("Approvals", input.fonts.bold, sectionFontSize, {
+    pushParagraph(localizedMessages.extracted.libServicesPdfFinalize.approvals, input.fonts.bold, sectionFontSize, {
       gapAfter: 4,
       gapBefore: 10,
     });
@@ -1972,12 +1973,12 @@ function buildAuditLines(input: {
   }
 
   if (input.copyRecipients && input.copyRecipients.length > 0) {
-    pushParagraph("Copy recipients", input.fonts.bold, sectionFontSize, {
+    pushParagraph(localizedMessages.extracted.libServicesPdfFinalize.copyRecipients, input.fonts.bold, sectionFontSize, {
       gapAfter: 4,
       gapBefore: 10,
     });
     pushParagraph(
-      "Sent a copy of the finished document. They did not sign it.",
+      localizedMessages.extracted.libServicesPdfFinalize.sentACopyOfTheFinished,
       input.fonts.regular,
       bodyFontSize,
     );
@@ -1993,7 +1994,7 @@ function buildAuditLines(input: {
     }
   }
 
-  pushParagraph("Audit events", input.fonts.bold, sectionFontSize, {
+  pushParagraph(localizedMessages.extracted.libServicesPdfFinalize.auditEvents, input.fonts.bold, sectionFontSize, {
     gapAfter: 4,
     gapBefore: 10,
   });
@@ -2014,12 +2015,12 @@ function buildAuditLines(input: {
     }
   }
 
-  pushParagraph("How to check this record", input.fonts.bold, sectionFontSize, {
+  pushParagraph(localizedMessages.extracted.libServicesPdfFinalize.howToCheckThisRecord, input.fonts.bold, sectionFontSize, {
     gapAfter: 4,
     gapBefore: 10,
   });
   pushParagraph(
-    "The signed document and this certificate are each sealed with a digital signature. A PDF reader shows the seal as valid only if the file has not changed since it was sealed. The SHA-256 values above can also be checked on this site's Verify page.",
+    localizedMessages.extracted.libServicesPdfFinalize.theSignedDocumentAndThisCertificate,
     input.fonts.regular,
     bodyFontSize,
   );

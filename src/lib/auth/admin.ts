@@ -1,3 +1,5 @@
+import { messages } from "../i18n/index.ts";
+
 import { NextResponse } from "next/server";
 
 import { getDb, queryOne, type DbExecutor } from "../db/connection.ts";
@@ -40,7 +42,7 @@ export async function requireAdminSession(request: Request) {
 
   if (!(await isAdminUser(sessionResult.user.id))) {
     return NextResponse.json(
-      { error: "Only an administrator can do this." },
+      { error: messages.auth.serverSecurity.administratorOnly },
       { status: 403 },
     );
   }

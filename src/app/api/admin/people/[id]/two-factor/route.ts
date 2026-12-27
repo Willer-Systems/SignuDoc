@@ -1,3 +1,5 @@
+import { messages } from "@/lib/i18n";
+
 import { NextResponse } from "next/server";
 
 import { requireAdminSession } from "@/lib/auth/admin";
@@ -59,7 +61,7 @@ export async function DELETE(request: Request, context: PersonRouteContext) {
     return NextResponse.json(
       {
         error:
-          "Turn off your own two-step sign-in under Settings, Two-step sign-in.",
+          messages.auth.serverSecurity.disableOwnTwoFactor,
       },
       { headers: noStore, status: 409 },
     );
@@ -89,7 +91,7 @@ export async function DELETE(request: Request, context: PersonRouteContext) {
     });
 
     return NextResponse.json(
-      { error: "That change could not be saved." },
+      { error: messages.auth.serverSecurity.changeNotSaved },
       { headers: noStore, status: 500 },
     );
   }

@@ -11,6 +11,7 @@ import {
 import { SsoButton, type SsoOption } from "@/components/auth/sso-button";
 import { FieldShell, ShellButton } from "@/components/shared/form-shell";
 import { authClient } from "@/lib/auth/client";
+import { messages } from "@/lib/i18n";
 import {
   describePasswordRefusal,
   newPasswordLengthError,
@@ -18,11 +19,11 @@ import {
 } from "@/lib/password-messages";
 import { signUpSchema } from "@/lib/schemas/auth";
 
-const defaultSuccessMessage = "Check your email to verify your sender account.";
+const defaultSuccessMessage = messages.auth.signup.success;
 // With no email provider connected, the verification email cannot be sent.
 // Logging in sends it again, so that works once email is set up.
 const SIGNUP_EMAIL_NOT_CONNECTED_MESSAGE =
-  "Your account is created, but this site can't send email yet, so the email that verifies your address couldn't be sent. Ask an administrator to finish email setup in Settings, Organization. Once it's set up, log in and the verification email will be sent.";
+  messages.auth.signup.emailNotConnected;
 
 type AuthErrorLike = {
   code?: string;
@@ -123,9 +124,9 @@ function SignupFormCard({
     <section className="panel w-full max-w-[460px] p-8 sm:p-10">
       <div className="space-y-7">
         <div className="space-y-2">
-          <p className="section-eyebrow">Create account</p>
+          <p className="section-eyebrow">{messages.auth.signup.createAccount}</p>
           <h1 className="text-[clamp(1.875rem,4.5vw,2.375rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-(--fg)">
-            Create your account
+            {messages.auth.signup.createYourAccount}
           </h1>
           {signupRule ? (
             <p className="pt-1 text-sm leading-6 text-muted-foreground">
@@ -156,7 +157,7 @@ function SignupFormCard({
 
         {sso && passwordSignIn ? (
           <p className="text-center text-xs font-semibold uppercase tracking-[0.12em] text-(--secondary)">
-            or
+            {messages.auth.login.or}
           </p>
         ) : null}
 
@@ -166,7 +167,7 @@ function SignupFormCard({
               autoComplete="name"
               disabled={formLocked}
               error={errors.fullName}
-              label="Full name"
+              label={messages.auth.signup.fullName}
               name="signup-full-name"
               onChange={onFullNameChange}
               placeholder="Jane Smith"
@@ -177,7 +178,7 @@ function SignupFormCard({
               autoComplete="email"
               disabled={formLocked}
               error={errors.email}
-              label="Email"
+              label={messages.auth.login.email}
               name="signup-email"
               onChange={onEmailChange}
               placeholder="jane@acmecorp.com"
@@ -189,11 +190,11 @@ function SignupFormCard({
               autoComplete="new-password"
               disabled={formLocked}
               error={errors.password}
-              helper="Must be at least 15 characters"
-              label="Password"
+              helper={messages.auth.passwordReset.passwordHelper}
+              label={messages.auth.login.password}
               name="signup-password"
               onChange={onPasswordChange}
-              placeholder="Enter a password"
+              placeholder={messages.auth.signup.enterPassword}
               readOnly={formLocked}
               type="password"
               value={values.password}
@@ -202,7 +203,7 @@ function SignupFormCard({
             {showSuccess ? (
               <div className="flex flex-col gap-3">
                 <ShellButton className="w-full" href="/login" variant="primary">
-                  Go to log in
+                  {messages.auth.signup.goToLogin}
                 </ShellButton>
                 {onResendVerification ? (
                   <ShellButton
@@ -214,8 +215,8 @@ function SignupFormCard({
                     variant="secondary"
                   >
                     {isResendingVerification
-                      ? "Sending..."
-                      : "Resend verification email"}
+                      ? messages.auth.login.sending
+                      : messages.auth.login.resendVerification}
                   </ShellButton>
                 ) : null}
               </div>
@@ -227,19 +228,19 @@ function SignupFormCard({
                 type="submit"
                 variant="primary"
               >
-                {isSubmitting ? "Creating account..." : "Sign up"}
+                {isSubmitting ? messages.auth.signup.creatingAccount : messages.auth.navigation.signUp}
               </ShellButton>
             )}
           </form>
         ) : null}
 
         <div className="border-t border-(--border) pt-5 text-sm text-(--secondary)">
-          Already have an account?{" "}
+          {messages.auth.signup.alreadyHaveAccount}{" "}
           <Link
             className="font-bold text-(--accent-ink) underline-offset-4 hover:underline"
             href="/login"
           >
-            Log in
+            {messages.auth.navigation.logIn}
           </Link>
         </div>
       </div>
@@ -273,18 +274,16 @@ function SignupClosedCard() {
     <section className="panel w-full max-w-[460px] p-8 sm:p-10">
       <div className="space-y-7">
         <div className="space-y-2">
-          <p className="section-eyebrow">Create account</p>
+          <p className="section-eyebrow">{messages.auth.signup.createAccount}</p>
           <h1 className="text-[clamp(1.875rem,4.5vw,2.375rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-(--fg)">
-            Sign-up is closed
+            {messages.auth.signup.closedTitle}
           </h1>
           <p className="pt-1 text-sm leading-6 text-muted-foreground">
-            New accounts are not being accepted on this site. If you were sent a
-            document to sign, use the link in that email. You do not need an
-            account.
+            {messages.auth.signup.closedDescription}
           </p>
         </div>
         <ShellButton className="w-full" href="/login" variant="primary">
-          Go to log in
+          {messages.auth.signup.goToLogin}
         </ShellButton>
       </div>
     </section>
@@ -353,13 +352,13 @@ function LiveSignupShell({
       });
 
       if (!response.ok) {
-        setBannerMessage("We couldn't resend the verification email.");
+        setBannerMessage(messages.auth.login.verificationResendFailed);
         return;
       }
 
-      setSuccessMessage("Verification email sent. Check your inbox.");
+      setSuccessMessage(messages.auth.login.verificationSent);
     } catch {
-      setBannerMessage("We couldn't resend the verification email.");
+      setBannerMessage(messages.auth.login.verificationResendFailed);
     } finally {
       setIsResendingVerification(false);
     }
@@ -387,11 +386,11 @@ function LiveSignupShell({
         const field = issue.path[0];
 
         if (field === "email") {
-          nextErrors.email = "Enter a valid email address";
+          nextErrors.email = messages.auth.login.invalidEmail;
         }
 
         if (field === "fullName") {
-          nextErrors.fullName = "Enter your full name";
+          nextErrors.fullName = messages.auth.signup.fullNameRequired;
         }
 
         if (field === "password") {
@@ -428,21 +427,21 @@ function LiveSignupShell({
 
       if (SIGNUP_RULE_ERROR_CODES.has(result.error.code ?? "")) {
         setBannerMessage(
-          result.error.message ?? "New accounts are not being accepted.",
+          result.error.message ?? messages.auth.signup.signupNotAccepted,
         );
       } else if (
         normalizedErrorMessage.includes("user already exists") ||
         normalizedErrorMessage.includes("use another email")
       ) {
         setErrors({
-          email: "This email is already registered",
+          email: messages.auth.signup.emailAlreadyRegistered,
         });
       } else if (describePasswordRefusal(result.error)) {
         setErrors({
           password: describePasswordRefusal(result.error)!,
         });
       } else {
-        setBannerMessage("Something went wrong. Please try again.");
+        setBannerMessage(messages.auth.login.unexpectedError);
       }
 
       setIsSubmitting(false);

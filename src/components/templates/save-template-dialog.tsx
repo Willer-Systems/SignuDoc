@@ -1,4 +1,9 @@
 "use client";
+import { messages as residualMessages } from "@/lib/i18n";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useId, useState, type FormEvent } from "react";
 
@@ -110,22 +115,16 @@ export function SaveTemplateDialog({
       <DialogContent className="max-w-lg sm:p-8" showCloseButton={false}>
         <form className="space-y-5" onSubmit={handleSubmit}>
           <DialogHeader className="space-y-3">
-            <DialogTitle>Save as a template</DialogTitle>
+            <DialogTitle>{localizedMessages.extracted.componentsTemplatesSaveTemplateDialog.saveAsATemplate}</DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-2 text-sm leading-6 text-(--secondary)">
-                <p>
-                  A template keeps this document, where its fields are and the
-                  order people sign in. It does not keep anyone&apos;s name or
-                  email address, or anything that was filled in.
-                </p>
+                <p>{localizedMessages.extracted.componentsTemplatesSaveTemplateDialog.aTemplateKeepsThisDocumentWhere}</p>
               </div>
             </DialogDescription>
           </DialogHeader>
 
           <label className="grid gap-1.5" htmlFor={`${formId}-name`}>
-            <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Template name
-            </span>
+            <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsTemplatesSaveTemplateDialog.templateName}</span>
             <input
               autoFocus
               className="field-input"
@@ -142,21 +141,15 @@ export function SaveTemplateDialog({
           </label>
 
           <fieldset className="grid gap-3">
-            <legend className="text-[0.9375rem] font-extrabold text-(--fg)">
-              Who signs
-            </legend>
-            <p className="text-[0.8125rem] leading-5 text-(--secondary)">
-              Name each place in the signing order, such as Client or Landlord.
-              You say who that is each time you use the template.
-            </p>
+            <legend className="text-[0.9375rem] font-extrabold text-(--fg)">{localizedMessages.extracted.componentsTemplatesSaveTemplateDialog.whoSigns}</legend>
+            <p className="text-[0.8125rem] leading-5 text-(--secondary)">{localizedMessages.extracted.componentsTemplatesSaveTemplateDialog.nameEachPlaceInTheSigning}</p>
             {signers.map((signer, index) => (
               <label
                 className="well grid gap-1.5 px-4 py-3"
                 htmlFor={`${formId}-role-${String(index)}`}
                 key={signer.id}
               >
-                <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                  Signer {index + 1}, here {signer.name}
+                <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsTemplatesSaveTemplateDialog.signer}{index + 1}{localizedMessages.extracted.componentsTemplatesSaveTemplateDialog.here}{signer.name}
                 </span>
                 <input
                   className="field-input"
@@ -175,16 +168,12 @@ export function SaveTemplateDialog({
                   value={roleNames[index] ?? ""}
                 />
                 {signer.role === "approver" ? (
-                  <span className="text-xs text-(--tertiary)">
-                    Approves or rejects, with no fields.
-                  </span>
+                  <span className="text-xs text-(--tertiary)">{localizedMessages.extracted.componentsTemplatesSaveTemplateDialog.approvesOrRejectsWithNoFields}</span>
                 ) : null}
               </label>
             ))}
             {hasRepeatedRoleName ? (
-              <p className="text-xs font-semibold text-(--danger)" role="alert">
-                Give each signer a different name.
-              </p>
+              <p className="text-xs font-semibold text-(--danger)" role="alert">{localizedMessages.extracted.componentsTemplatesSaveTemplateDialog.giveEachSignerADifferentName}</p>
             ) : null}
           </fieldset>
 
@@ -198,13 +187,7 @@ export function SaveTemplateDialog({
                 onChange={(event) => setSharedWithTeams(event.target.checked)}
                 type="checkbox"
               />
-              <span>
-                Share with my teams
-                <span className="block text-xs text-(--tertiary)">
-                  People on your teams can use it, and administrators can see
-                  it. Only you can change its sharing; you and administrators
-                  can delete it.
-                </span>
+              <span>{localizedMessages.extracted.componentsTemplatesSaveTemplateDialog.shareWithMyTeams}<span className="block text-xs text-(--tertiary)">{localizedMessages.extracted.componentsTemplatesSaveTemplateDialog.peopleOnYourTeamsCanUse}</span>
               </span>
             </label>
           ) : null}
@@ -220,11 +203,9 @@ export function SaveTemplateDialog({
               disabled={isSaving}
               onClick={onCancel}
               variant="secondary"
-            >
-              Cancel
-            </ShellButton>
+            >{localizedMessages.extracted.componentsTemplatesSaveTemplateDialog.cancel}</ShellButton>
             <ShellButton disabled={!canSave} loading={isSaving} type="submit">
-              {isSaving ? "Saving..." : "Save template"}
+              {isSaving ? residualMessages.residualUi.src_components_templates_save_template_dialog.m536176696e672e2e2e : residualMessages.residualUi.src_components_templates_save_template_dialog.m536176652074656d706c617465}
             </ShellButton>
           </div>
         </form>

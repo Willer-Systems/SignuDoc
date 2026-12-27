@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireVerifiedSenderSession } from "@/lib/auth/route-session";
@@ -66,7 +67,7 @@ export async function DELETE(request: Request, context: TemplateRouteContext) {
     });
 
     return NextResponse.json(
-      { error: "Unable to delete this template." },
+      { error: localizedMessages.extracted.appApiTemplatesIdRoute.unableToDeleteThisTemplate },
       { status: 500 },
     );
   }
@@ -117,7 +118,7 @@ export async function PATCH(request: Request, context: TemplateRouteContext) {
   } catch (error) {
     if (error instanceof ZodError) {
       return NextResponse.json(
-        { error: "Say whether to share the template." },
+        { error: localizedMessages.extracted.appApiTemplatesIdRoute.sayWhetherToShareTheTemplate },
         { status: 400 },
       );
     }
@@ -138,7 +139,7 @@ export async function PATCH(request: Request, context: TemplateRouteContext) {
     });
 
     return NextResponse.json(
-      { error: "Unable to change this template's sharing." },
+      { error: localizedMessages.extracted.appApiTemplatesIdRoute.unableToChangeThisTemplateS },
       { status: 500 },
     );
   }

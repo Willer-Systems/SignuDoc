@@ -1,4 +1,11 @@
 "use client";
+import { messages as coverageMessages } from "../../lib/i18n/index.ts";
+
+import { messages as residualMessages } from "@/lib/i18n";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useState, type FormEvent } from "react";
 
@@ -102,14 +109,14 @@ export function UseTemplateShell({
   if (!template) {
     return (
       <div className="space-y-5">
-        <PageHeader title="Use a template" />
+        <PageHeader title={localizedMessages.extracted.componentsTemplatesUseTemplateShell.useATemplate} />
         <StatusPanel
-          action={{ href: "/templates", label: "Back to templates" }}
+          action={{ href: "/templates", label: localizedMessages.extracted.componentsTemplatesUseTemplateShell.backToTemplates }}
           description={
             errorMessage ??
-            "We couldn't load this template. Try again in a moment."
+            coverageMessages.coverageUi.src_components_templates_use_template_shell.m576520636f756c646e2774206c6f616420746869732074656d706c6174652e2054727920616761696e20696e2061206d6f6d656e742e
           }
-          title="This template can't be used"
+          title={localizedMessages.extracted.componentsTemplatesUseTemplateShell.thisTemplateCanTBeUsed}
           tone="error"
         />
       </div>
@@ -175,7 +182,7 @@ export function UseTemplateShell({
     <div className="space-y-5">
       <PageHeader
         description={`${template.name} · ${template.pageCountLabel} · ${template.fieldCountLabel}`}
-        title="Use a template"
+        title={localizedMessages.extracted.componentsTemplatesUseTemplateShell.useATemplate}
       />
 
       <form
@@ -186,9 +193,7 @@ export function UseTemplateShell({
         onSubmit={handleSubmit}
       >
         <label className="grid max-w-xl gap-1.5">
-          <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-            Envelope title
-          </span>
+          <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsTemplatesUseTemplateShell.envelopeTitle}</span>
           <input
             aria-invalid={showErrors && titleError ? true : undefined}
             className="field-input"
@@ -213,13 +218,8 @@ export function UseTemplateShell({
 
         <div className="space-y-3">
           <div className="space-y-1">
-            <h2 className="text-lg font-extrabold text-(--fg)">
-              Who is signing this time?
-            </h2>
-            <p className="text-sm leading-6 text-(--secondary)">
-              They receive the document in this order. The fields are already
-              placed for each of them.
-            </p>
+            <h2 className="text-lg font-extrabold text-(--fg)">{localizedMessages.extracted.componentsTemplatesUseTemplateShell.whoIsSigningThisTime}</h2>
+            <p className="text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsTemplatesUseTemplateShell.theyReceiveTheDocumentInThis}</p>
           </div>
 
           <ol className="space-y-3">
@@ -248,22 +248,17 @@ export function UseTemplateShell({
                   {index > 0 &&
                   role.step !== undefined &&
                   template.roles[index - 1]?.step === role.step ? (
-                    <p className="mt-2 text-[0.8125rem] leading-5 text-(--secondary)">
-                      Signs at the same time as{" "}
+                    <p className="mt-2 text-[0.8125rem] leading-5 text-(--secondary)">{localizedMessages.extracted.componentsTemplatesUseTemplateShell.signsAtTheSameTimeAs}{" "}
                       {template.roles[index - 1]?.name}.
                     </p>
                   ) : null}
                   {role.kind === "approver" ? (
-                    <p className="mt-2 text-[0.8125rem] leading-5 text-(--secondary)">
-                      Approves or rejects the document, with no fields.
-                    </p>
+                    <p className="mt-2 text-[0.8125rem] leading-5 text-(--secondary)">{localizedMessages.extracted.componentsTemplatesUseTemplateShell.approvesOrRejectsTheDocumentWith}</p>
                   ) : null}
 
                   <div className="mt-3 grid gap-x-4 gap-y-3 md:grid-cols-2">
                     <label className="grid auto-rows-min gap-1.5">
-                      <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                        Name
-                      </span>
+                      <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsTemplatesUseTemplateShell.name}</span>
                       <input
                         aria-invalid={nameError ? true : undefined}
                         aria-label={`${role.name} name`}
@@ -273,7 +268,7 @@ export function UseTemplateShell({
                         onChange={(event) =>
                           updatePerson(index, { name: event.target.value })
                         }
-                        placeholder="Jane Smith"
+                        placeholder={residualMessages.residualUi.src_components_templates_use_template_shell.m4a616e6520536d697468}
                         type="text"
                         value={person.name}
                       />
@@ -288,9 +283,7 @@ export function UseTemplateShell({
                     </label>
 
                     <label className="grid auto-rows-min gap-1.5">
-                      <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                        Email
-                      </span>
+                      <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsTemplatesUseTemplateShell.email}</span>
                       <input
                         aria-invalid={emailError ? true : undefined}
                         aria-label={`${role.name} email`}
@@ -320,11 +313,7 @@ export function UseTemplateShell({
           </ol>
         </div>
 
-        <p className="text-sm leading-6 text-(--secondary)">
-          Nothing is sent yet. You will see the review step next, where you can
-          still change the fields, add people who get a copy, or add an extra
-          check before signing.
-        </p>
+        <p className="text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsTemplatesUseTemplateShell.nothingIsSentYetYouWill}</p>
 
         {submitError ? (
           <div className="notice notice-danger" role="alert">
@@ -337,11 +326,9 @@ export function UseTemplateShell({
             disabled={isSubmitting}
             href="/templates"
             variant="secondary"
-          >
-            Cancel
-          </ShellButton>
+          >{localizedMessages.extracted.componentsTemplatesUseTemplateShell.cancel}</ShellButton>
           <ShellButton loading={isSubmitting} type="submit">
-            {isSubmitting ? "Creating..." : "Create draft"}
+            {isSubmitting ? residualMessages.residualUi.src_components_templates_use_template_shell.m4372656174696e672e2e2e : residualMessages.residualUi.src_components_templates_use_template_shell.m437265617465206472616674}
           </ShellButton>
         </div>
       </form>

@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireVerifiedSenderSession } from "@/lib/auth/route-session";
@@ -38,7 +39,7 @@ export async function POST(request: Request) {
 
   if (!supportsDirectUploads()) {
     return NextResponse.json(
-      { error: "Direct uploads are not available on this install." },
+      { error: localizedMessages.extracted.appApiUploadsRoute.directUploadsAreNotAvailableOn },
       { status: 404 },
     );
   }
@@ -65,7 +66,7 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json(
-      { error: "Unable to start the upload." },
+      { error: localizedMessages.extracted.appApiUploadsRoute.unableToStartTheUpload },
       { status: 500 },
     );
   }

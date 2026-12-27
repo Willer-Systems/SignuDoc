@@ -1,4 +1,9 @@
 "use client";
+import { messages as coverageMessages } from "../../lib/i18n/index.ts";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { ShieldCheckIcon } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
@@ -13,7 +18,7 @@ type Method = SigningVerificationState["required"][number];
 const METHOD_COPY: Record<Method, { helper: string; label: string }> = {
   access_code: {
     helper: "The sender gave you this code separately, for example by phone.",
-    label: "Access code",
+    label: localizedMessages.extracted.componentsSigningSignerVerificationScreen.accessCode,
   },
   account: {
     helper:
@@ -22,7 +27,7 @@ const METHOD_COPY: Record<Method, { helper: string; label: string }> = {
   },
   email_code: {
     helper: "We email a 6-digit code to the address this document was sent to.",
-    label: "Code from your email",
+    label: localizedMessages.extracted.componentsSigningSignerVerificationScreen.codeFromYourEmail,
   },
 };
 
@@ -184,12 +189,9 @@ export function SignerVerificationScreen({
           >
             <ShieldCheckIcon className="size-6" strokeWidth={2.2} />
           </span>
-          <h1 className="mt-6 text-[clamp(1.625rem,4vw,2rem)] font-extrabold leading-tight tracking-[-0.03em] text-(--fg)">
-            Confirm it&apos;s you
-          </h1>
+          <h1 className="mt-6 text-[clamp(1.625rem,4vw,2rem)] font-extrabold leading-tight tracking-[-0.03em] text-(--fg)">{localizedMessages.extracted.componentsSigningSignerVerificationScreen.confirmItSYou}</h1>
           <p className="mt-3 text-base leading-7 text-(--secondary)">
-            {state.senderName} asked for a check before you open &ldquo;
-            {state.envelopeTitle}&rdquo;.
+            {state.senderName}{localizedMessages.extracted.componentsSigningSignerVerificationScreen.askedForACheckBeforeYou}{state.envelopeTitle}&rdquo;.
             {state.required.length > 1
               ? ` Step ${String(step)} of ${String(state.required.length)}.`
               : ""}
@@ -199,7 +201,7 @@ export function SignerVerificationScreen({
               <FieldShell
                 autoComplete="username"
                 helper={`The address this document was sent to (${state.maskedEmail}).`}
-                label="Email address"
+                label={localizedMessages.extracted.componentsSigningSignerVerificationScreen.emailAddress}
                 name="signer-email"
                 onChange={(event) => setEmail(event.target.value)}
                 readOnly={false}
@@ -239,9 +241,7 @@ export function SignerVerificationScreen({
                 }
                 loading={isChecking}
                 type="submit"
-              >
-                Continue
-              </ShellButton>
+              >{localizedMessages.extracted.componentsSigningSignerVerificationScreen.continue}</ShellButton>
               {method === "email_code" ? (
                 <ShellButton
                   disabled={resendWait > 0}
@@ -250,10 +250,10 @@ export function SignerVerificationScreen({
                   variant="secondary"
                 >
                   {!notice
-                    ? "Email me a code"
+                    ? coverageMessages.coverageUi.src_components_signing_signer_verification_screen.m456d61696c206d65206120636f6465
                     : resendWait > 0
                       ? `Send a new code in ${String(resendWait)}s`
-                      : "Send a new code"}
+                      : coverageMessages.coverageUi.src_components_signing_signer_verification_screen.m53656e642061206e657720636f6465}
                 </ShellButton>
               ) : null}
             </div>

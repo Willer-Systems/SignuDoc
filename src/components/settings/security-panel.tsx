@@ -1,4 +1,9 @@
 "use client";
+import { messages as residualMessages } from "@/lib/i18n";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useEffect, useState } from "react";
 
@@ -364,18 +369,8 @@ export function SecurityPanel({
   return (
     <div className="space-y-5 border-t border-(--border) pt-8" id="security">
       <div className="space-y-2">
-        <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-          Sign-in security
-        </h3>
-        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-          Two-step sign-in asks for a code from an authenticator app (such as
-          1Password, Google Authenticator or Microsoft Authenticator) after the
-          password. When you require it, anyone with a password who has not set
-          it up is asked to do so the next time they open the app, and can do
-          nothing else until they have. Accounts that only use single sign-on
-          are managed by their identity provider instead. Ten wrong passwords
-          for one email address stop sign-in for it for 15 minutes either way.
-        </p>
+        <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsSettingsSecurityPanel.signInSecurity}</h3>
+        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsSecurityPanel.twoStepSignInAsksFor}</p>
       </div>
 
       {error ? (
@@ -388,7 +383,7 @@ export function SecurityPanel({
         <span
           className={`pill ${requireTwoFactor ? "pill-success" : "pill-neutral"}`}
         >
-          {requireTwoFactor ? "Required for everyone" : "Optional"}
+          {requireTwoFactor ? residualMessages.residualUi.src_components_settings_security_panel.m526571756972656420666f722065766572796f6e65 : residualMessages.residualUi.src_components_settings_security_panel.m4f7074696f6e616c}
         </span>
         <button
           className={
@@ -399,25 +394,19 @@ export function SecurityPanel({
           type="button"
         >
           {isSaving
-            ? "Saving..."
+            ? residualMessages.residualUi.src_components_settings_security_panel.m536176696e672e2e2e
             : requireTwoFactor
-              ? "Stop requiring two-step sign-in"
-              : "Require two-step sign-in"}
+              ? residualMessages.residualUi.src_components_settings_security_panel.m53746f7020726571756972696e672074776f2d73746570207369676e2d696e
+              : residualMessages.residualUi.src_components_settings_security_panel.m526571756972652074776f2d73746570207369676e2d696e}
         </button>
       </div>
 
       <div className="space-y-3">
-        <h4 className="text-[0.9375rem] font-bold text-(--fg)">Sessions</h4>
-        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-          How long someone stays signed in. A change applies to everyone who is
-          signed in now, from their next click. Anyone can also sign out
-          everywhere from their own Settings.
-        </p>
+        <h4 className="text-[0.9375rem] font-bold text-(--fg)">{localizedMessages.extracted.componentsSettingsSecurityPanel.sessions}</h4>
+        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsSecurityPanel.howLongSomeoneStaysSignedIn}</p>
         <div className="grid max-w-xl gap-4 sm:grid-cols-2">
           <label className="grid gap-1.5">
-            <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Sign out after no use for
-            </span>
+            <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsSettingsSecurityPanel.signOutAfterNoUseFor}</span>
             <select
               className="field-input"
               disabled={isSaving}
@@ -433,7 +422,7 @@ export function SecurityPanel({
               }}
               value={limits.sessionIdleMinutes ?? ""}
             >
-              <option value="">Never</option>
+              <option value="">{localizedMessages.extracted.componentsSettingsSecurityPanel.never}</option>
               {SESSION_IDLE_CHOICES.map((minutes) => (
                 <option key={minutes} value={minutes}>
                   {describeMinutes(minutes)}
@@ -442,9 +431,7 @@ export function SecurityPanel({
             </select>
           </label>
           <label className="grid gap-1.5">
-            <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Sign out at the latest after
-            </span>
+            <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsSettingsSecurityPanel.signOutAtTheLatestAfter}</span>
             <select
               className="field-input"
               disabled={isSaving}
@@ -460,7 +447,7 @@ export function SecurityPanel({
               }}
               value={limits.sessionMaxHours ?? ""}
             >
-              <option value="">7 days (the default)</option>
+              <option value="">{localizedMessages.extracted.componentsSettingsSecurityPanel.text7DaysTheDefault}</option>
               {SESSION_MAX_HOURS_CHOICES.filter((hours) => hours !== 168).map(
                 (hours) => (
                   <option key={hours} value={hours}>
@@ -478,7 +465,7 @@ export function SecurityPanel({
             onClick={() => void saveLimits()}
             type="button"
           >
-            {isSaving ? "Saving..." : "Save session limits"}
+            {isSaving ? residualMessages.residualUi.src_components_settings_security_panel.m536176696e672e2e2e : residualMessages.residualUi.src_components_settings_security_panel.m536176652073657373696f6e206c696d697473}
           </button>
           {limitsMessage ? (
             <span className="text-sm text-(--secondary)" role="status">
@@ -490,28 +477,17 @@ export function SecurityPanel({
 
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h4 className="text-[0.9375rem] font-bold text-(--fg)">
-            Site audit trail
-          </h4>
+          <h4 className="text-[0.9375rem] font-bold text-(--fg)">{localizedMessages.extracted.componentsSettingsSecurityPanel.siteAuditTrail}</h4>
           <div className="flex flex-wrap gap-2">
             <button
               className="btn-quiet"
               onClick={() => setAuditRevision((value) => value + 1)}
               type="button"
-            >
-              Refresh
-            </button>
-            <a className="btn-quiet" href="/api/admin/audit?format=csv">
-              Download as CSV
-            </a>
+            >{localizedMessages.extracted.componentsSettingsSecurityPanel.refresh}</button>
+            <a className="btn-quiet" href="/api/admin/audit?format=csv">{localizedMessages.extracted.componentsSettingsSecurityPanel.downloadAsCsv}</a>
           </div>
         </div>
-        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-          Sign-ins and failed sign-ins, changes to how people sign in, and
-          changes to settings, roles, the logo, identity confirmations and
-          signing locks. Each envelope has its own trail too, which its sender
-          can export from the envelope&apos;s page.
-        </p>
+        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsSecurityPanel.signInsAndFailedSignIns}</p>
 
         {audit?.error ? (
           <div className="notice notice-danger" role="alert">
@@ -532,9 +508,9 @@ export function SecurityPanel({
 
         {audit?.events ? (
           audit.events.length === 0 ? (
-            <p className="text-sm text-(--secondary)">Nothing recorded yet.</p>
+            <p className="text-sm text-(--secondary)">{localizedMessages.extracted.componentsSettingsSecurityPanel.nothingRecordedYet}</p>
           ) : (
-            <ul aria-label="Site audit trail" className="space-y-2">
+            <ul aria-label={localizedMessages.extracted.componentsSettingsSecurityPanel.siteAuditTrail} className="space-y-2">
               {audit.events.map((event) => (
                 <li className="well p-3 text-sm" key={event.id}>
                   <p className="font-semibold text-(--fg)">

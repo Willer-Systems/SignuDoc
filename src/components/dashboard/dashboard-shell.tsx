@@ -1,5 +1,8 @@
 "use client";
 
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
+
 import { PlusIcon } from "lucide-react";
 import { useState, type ChangeEvent } from "react";
 
@@ -122,12 +125,8 @@ function EmptyInstallState() {
       data-animate="enter"
       data-animate-delay="1"
     >
-      <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-(--fg)">
-        No envelopes yet
-      </h2>
-      <p className="mt-2 text-[0.9375rem] leading-6 text-(--secondary)">
-        Nobody in your organization has started an envelope.
-      </p>
+      <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-(--fg)">{localizedMessages.extracted.componentsDashboardDashboardShell.noEnvelopesYet}</h2>
+      <p className="mt-2 text-[0.9375rem] leading-6 text-(--secondary)">{localizedMessages.extracted.componentsDashboardDashboardShell.nobodyInYourOrganizationHasStarted}</p>
     </section>
   );
 }
@@ -144,21 +143,15 @@ function EmptyDashboardState() {
           <DocumentThumbnail title="" />
         </span>
         <div className="space-y-2">
-          <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-(--fg)">
-            No documents yet
-          </h2>
-          <p className="text-[0.9375rem] leading-6 text-(--secondary)">
-            Upload a PDF and send it for signatures in minutes.
-          </p>
+          <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-(--fg)">{localizedMessages.extracted.componentsDashboardDashboardShell.noDocumentsYet}</h2>
+          <p className="text-[0.9375rem] leading-6 text-(--secondary)">{localizedMessages.extracted.componentsDashboardDashboardShell.uploadAPdfAndSendIt}</p>
         </div>
         <ShellButton href="/envelopes/new">
           <PlusIcon
             aria-hidden="true"
             className="size-[1.125rem]"
             strokeWidth={2.4}
-          />
-          New envelope
-        </ShellButton>
+          />{localizedMessages.extracted.componentsDashboardDashboardShell.newEnvelope}</ShellButton>
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { getDb } from "@/lib/db/connection";
@@ -54,7 +55,7 @@ export async function POST(request: Request, context: RenewRouteContext) {
     });
 
     return NextResponse.json(
-      { error: "New links could not be sent right now." },
+      { error: localizedMessages.extracted.appApiDownloadTokenRenewRoute.newLinksCouldNotBeSent },
       { headers: NO_STORE, status: 500 },
     );
   }

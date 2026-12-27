@@ -1,4 +1,9 @@
 "use client";
+import { messages as coverageMessages } from "../../lib/i18n/index.ts";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useRouter } from "next/navigation";
 import {
@@ -81,7 +86,7 @@ export function SetupShell({
       <header>
         <div className="page-width flex items-center justify-between gap-4 py-4">
           <Brand href="/setup" />
-          <span className="pill pill-accent">Setup</span>
+          <span className="pill pill-accent">{localizedMessages.extracted.componentsSetupSetupShell.setup}</span>
         </div>
       </header>
 
@@ -115,23 +120,12 @@ function SetupContent({
 }: SetupShellProps) {
   if (view.view === "no_database") {
     return (
-      <SetupNotice title="Connect a database">
-        <p>
-          This site does not have a database yet, so there is nowhere to keep
-          accounts or documents.
-        </p>
+      <SetupNotice title={localizedMessages.extracted.componentsSetupSetupShell.connectADatabase}>
+        <p>{localizedMessages.extracted.componentsSetupSetupShell.thisSiteDoesNotHaveA}</p>
         {onVercel ? (
-          <p>
-            In Vercel, open this project&apos;s Storage tab, add a Neon Postgres
-            database and connect it to the project. Then deploy again and reload
-            this page.
-          </p>
+          <p>{localizedMessages.extracted.componentsSetupSetupShell.inVercelOpenThisProjectS}</p>
         ) : (
-          <p>
-            Set the DATABASE_URL environment variable to a Postgres database,
-            run <code>npm run db:migrate</code>, restart the app and reload this
-            page.
-          </p>
+          <p>{localizedMessages.extracted.componentsSetupSetupShell.setTheDatabaseUrlEnvironmentVariable}<code>{"npm run db:migrate"}</code>{localizedMessages.extracted.componentsSetupSetupShell.restartTheAppAndReloadThis}</p>
         )}
       </SetupNotice>
     );
@@ -139,21 +133,12 @@ function SetupContent({
 
   if (view.view === "unmigrated") {
     return (
-      <SetupNotice title="The database is not ready">
-        <p>
-          The database is connected, but its tables have not been created or are
-          from an older version.
-        </p>
+      <SetupNotice title={localizedMessages.extracted.componentsSetupSetupShell.theDatabaseIsNotReady}>
+        <p>{localizedMessages.extracted.componentsSetupSetupShell.theDatabaseIsConnectedButIts}</p>
         {onVercel ? (
-          <p>
-            Deploy this project again. Tables are created during a production
-            deployment. Then reload this page.
-          </p>
+          <p>{localizedMessages.extracted.componentsSetupSetupShell.deployThisProjectAgainTablesAre}</p>
         ) : (
-          <p>
-            Run <code>npm run db:migrate</code>, restart the app and reload this
-            page.
-          </p>
+          <p>{localizedMessages.extracted.componentsSetupSetupShell.run}<code>{"npm run db:migrate"}</code>{localizedMessages.extracted.componentsSetupSetupShell.restartTheAppAndReloadThis}</p>
         )}
       </SetupNotice>
     );
@@ -162,31 +147,18 @@ function SetupContent({
   if (view.view === "claim") {
     if (!view.tokenConfigured) {
       return (
-        <SetupNotice title="Choose an administrator">
-          <p>
-            This site already has accounts but no administrator. To choose one,
-            set the SETUP_TOKEN environment variable to a secret of your own,
-            deploy again, and come back to this page.
-          </p>
-          <p>
-            The token is asked for here, so that only someone who controls the
-            deployment can become the administrator.
-          </p>
+        <SetupNotice title={localizedMessages.extracted.componentsSetupSetupShell.chooseAnAdministrator}>
+          <p>{localizedMessages.extracted.componentsSetupSetupShell.thisSiteAlreadyHasAccountsBut}</p>
+          <p>{localizedMessages.extracted.componentsSetupSetupShell.theTokenIsAskedForHere}</p>
         </SetupNotice>
       );
     }
 
     if (!view.signedInEmail) {
       return (
-        <SetupNotice title="Choose an administrator">
-          <p>
-            This site already has accounts but no administrator. Sign in with
-            the account that should become the administrator, then open this
-            page again.
-          </p>
-          <ShellButton className="w-full" href="/login" variant="primary">
-            Go to log in
-          </ShellButton>
+        <SetupNotice title={localizedMessages.extracted.componentsSetupSetupShell.chooseAnAdministrator}>
+          <p>{localizedMessages.extracted.componentsSetupSetupShell.thisSiteAlreadyHasAccountsBut1}</p>
+          <ShellButton className="w-full" href="/login" variant="primary">{localizedMessages.extracted.componentsSetupSetupShell.goToLogIn}</ShellButton>
         </SetupNotice>
       );
     }
@@ -409,11 +381,11 @@ function SetupForm({
     <div className="space-y-7">
       <div className="space-y-2">
         <h1 className="text-[clamp(1.875rem,4.5vw,2.375rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-(--fg)">
-          {isCreate ? "Set up your site" : "Choose an administrator"}
+          {isCreate ? coverageMessages.coverageUi.src_components_setup_setup_shell.m53657420757020796f75722073697465 : coverageMessages.coverageUi.src_components_setup_setup_shell.m43686f6f736520616e2061646d696e6973747261746f72}
         </h1>
         <p className="pt-1 text-sm leading-6 text-muted-foreground">
           {isCreate
-            ? "You are the first person here. The account you create now is the administrator: it can change these settings later and decide who else may sign up."
+            ? coverageMessages.coverageUi.src_components_setup_setup_shell.m596f75206172652074686520666972737420706572736f6e20686572652e20546865206163636f756e7420796f7520637265617465206e6f77206973207468652061646d696e6973747261746f723a2069742063616e206368616e67652074686573652073657474696e6773206c6174657220616e64206465636964652077686f20656c7365206d6179207369676e2075702e
             : `You are signed in as ${view.signedInEmail ?? ""}. This account will become the administrator, who decides who may sign up and how email is sent.`}
         </p>
       </div>
@@ -429,11 +401,11 @@ function SetupForm({
           autoComplete="organization"
           disabled={isSubmitting}
           error={errors.organizationName}
-          helper="Shown in the header and in every email this site sends."
-          label="Organization name"
+          helper={coverageMessages.coverageUi.src_components_setup_setup_shell.m53686f776e20696e207468652068656164657220616e6420696e20657665727920656d61696c207468697320736974652073656e64732e}
+          label={localizedMessages.extracted.componentsSetupSetupShell.organizationName}
           name="setup-organization-name"
           onChange={handleChange("organizationName")}
-          placeholder="Acme Corp"
+          placeholder={localizedMessages.extracted.componentsSetupSetupShell.acmeCorp}
           readOnly={false}
           value={values.organizationName}
         />
@@ -443,9 +415,9 @@ function SetupForm({
             autoComplete="off"
             disabled={isSubmitting}
             error={errors.supportAddress}
-            helper="Signers and people with an account are told to write here for help, and replies to this site's emails come here. You can change it in Settings."
+            helper={coverageMessages.coverageUi.src_components_setup_setup_shell.m5369676e65727320616e642070656f706c65207769746820616e206163636f756e742061726520746f6c6420746f207772697465206865726520666f722068656c702c20616e64207265706c69657320746f20746869732073697465277320656d61696c7320636f6d6520686572652e20596f752063616e206368616e676520697420696e2053657474696e67732e}
             ignorePasswordManagers
-            label="Support email"
+            label={localizedMessages.extracted.componentsSetupSetupShell.supportEmail}
             name="setup-support-address"
             onChange={handleChange("supportAddress")}
             placeholder="help@acmecorp.com"
@@ -461,7 +433,7 @@ function SetupForm({
               autoComplete="name"
               disabled={isSubmitting}
               error={errors.fullName}
-              label="Your name"
+              label={localizedMessages.extracted.componentsSetupSetupShell.yourName}
               name="setup-full-name"
               onChange={handleChange("fullName")}
               placeholder="Jane Smith"
@@ -475,7 +447,7 @@ function SetupForm({
               disabled={isSubmitting}
               error={errors.email}
               helper={signupStart ?? undefined}
-              label="Your email"
+              label={localizedMessages.extracted.componentsSetupSetupShell.yourEmail}
               name="setup-email"
               onChange={handleChange("email")}
               placeholder="jane@acmecorp.com"
@@ -487,8 +459,8 @@ function SetupForm({
               autoComplete="new-password"
               disabled={isSubmitting}
               error={errors.password}
-              helper="15 to 128 characters. Let your password manager make one."
-              label="Password"
+              helper={coverageMessages.coverageUi.src_components_setup_setup_shell.m313520746f2031323820636861726163746572732e204c657420796f75722070617373776f7264206d616e61676572206d616b65206f6e652e}
+              label={localizedMessages.extracted.componentsSetupSetupShell.password}
               // No maxLength: the browser would cut a longer password short
               // without a word, and the account would get a password other
               // than the one typed. Setup refuses one over 128 instead.
@@ -496,7 +468,7 @@ function SetupForm({
               name="setup-password"
               passwordRules="minlength: 20; maxlength: 64; required: lower; required: upper; required: digit; allowed: [-_.!@#$%^&*];"
               onChange={handleChange("password")}
-              placeholder="Enter a password"
+              placeholder={localizedMessages.extracted.componentsSetupSetupShell.enterAPassword}
               readOnly={false}
               type="password"
               value={values.password}
@@ -527,11 +499,11 @@ function SetupForm({
             autoComplete="off"
             disabled={isSubmitting}
             error={errors.setupToken}
-            helper="The value of the SETUP_TOKEN environment variable on this deployment."
+            helper={coverageMessages.coverageUi.src_components_setup_setup_shell.m5468652076616c7565206f66207468652053455455505f544f4b454e20656e7669726f6e6d656e74207661726961626c65206f6e2074686973206465706c6f796d656e742e}
             // Not a password of the account being made, so a password
             // manager should neither fill nor save it.
             ignorePasswordManagers
-            label="Setup token"
+            label={localizedMessages.extracted.componentsSetupSetupShell.setupToken}
             name="setup-token"
             onChange={handleChange("setupToken")}
             readOnly={false}
@@ -548,24 +520,21 @@ function SetupForm({
           variant="primary"
         >
           {isSubmitting
-            ? "Setting up..."
+            ? coverageMessages.coverageUi.src_components_setup_setup_shell.m53657474696e672075702e2e2e
             : isCreate
-              ? "Finish setup"
-              : "Become the administrator"}
+              ? coverageMessages.coverageUi.src_components_setup_setup_shell.m46696e697368207365747570
+              : coverageMessages.coverageUi.src_components_setup_setup_shell.m4265636f6d65207468652061646d696e6973747261746f72}
         </ShellButton>
       </form>
 
       {!isCreate ? (
-        <p className="border-t border-(--border) pt-5 text-sm text-(--secondary)">
-          Not the right account?{" "}
+        <p className="border-t border-(--border) pt-5 text-sm text-(--secondary)">{localizedMessages.extracted.componentsSetupSetupShell.notTheRightAccount}{" "}
           <button
             className="cursor-pointer font-bold text-(--accent-ink) underline-offset-4 hover:underline disabled:cursor-default disabled:opacity-60"
             disabled={isSwitchingAccount}
             onClick={handleSwitchAccount}
             type="button"
-          >
-            Log in as someone else
-          </button>
+          >{localizedMessages.extracted.componentsSetupSetupShell.logInAsSomeoneElse}</button>
         </p>
       ) : null}
     </div>
@@ -613,18 +582,11 @@ function SenderFields({
 
   return (
     <fieldset className="space-y-4 rounded-2xl border border-(--border) p-4 sm:p-5">
-      <legend className="px-1 text-sm font-bold text-(--fg)">
-        Send email from
-      </legend>
-      <p className={senderHelperClass}>
-        Optional. Email is sent through Resend from a domain your organization
-        owns. Leave the domain empty to decide later in Settings.
-      </p>
+      <legend className="px-1 text-sm font-bold text-(--fg)">{localizedMessages.extracted.componentsSetupSetupShell.sendEmailFrom}</legend>
+      <p className={senderHelperClass}>{localizedMessages.extracted.componentsSetupSetupShell.optionalEmailIsSentThroughResend}</p>
 
       <div className="space-y-2 text-sm">
-        <label className={senderLabelClass} htmlFor="setup-sender-domain">
-          Your domain
-        </label>
+        <label className={senderLabelClass} htmlFor="setup-sender-domain">{localizedMessages.extracted.componentsSetupSetupShell.yourDomain}</label>
         <Input
           aria-describedby="setup-sender-domain-description"
           aria-invalid={rootError ? true : undefined}
@@ -635,7 +597,7 @@ function SenderFields({
           inputMode="url"
           name="setup-sender-domain"
           onChange={onChange("rootDomain")}
-          placeholder="acmecorp.com"
+          placeholder={localizedMessages.extracted.componentsSetupSetupShell.acmecorpCom}
           spellCheck={false}
           value={parts.rootDomain}
           {...passwordManagerIgnore}
@@ -646,17 +608,15 @@ function SenderFields({
         >
           {rootError ??
             (source === "integration"
-              ? "The domain the Resend integration was set up with on Vercel."
+              ? coverageMessages.coverageUi.src_components_setup_setup_shell.m54686520646f6d61696e2074686520526573656e6420696e746567726174696f6e20776173207365742075702077697468206f6e2056657263656c2e
               : source === "guess"
-                ? "Filled in from this site's address and the emails above. Change it if your organization uses another domain."
-                : "The domain your organization's email uses, such as acmecorp.com.")}
+                ? coverageMessages.coverageUi.src_components_setup_setup_shell.m46696c6c656420696e2066726f6d207468697320736974652773206164647265737320616e642074686520656d61696c732061626f76652e204368616e676520697420696620796f7572206f7267616e697a6174696f6e207573657320616e6f7468657220646f6d61696e2e
+                : coverageMessages.coverageUi.src_components_setup_setup_shell.m54686520646f6d61696e20796f7572206f7267616e697a6174696f6e277320656d61696c20757365732c20737563682061732061636d65636f72702e636f6d2e)}
         </p>
       </div>
 
       <div className="space-y-2 text-sm">
-        <label className={senderLabelClass} htmlFor="setup-sender-subdomain">
-          Subdomain
-        </label>
+        <label className={senderLabelClass} htmlFor="setup-sender-subdomain">{localizedMessages.extracted.componentsSetupSetupShell.subdomain}</label>
         <div className="flex items-center gap-2">
           <Input
             aria-describedby="setup-sender-subdomain-description"
@@ -670,7 +630,7 @@ function SenderFields({
             id="setup-sender-subdomain"
             name="setup-sender-subdomain"
             onChange={onChange("subdomain")}
-            placeholder="none"
+            placeholder={localizedMessages.extracted.componentsSetupSetupShell.none}
             spellCheck={false}
             value={parts.subdomain}
             {...passwordManagerIgnore}
@@ -691,9 +651,7 @@ function SenderFields({
       </div>
 
       <div className="space-y-2 text-sm">
-        <label className={senderLabelClass} htmlFor="setup-sender-local-part">
-          Address
-        </label>
+        <label className={senderLabelClass} htmlFor="setup-sender-local-part">{localizedMessages.extracted.componentsSetupSetupShell.address}</label>
         <div className="flex items-center gap-2">
           <Input
             aria-describedby="setup-sender-local-part-description"
@@ -720,18 +678,13 @@ function SenderFields({
           id="setup-sender-local-part-description"
         >
           {errors.localPart ??
-            "Nobody needs to read this mailbox: replies go to the support email."}
+            coverageMessages.coverageUi.src_components_setup_setup_shell.m4e6f626f6479206e6565647320746f20726561642074686973206d61696c626f783a207265706c69657320676f20746f2074686520737570706f727420656d61696c2e}
         </p>
       </div>
 
       {built.address ? (
-        <p className="rounded-xl bg-(--surface) px-4 py-3 text-xs leading-5 text-(--secondary)">
-          Emails will come from{" "}
-          <strong className="font-semibold text-(--fg)">{built.address}</strong>
-          . If Resend is connected, setup adds {built.sendingDomain} to it, and
-          the next screen lists the DNS records to add where your domain is
-          managed.
-        </p>
+        <p className="rounded-xl bg-(--surface) px-4 py-3 text-xs leading-5 text-(--secondary)">{localizedMessages.extracted.componentsSetupSetupShell.emailsWillComeFrom}{" "}
+          <strong className="font-semibold text-(--fg)">{built.address}</strong>{localizedMessages.extracted.componentsSetupSetupShell.ifResendIsConnectedSetupAdds}{built.sendingDomain}{localizedMessages.extracted.componentsSetupSetupShell.toItAndTheNextScreen}</p>
       ) : null}
     </fieldset>
   );

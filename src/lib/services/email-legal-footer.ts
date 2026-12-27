@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../i18n/index.ts";
 import { SIGNUDOC_NAME, type Branding } from "../branding.ts";
 import { getEnv, type EnvSource } from "../utils/env.ts";
 import { escapeHtml } from "../utils/html.ts";
@@ -17,12 +18,12 @@ type FooterLink = {
 // absolute URLs. Either way the email gets an absolute URL.
 function buildFooterLinks(branding: Branding, env: EnvSource): FooterLink[] {
   const candidates: Array<[label: string, url: string | null]> = [
-    ["Terms of Service", branding.termsUrl],
+    [localizedMessages.extracted.libServicesEmailLegalFooter.termsOfService, branding.termsUrl],
     // Without the organization's own policy, the notice built from the
     // install's settings.
     branding.privacyUrl || branding.hosted
-      ? ["Privacy Policy", branding.privacyUrl]
-      : ["Privacy notice", getEnv(env).appUrl ? "/signer-privacy" : null],
+      ? [localizedMessages.extracted.libServicesEmailLegalFooter.privacyPolicy, branding.privacyUrl]
+      : [localizedMessages.extracted.libServicesEmailLegalFooter.privacyNotice, getEnv(env).appUrl ? "/signer-privacy" : null],
     ["Contact", branding.contactUrl],
   ];
   const links = candidates.filter((candidate): candidate is [string, string] =>
@@ -56,9 +57,9 @@ function buildLogoHeader(branding: Branding, env: EnvSource): string {
   const source = new URL(branding.logoUrl, appUrl).toString();
 
   return [
-    '<p style="margin:0 0 24px;">',
+    "<p style=\"margin:0 0 24px;\">",
     `<img src="${escapeHtml(source)}" alt="${escapeHtml(branding.productName)}" height="40" `,
-    'style="display:block;height:40px;width:auto;max-width:240px;border:0;" />',
+    "style=\"display:block;height:40px;width:auto;max-width:240px;border:0;\" />",
     "</p>",
   ].join("");
 }
@@ -108,7 +109,7 @@ export function withUserEmailLegalFooter(
   }
 
   const htmlFooter = [
-    '<hr style="margin:24px 0;border:none;border-top:1px solid #e2e2e2;" />',
+    "<hr style=\"margin:24px 0;border:none;border-top:1px solid #e2e2e2;\" />",
     `<p>${htmlLines.join("<br />")}</p>`,
   ].join("");
 

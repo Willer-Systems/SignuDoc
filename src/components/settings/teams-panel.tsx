@@ -1,5 +1,8 @@
 "use client";
 
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
+
 import { useEffect, useState, type FormEvent } from "react";
 
 import { ShellButton } from "@/components/shared/form-shell";
@@ -148,15 +151,8 @@ export function TeamsPanel() {
   return (
     <div className="space-y-5 border-t border-(--border) pt-8">
       <div className="space-y-2">
-        <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-          Teams
-        </h3>
-        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-          People on a team see the envelopes their teammates send: who has
-          signed, the audit trail, and the signed PDF and certificate once it is
-          finished. Only the sender can change, remind or void an envelope, and
-          drafts stay private. Administrators see every sent envelope.
-        </p>
+        <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsSettingsTeamsPanel.teams}</h3>
+        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsTeamsPanel.peopleOnATeamSeeThe}</p>
       </div>
 
       {error ? (
@@ -170,15 +166,13 @@ export function TeamsPanel() {
         onSubmit={handleCreate}
       >
         <label className="grid gap-1.5">
-          <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-            Team name
-          </span>
+          <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsSettingsTeamsPanel.teamName}</span>
           <input
             className="field-input"
             disabled={pending || loading}
             maxLength={80}
             onChange={(event) => setNewName(event.target.value)}
-            placeholder="Sales"
+            placeholder={localizedMessages.extracted.componentsSettingsTeamsPanel.sales}
             type="text"
             value={newName}
           />
@@ -186,23 +180,19 @@ export function TeamsPanel() {
         <ShellButton
           disabled={pending || loading || newName.trim().length === 0}
           type="submit"
-        >
-          Add team
-        </ShellButton>
+        >{localizedMessages.extracted.componentsSettingsTeamsPanel.addTeam}</ShellButton>
       </form>
 
       {teams === null && !error ? (
-        <p className="text-sm text-(--secondary)">Loading teams...</p>
+        <p className="text-sm text-(--secondary)">{localizedMessages.extracted.componentsSettingsTeamsPanel.loadingTeams}</p>
       ) : null}
 
       {teams && teams.length === 0 ? (
-        <p className="text-sm text-(--secondary)">
-          No teams yet. Without one, each person sees only their own envelopes.
-        </p>
+        <p className="text-sm text-(--secondary)">{localizedMessages.extracted.componentsSettingsTeamsPanel.noTeamsYetWithoutOneEach}</p>
       ) : null}
 
       {teams && teams.length > 0 ? (
-        <ul aria-label="Teams" className="space-y-3">
+        <ul aria-label={localizedMessages.extracted.componentsSettingsTeamsPanel.teams} className="space-y-3">
           {teams.map((team) => (
             <li className="well space-y-3 p-4" key={team.id}>
               <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
@@ -217,17 +207,13 @@ export function TeamsPanel() {
                     disabled={pending}
                     onClick={() => void handleRename(team)}
                     type="button"
-                  >
-                    Rename
-                  </button>
+                  >{localizedMessages.extracted.componentsSettingsTeamsPanel.rename}</button>
                   <button
                     className="btn-quiet btn-quiet-danger"
                     disabled={pending}
                     onClick={() => void handleDelete(team)}
                     type="button"
-                  >
-                    Delete
-                  </button>
+                  >{localizedMessages.extracted.componentsSettingsTeamsPanel.delete}</button>
                 </div>
               </div>
 
@@ -258,14 +244,12 @@ export function TeamsPanel() {
                           )
                         }
                         type="button"
-                      >
-                        Remove
-                      </button>
+                      >{localizedMessages.extracted.componentsSettingsTeamsPanel.remove}</button>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-sm text-(--secondary)">No members yet.</p>
+                <p className="text-sm text-(--secondary)">{localizedMessages.extracted.componentsSettingsTeamsPanel.noMembersYet}</p>
               )}
 
               <form
@@ -292,9 +276,7 @@ export function TeamsPanel() {
                     pending || (memberEmails[team.id] ?? "").trim() === ""
                   }
                   type="submit"
-                >
-                  Add member
-                </button>
+                >{localizedMessages.extracted.componentsSettingsTeamsPanel.addMember}</button>
               </form>
             </li>
           ))}

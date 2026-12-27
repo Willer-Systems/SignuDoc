@@ -1,3 +1,6 @@
+
+import { messages as coverageMessages } from "../../lib/i18n/index.ts";
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
 import { PlusIcon, SearchIcon } from "lucide-react";
 import Link from "next/link";
 import type { ChangeEventHandler, ReactNode } from "react";
@@ -136,9 +139,7 @@ export function DashboardDocumentsHeader({
         aria-hidden="true"
         className="size-[1.125rem]"
         strokeWidth={2.4}
-      />
-      New envelope
-    </>
+      />{localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.newEnvelope}</>
   );
 
   return (
@@ -153,21 +154,21 @@ export function DashboardDocumentsHeader({
         }
         description={
           view === "all"
-            ? "Every envelope in your organization, whoever sent it."
+            ? coverageMessages.coverageUi.src_components_dashboard_dashboard_documents_surface.m457665727920656e76656c6f706520696e20796f7572206f7267616e697a6174696f6e2c2077686f657665722073656e742069742e
             : view === "team"
-              ? "Your envelopes, and the ones your teammates have sent."
+              ? coverageMessages.coverageUi.src_components_dashboard_dashboard_documents_surface.m596f757220656e76656c6f7065732c20616e6420746865206f6e657320796f7572207465616d6d6174657320686176652073656e742e
               : documentsDescription
         }
         title={
           view === "all"
-            ? "All envelopes"
+            ? coverageMessages.coverageUi.src_components_dashboard_dashboard_documents_surface.m416c6c20656e76656c6f706573
             : view === "team"
-              ? "Team envelopes"
+              ? coverageMessages.coverageUi.src_components_dashboard_dashboard_documents_surface.m5465616d20656e76656c6f706573
               : "Documents"
         }
       />
       {view && interactive && views.length > 1 ? (
-        <nav aria-label="Whose envelopes" className="segmented self-start">
+        <nav aria-label={localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.whoseEnvelopes} className="segmented self-start">
           {views.map((option) => (
             <Link
               aria-current={view === option ? "page" : undefined}
@@ -205,7 +206,7 @@ export function DashboardDocumentsPanel({
     <section className="space-y-4" data-animate="enter" data-animate-delay="1">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div
-          aria-label="Filter documents"
+          aria-label={localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.filterDocuments}
           className="segmented self-start"
           role="group"
         >
@@ -247,11 +248,11 @@ export function DashboardDocumentsPanel({
           <label className="flex min-h-[2.625rem] w-full items-center gap-2.5 rounded-xl bg-white px-3.5 text-(--tertiary) transition focus-within:ring-3 focus-within:ring-ring/50">
             <SearchIcon aria-hidden="true" className="size-4 shrink-0" />
             <input
-              aria-label="Search by title or email..."
+              aria-label={localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.searchByTitleOrEmail}
               className="min-w-0 flex-1 bg-transparent py-2 text-sm text-(--fg) outline-none placeholder:text-(--placeholder)"
               name="q"
               onChange={interactive ? onSearchChange : undefined}
-              placeholder="Search by title or email..."
+              placeholder={localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.searchByTitleOrEmail}
               readOnly={!interactive}
               tabIndex={interactive ? undefined : -1}
               type="search"
@@ -273,23 +274,17 @@ export function DashboardDocumentsPanel({
 
       {!isError && (hasSeededEnvelopes || pagination?.newerHref) ? (
         <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-          <p className="text-[0.8125rem] text-(--tertiary)">
-            Showing {filteredEnvelopes.length} of {envelopes.length} envelopes
-            {pagination?.newerHref || pagination?.olderHref
+          <p className="text-[0.8125rem] text-(--tertiary)">{localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.showing}{filteredEnvelopes.length}{localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.of}{envelopes.length}{localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.envelopes}{pagination?.newerHref || pagination?.olderHref
               ? " on this page"
               : ""}
           </p>
           {interactive && (pagination?.newerHref || pagination?.olderHref) ? (
-            <nav aria-label="Pages" className="flex items-center gap-2">
+            <nav aria-label={localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.pages} className="flex items-center gap-2">
               {pagination.newerHref ? (
-                <ShellButton href={pagination.newerHref} variant="secondary">
-                  Newer
-                </ShellButton>
+                <ShellButton href={pagination.newerHref} variant="secondary">{localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.newer}</ShellButton>
               ) : null}
               {pagination.olderHref ? (
-                <ShellButton href={pagination.olderHref} variant="secondary">
-                  Older
-                </ShellButton>
+                <ShellButton href={pagination.olderHref} variant="secondary">{localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.older}</ShellButton>
               ) : null}
             </nav>
           ) : null}
@@ -326,15 +321,11 @@ function ErrorBanner({ interactive, onRetry }: ErrorBannerProps) {
       className="flex flex-col gap-4 rounded-2xl bg-(--danger-soft) px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
       role="alert"
     >
-      <p className="text-sm font-semibold text-(--danger)">
-        We couldn&apos;t load your documents. Please try again.
-      </p>
+      <p className="text-sm font-semibold text-(--danger)">{localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.weCouldnTLoadYourDocuments}</p>
       {interactive ? (
-        <ShellButton onClick={onRetry} variant="secondary">
-          Retry
-        </ShellButton>
+        <ShellButton onClick={onRetry} variant="secondary">{localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.retry}</ShellButton>
       ) : (
-        <StaticShellButton variant="secondary">Retry</StaticShellButton>
+        <StaticShellButton variant="secondary">{localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.retry}</StaticShellButton>
       )}
     </div>
   );
@@ -385,7 +376,7 @@ function EnvelopeCard({
         </span>
         {envelope.senderLabel ? (
           <span className="block truncate text-[0.8125rem] text-(--secondary)">
-            <span className="sr-only">Sent by </span>
+            <span className="sr-only">{localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.sentBy}</span>
             {envelope.senderLabel}
           </span>
         ) : null}
@@ -409,7 +400,7 @@ function EnvelopeCard({
           {envelope.statusLabel}
         </span>
         <span className="text-xs text-(--tertiary)">
-          <span className="sr-only">Created </span>
+          <span className="sr-only">{localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.created}</span>
           {envelope.createdAtLabel}
         </span>
       </span>
@@ -441,9 +432,7 @@ function UploadCard({ interactive }: { interactive: boolean }) {
     <>
       <span className="inline-flex size-11 items-center justify-center rounded-[0.875rem] bg-(--accent-soft) text-(--accent)">
         <PlusIcon aria-hidden="true" className="size-5" strokeWidth={2.4} />
-      </span>
-      Upload a PDF
-    </>
+      </span>{localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.uploadAPdf}</>
   );
   const className =
     "flex h-full min-h-[17.5rem] flex-col items-center justify-center gap-2.5 rounded-[1.25rem] border-2 border-dashed border-(--border-strong) text-sm font-bold text-(--secondary)";
@@ -469,21 +458,13 @@ function NoResultsState({ interactive, onReset }: NoResultsStateProps) {
   return (
     <div className="panel px-6 py-12 text-center">
       <div className="mx-auto max-w-md space-y-3">
-        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          No documents match your search
-        </h2>
-        <p className="text-sm leading-6 text-(--secondary)">
-          Try a different title, signer email, or status filter.
-        </p>
+        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.noDocumentsMatchYourSearch}</h2>
+        <p className="text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.tryADifferentTitleSignerEmail}</p>
         <div className="flex justify-center pt-2">
           {interactive ? (
-            <ShellButton onClick={onReset} variant="secondary">
-              Reset filters
-            </ShellButton>
+            <ShellButton onClick={onReset} variant="secondary">{localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.resetFilters}</ShellButton>
           ) : (
-            <StaticShellButton variant="secondary">
-              Reset filters
-            </StaticShellButton>
+            <StaticShellButton variant="secondary">{localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.resetFilters}</StaticShellButton>
           )}
         </div>
       </div>

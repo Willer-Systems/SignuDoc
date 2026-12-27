@@ -1,4 +1,9 @@
 "use client";
+import { messages as coverageMessages } from "../../lib/i18n/index.ts";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -72,7 +77,7 @@ export function AppShell({
           <div className="flex min-w-0 items-center gap-7">
             <Brand href="/" />
             <nav
-              aria-label="Workspace"
+              aria-label={localizedMessages.extracted.componentsLayoutAppShell.workspace}
               className="hidden items-center gap-1 md:flex"
             >
               {primaryNavItems.map((item) => (
@@ -106,7 +111,7 @@ export function AppShell({
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
-                <Link href="/settings">Settings</Link>
+                <Link href="/settings">{localizedMessages.extracted.componentsLayoutAppShell.settings}</Link>
               </DropdownMenuItem>
               <DropdownMenuItem
                 disabled={isSigningOut}
@@ -122,13 +127,13 @@ export function AppShell({
                 }}
                 variant="destructive"
               >
-                {isSigningOut ? "Signing out..." : "Sign out"}
+                {isSigningOut ? coverageMessages.coverageUi.src_components_layout_app_shell.m5369676e696e67206f75742e2e2e : coverageMessages.coverageUi.src_components_layout_app_shell.m5369676e206f7574}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
           <nav
-            aria-label="Workspace"
+            aria-label={localizedMessages.extracted.componentsLayoutAppShell.workspace}
             className="-mx-1 flex w-full items-center gap-1 overflow-x-auto px-1 pb-1 md:hidden"
           >
             {primaryNavItems.map((item) => (
@@ -150,16 +155,11 @@ export function AppShell({
               role="status"
             >
               <p className="text-sm leading-6 text-(--fg)">
-                <span className="font-bold">Email is not set up yet.</span>{" "}
-                Until it is, signers and new users will not receive messages
-                from this site.
-              </p>
+                <span className="font-bold">{localizedMessages.extracted.componentsLayoutAppShell.emailIsNotSetUpYet}</span>{" "}{localizedMessages.extracted.componentsLayoutAppShell.untilItIsSignersAndNew}</p>
               <Link
                 className="shrink-0 text-sm font-bold text-(--warning) underline underline-offset-4"
                 href="/settings#organization"
-              >
-                Finish email setup
-              </Link>
+              >{localizedMessages.extracted.componentsLayoutAppShell.finishEmailSetup}</Link>
             </div>
           ) : null}
           {children}

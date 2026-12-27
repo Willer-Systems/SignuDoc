@@ -1,4 +1,9 @@
 "use client";
+import { messages as residualMessages } from "@/lib/i18n";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useEffect, useState } from "react";
 
@@ -205,31 +210,19 @@ export function ApiKeysPanel() {
   return (
     <div className="space-y-5 border-t border-(--border) pt-8">
       <div className="space-y-2">
-        <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-          API keys
-        </h3>
-        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-          Let another app create and send envelopes through the{" "}
+        <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsSettingsApiKeysPanel.apiKeys}</h3>
+        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsApiKeysPanel.letAnotherAppCreateAndSend}{" "}
           <a
             className="font-semibold text-(--accent) underline-offset-4 hover:underline"
             href={API_DOCS_URL}
             rel="noreferrer"
             target="_blank"
-          >
-            SignuDoc API
-          </a>
-          . A key acts as the administrator who made it: what it sends shows in
-          their documents. Keys skip two-step sign-in, so keep them in the
-          app&apos;s secret settings, never in a browser, and revoke one as soon
-          as it may have leaked.
-        </p>
+          >{localizedMessages.extracted.componentsSettingsApiKeysPanel.signudocApi}</a>{localizedMessages.extracted.componentsSettingsApiKeysPanel.aKeyActsAsTheAdministrator}</p>
       </div>
 
       <div className="grid max-w-xl gap-4 sm:grid-cols-3">
         <label className="grid gap-1.5 sm:col-span-3">
-          <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-            Name
-          </span>
+          <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsSettingsApiKeysPanel.name}</span>
           <input
             autoComplete="off"
             className="field-input"
@@ -237,14 +230,12 @@ export function ApiKeysPanel() {
             maxLength={80}
             name="api-key-name"
             onChange={(event) => setName(event.target.value)}
-            placeholder="For example: Billing app"
+            placeholder={localizedMessages.extracted.componentsSettingsApiKeysPanel.forExampleBillingApp}
             value={name}
           />
         </label>
         <label className="grid gap-1.5">
-          <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-            Access
-          </span>
+          <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsSettingsApiKeysPanel.access}</span>
           <select
             className="field-input"
             disabled={isCreating}
@@ -254,14 +245,12 @@ export function ApiKeysPanel() {
             }
             value={scope}
           >
-            <option value="write">Read and write</option>
-            <option value="read">Read only</option>
+            <option value="write">{localizedMessages.extracted.componentsSettingsApiKeysPanel.readAndWrite}</option>
+            <option value="read">{localizedMessages.extracted.componentsSettingsApiKeysPanel.readOnly}</option>
           </select>
         </label>
         <label className="grid gap-1.5">
-          <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-            Expires
-          </span>
+          <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsSettingsApiKeysPanel.expires}</span>
           <select
             className="field-input"
             disabled={isCreating}
@@ -269,10 +258,10 @@ export function ApiKeysPanel() {
             onChange={(event) => setExpiry(event.target.value)}
             value={expiry}
           >
-            <option value="30">In 30 days</option>
-            <option value="90">In 90 days</option>
-            <option value="365">In a year</option>
-            <option value="never">Never</option>
+            <option value="30">{localizedMessages.extracted.componentsSettingsApiKeysPanel.in30Days}</option>
+            <option value="90">{localizedMessages.extracted.componentsSettingsApiKeysPanel.in90Days}</option>
+            <option value="365">{localizedMessages.extracted.componentsSettingsApiKeysPanel.inAYear}</option>
+            <option value="never">{localizedMessages.extracted.componentsSettingsApiKeysPanel.never}</option>
           </select>
         </label>
         <div className="flex items-end">
@@ -282,7 +271,7 @@ export function ApiKeysPanel() {
             onClick={() => void createKey()}
             type="button"
           >
-            {isCreating ? "Creating..." : "Create key"}
+            {isCreating ? residualMessages.residualUi.src_components_settings_api_keys_panel.m4372656174696e672e2e2e : residualMessages.residualUi.src_components_settings_api_keys_panel.m437265617465206b6579}
           </button>
         </div>
       </div>
@@ -293,9 +282,7 @@ export function ApiKeysPanel() {
           data-testid="new-api-key"
           role="status"
         >
-          <p className="text-sm font-semibold text-(--fg)">
-            Copy the key for {newKey.name} now. It is not shown again.
-          </p>
+          <p className="text-sm font-semibold text-(--fg)">{localizedMessages.extracted.componentsSettingsApiKeysPanel.copyTheKeyFor}{newKey.name}{localizedMessages.extracted.componentsSettingsApiKeysPanel.nowItIsNotShownAgain}</p>
           <code className="block overflow-x-auto rounded-lg border border-(--border) bg-(--paper) px-3 py-2 font-mono text-sm break-all text-(--fg)">
             {newKey.key}
           </code>
@@ -305,15 +292,13 @@ export function ApiKeysPanel() {
               onClick={() => void copyKey()}
               type="button"
             >
-              {copied ? "Copied" : "Copy"}
+              {copied ? residualMessages.residualUi.src_components_settings_api_keys_panel.m436f70696564 : residualMessages.residualUi.src_components_settings_api_keys_panel.m436f7079}
             </button>
             <button
               className="btn-quiet"
               onClick={() => setNewKey(null)}
               type="button"
-            >
-              Done
-            </button>
+            >{localizedMessages.extracted.componentsSettingsApiKeysPanel.done}</button>
           </div>
         </div>
       ) : null}
@@ -338,16 +323,14 @@ export function ApiKeysPanel() {
             className="btn-quiet"
             onClick={() => setRevision((value) => value + 1)}
             type="button"
-          >
-            Try again
-          </button>
+          >{localizedMessages.extracted.componentsSettingsApiKeysPanel.tryAgain}</button>
         </div>
       ) : null}
 
       {keys === null ? null : keys.length === 0 ? (
-        <p className="text-sm text-(--secondary)">No keys yet.</p>
+        <p className="text-sm text-(--secondary)">{localizedMessages.extracted.componentsSettingsApiKeysPanel.noKeysYet}</p>
       ) : (
-        <ul aria-label="API keys" className="grid max-w-2xl gap-3">
+        <ul aria-label={localizedMessages.extracted.componentsSettingsApiKeysPanel.apiKeys} className="grid max-w-2xl gap-3">
           {keys.map((key) => {
             const state = keyState(key, now);
             const lastUsed = formatDate(key.lastUsedAt);
@@ -361,24 +344,21 @@ export function ApiKeysPanel() {
                   </p>
                   <span className={`pill ${state.tone}`}>{state.label}</span>
                   <span className="pill pill-neutral">
-                    {key.scope === "write" ? "Read and write" : "Read only"}
+                    {key.scope === "write" ? residualMessages.residualUi.src_components_settings_api_keys_panel.m5265616420616e64207772697465 : residualMessages.residualUi.src_components_settings_api_keys_panel.m52656164206f6e6c79}
                   </span>
                 </div>
                 <p className="font-mono text-sm text-(--secondary)">
                   {key.prefix}…
                 </p>
-                <p className="text-sm text-(--secondary)">
-                  Made by {key.ownerName} on {formatDate(key.createdAt)}.{" "}
-                  {lastUsed ? `Last used ${lastUsed}.` : "Not used yet."}
+                <p className="text-sm text-(--secondary)">{localizedMessages.extracted.componentsSettingsApiKeysPanel.madeBy}{key.ownerName}{localizedMessages.extracted.componentsSettingsApiKeysPanel.on}{formatDate(key.createdAt)}.{" "}
+                  {lastUsed ? `Last used ${lastUsed}.` : residualMessages.residualUi.src_components_settings_api_keys_panel.m4e6f742075736564207965742e}
                   {key.revokedAt === null && expires
                     ? ` Expires ${expires}.`
                     : ""}
                 </p>
                 {state.label === "Stopped" ? (
                   <p className="text-sm text-(--secondary)">
-                    {key.ownerName} is closing their account, so apps using this
-                    key are turned away. It is deleted with the account.
-                  </p>
+                    {key.ownerName}{localizedMessages.extracted.componentsSettingsApiKeysPanel.isClosingTheirAccountSoApps}</p>
                 ) : null}
                 {state.revocable ? (
                   <div className="flex flex-wrap items-center gap-2">
@@ -386,8 +366,8 @@ export function ApiKeysPanel() {
                       <>
                         <span className="text-sm text-(--secondary)">
                           {state.label === "Stopped"
-                            ? "Revoke this key? It can never be used again."
-                            : "Revoke this key? Apps using it stop working at once."}
+                            ? residualMessages.residualUi.src_components_settings_api_keys_panel.m5265766f6b652074686973206b65793f2049742063616e206e65766572206265207573656420616761696e2e
+                            : residualMessages.residualUi.src_components_settings_api_keys_panel.m5265766f6b652074686973206b65793f2041707073207573696e672069742073746f7020776f726b696e67206174206f6e63652e}
                         </span>
                         <button
                           className="btn-quiet btn-quiet-danger"
@@ -395,16 +375,14 @@ export function ApiKeysPanel() {
                           onClick={() => void revokeKey(key)}
                           type="button"
                         >
-                          {pendingId === key.id ? "Revoking..." : "Revoke"}
+                          {pendingId === key.id ? residualMessages.residualUi.src_components_settings_api_keys_panel.m5265766f6b696e672e2e2e : residualMessages.residualUi.src_components_settings_api_keys_panel.m5265766f6b65}
                         </button>
                         <button
                           className="btn-quiet"
                           disabled={pendingId !== null}
                           onClick={() => setRevokingId(null)}
                           type="button"
-                        >
-                          Cancel
-                        </button>
+                        >{localizedMessages.extracted.componentsSettingsApiKeysPanel.cancel}</button>
                       </>
                     ) : (
                       <button
@@ -413,9 +391,7 @@ export function ApiKeysPanel() {
                         disabled={pendingId !== null}
                         onClick={() => setRevokingId(key.id)}
                         type="button"
-                      >
-                        Revoke
-                      </button>
+                      >{localizedMessages.extracted.componentsSettingsApiKeysPanel.revoke}</button>
                     )}
                   </div>
                 ) : null}

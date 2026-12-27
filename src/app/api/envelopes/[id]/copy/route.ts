@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
@@ -83,7 +84,7 @@ export async function POST(
     });
 
     return NextResponse.json(
-      { error: "Unable to copy this envelope." },
+      { error: localizedMessages.extracted.appApiEnvelopesIdCopyRoute.unableToCopyThisEnvelope },
       { headers: noStore, status: 500 },
     );
   }

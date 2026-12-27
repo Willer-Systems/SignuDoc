@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { ApiKeyError, revokeApiKey } from "@/lib/api-keys";
@@ -56,7 +57,7 @@ export async function DELETE(request: Request, context: ApiKeyRouteContext) {
     });
 
     return NextResponse.json(
-      { error: "The key could not be revoked." },
+      { error: localizedMessages.extracted.appApiAdminApiKeysIdRoute.theKeyCouldNotBeRevoked },
       { headers: noStore, status: 500 },
     );
   }

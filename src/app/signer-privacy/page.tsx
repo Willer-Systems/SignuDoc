@@ -1,3 +1,6 @@
+
+import { messages as coverageMessages } from "../../lib/i18n/index.ts";
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -14,8 +17,8 @@ import { resolveSignerPrivacyPage } from "@/lib/signer-privacy";
 import { isHostedMode } from "@/lib/utils/env";
 
 export const metadata: Metadata = {
-  description: "How your information is used when you sign a document here.",
-  title: "Privacy notice for signers",
+  description: localizedMessages.extracted.appSignerPrivacyPage.howYourInformationIsUsedWhen,
+  title: localizedMessages.extracted.appSignerPrivacyPage.privacyNoticeForSigners,
 };
 
 async function loadSignerPrivacySettings(): Promise<ResolvedSettings> {
@@ -53,83 +56,54 @@ export default async function SignerPrivacyPage() {
     <PublicDocumentShell
       description={notice.description}
       lastUpdated="2026-11-13"
-      title="Privacy notice for signers"
+      title={localizedMessages.extracted.appSignerPrivacyPage.privacyNoticeForSigners}
     >
       <section className="space-y-3">
-        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          Who is responsible
-        </h2>
+        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.appSignerPrivacyPage.whoIsResponsible}</h2>
         <p>
-          {notice.organizationSubject} is responsible for your information (the
-          &ldquo;controller&rdquo;).{" "}
+          {notice.organizationSubject}{localizedMessages.extracted.appSignerPrivacyPage.isResponsibleForYourInformationThe}{" "}
           {notice.contact ? (
-            <>
-              Contact them at{" "}
+            <>{localizedMessages.extracted.appSignerPrivacyPage.contactThemAt}{" "}
               <a className="underline" href={notice.contact.href}>
                 {notice.contact.address}
               </a>
               .
             </>
           ) : (
-            "Contact them through the person who sent you the document."
+            coverageMessages.coverageUi.src_app_signer_privacy_page.m436f6e74616374207468656d207468726f7567682074686520706572736f6e2077686f2073656e7420796f752074686520646f63756d656e742e
           )}
         </p>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          What is collected
-        </h2>
+        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.appSignerPrivacyPage.whatIsCollected}</h2>
         <ul className="list-disc space-y-2 pl-6">
-          <li>Your name and email address, given by the sender.</li>
-          <li>
-            What you enter: your signature or initials (typed or drawn), dates,
-            text and checkboxes, or your reason for declining.
-          </li>
-          <li>
-            Evidence of signing: when you opened, agreed and signed, your IP
-            address, your browser&apos;s description of itself, and the checks
-            you passed (such as an emailed code).
-          </li>
-          <li>Records of the emails sent to you about the document.</li>
+          <li>{localizedMessages.extracted.appSignerPrivacyPage.yourNameAndEmailAddressGiven}</li>
+          <li>{localizedMessages.extracted.appSignerPrivacyPage.whatYouEnterYourSignatureOr}</li>
+          <li>{localizedMessages.extracted.appSignerPrivacyPage.evidenceOfSigningWhenYouOpened}</li>
+          <li>{localizedMessages.extracted.appSignerPrivacyPage.recordsOfTheEmailsSentTo}</li>
         </ul>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          Why, and on what basis
-        </h2>
-        <p>
-          To let you review and sign the document, to deliver copies, and to
-          keep evidence of who signed what and when. The basis is taking steps
-          for or performing a contract you are part of (GDPR Article 6(1)(b)),
-          the organization&apos;s legitimate interest in being able to prove the
-          agreement (Article 6(1)(f)), and any legal duty to keep records
-          (Article 6(1)(c)).
-        </p>
+        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.appSignerPrivacyPage.whyAndOnWhatBasis}</h2>
+        <p>{localizedMessages.extracted.appSignerPrivacyPage.toLetYouReviewAndSign}</p>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          Who else handles it
-        </h2>
+        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.appSignerPrivacyPage.whoElseHandlesIt}</h2>
         <p>{notice.processors}</p>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          How long it is kept
-        </h2>
+        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.appSignerPrivacyPage.howLongItIsKept}</h2>
         <p>
-          {notice.retention} Unsent drafts are deleted after{" "}
-          {String(STALE_DRAFT_RETENTION_DAYS)} days without changes.
-        </p>
+          {notice.retention}{localizedMessages.extracted.appSignerPrivacyPage.unsentDraftsAreDeletedAfter}{" "}
+          {String(STALE_DRAFT_RETENTION_DAYS)}{localizedMessages.extracted.appSignerPrivacyPage.daysWithoutChanges}</p>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          Your rights
-        </h2>
+        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.appSignerPrivacyPage.yourRights}</h2>
         <p>{notice.rights}</p>
       </section>
     </PublicDocumentShell>

@@ -1,4 +1,11 @@
 "use client";
+import { messages as coverageMessages } from "../../lib/i18n/index.ts";
+
+import { messages as residualMessages } from "@/lib/i18n";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
@@ -80,14 +87,14 @@ const consentTimingOptions: Array<{
   {
     atFinish: false,
     description:
-      "Signers agree before the document opens. Choose this if you send consumers anything a law says they must get in writing, such as loan or insurance notices.",
-    label: "Before they see the document",
+      localizedMessages.extracted.componentsSettingsOrganizationSettings.signersAgreeBeforeTheDocumentOpens,
+    label: localizedMessages.extracted.componentsSettingsOrganizationSettings.beforeTheySeeTheDocument,
   },
   {
     atFinish: true,
     description:
-      "Signers open the document straight away and agree in the Finish dialog, just before they sign. Approvers, Part 11 envelopes and certificate signatures still agree first.",
-    label: "When they finish signing",
+      localizedMessages.extracted.componentsSettingsOrganizationSettings.signersOpenTheDocumentStraightAway,
+    label: localizedMessages.extracted.componentsSettingsOrganizationSettings.whenTheyFinishSigning,
   },
 ];
 
@@ -98,17 +105,17 @@ const signupModeOptions: Array<{
 }> = [
   {
     description:
-      "Only people whose email address is at one of your domains can create an account.",
-    label: "People at my organization",
+      localizedMessages.extracted.componentsSettingsOrganizationSettings.onlyPeopleWhoseEmailAddressIs,
+    label: localizedMessages.extracted.componentsSettingsOrganizationSettings.peopleAtMyOrganization,
     value: "domains",
   },
   {
-    description: "Nobody new can create an account.",
+    description: localizedMessages.extracted.componentsSettingsOrganizationSettings.nobodyNewCanCreateAnAccount,
     label: "Nobody",
     value: "closed",
   },
   {
-    description: "Anyone who finds this site can create an account.",
+    description: localizedMessages.extracted.componentsSettingsOrganizationSettings.anyoneWhoFindsThisSiteCan,
     label: "Anyone",
     value: "open",
   },
@@ -258,14 +265,9 @@ export function OrganizationSettings({
     >
       <div className="space-y-8">
         <div className="space-y-2">
-          <p className="section-eyebrow">Administrator</p>
-          <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-(--fg)">
-            Organization
-          </h2>
-          <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-            These settings apply to everyone who uses this site. Only you, the
-            administrator, can see and change them.
-          </p>
+          <p className="section-eyebrow">{localizedMessages.extracted.componentsSettingsOrganizationSettings.administrator}</p>
+          <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-(--fg)">{localizedMessages.extracted.componentsSettingsOrganizationSettings.organization}</h2>
+          <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsOrganizationSettings.theseSettingsApplyToEveryoneWho}</p>
         </div>
 
         {feedback ? (
@@ -284,8 +286,8 @@ export function OrganizationSettings({
             <FieldShell
               disabled={isSaving}
               error={errors.organizationName}
-              helper="Shown in the header and in every email this site sends."
-              label="Organization name"
+              helper={residualMessages.residualUi.src_components_settings_organization_settings.m53686f776e20696e207468652068656164657220616e6420696e20657665727920656d61696c207468697320736974652073656e64732e}
+              label={localizedMessages.extracted.componentsSettingsOrganizationSettings.organizationName}
               name="organization-name"
               onChange={handleChange("organizationName")}
               readOnly={false}
@@ -308,13 +310,11 @@ export function OrganizationSettings({
           ) : null}
 
           <fieldset className="space-y-4 border-t border-(--border) pt-8">
-            <legend className="float-left mb-4 w-full text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-              Who can create an account
-            </legend>
+            <legend className="float-left mb-4 w-full text-lg font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsSettingsOrganizationSettings.whoCanCreateAnAccount}</legend>
             <p className="clear-both max-w-2xl text-sm leading-6 text-(--secondary)">
               {values.part11Mode
-                ? "Part 11 mode is on, so this covers signers too. A Part 11 envelope goes only to someone with an account here whose identity an administrator has confirmed under People, so choose a rule that lets the people you send to create one."
-                : "This is about people who send documents. People who are sent a document to sign don't need an account."}
+                ? residualMessages.residualUi.src_components_settings_organization_settings.m50617274203131206d6f6465206973206f6e2c20736f207468697320636f76657273207369676e65727320746f6f2e2041205061727420313120656e76656c6f706520676f6573206f6e6c7920746f20736f6d656f6e65207769746820616e206163636f756e7420686572652077686f7365206964656e7469747920616e2061646d696e6973747261746f722068617320636f6e6669726d656420756e6465722050656f706c652c20736f2063686f6f736520612072756c652074686174206c657473207468652070656f706c6520796f752073656e6420746f20637265617465206f6e652e
+                : residualMessages.residualUi.src_components_settings_organization_settings.m546869732069732061626f75742070656f706c652077686f2073656e6420646f63756d656e74732e2050656f706c652077686f206172652073656e74206120646f63756d656e7420746f207369676e20646f6e2774206e65656420616e206163636f756e742e}
             </p>
             <div className="space-y-3">
               {signupModeOptions.map((option) => (
@@ -347,11 +347,11 @@ export function OrganizationSettings({
                 <FieldShell
                   disabled={isSaving}
                   error={errors.allowedEmailDomains}
-                  helper="Separate several domains with commas."
-                  label="Email domains"
+                  helper={residualMessages.residualUi.src_components_settings_organization_settings.m5365706172617465207365766572616c20646f6d61696e73207769746820636f6d6d61732e}
+                  label={localizedMessages.extracted.componentsSettingsOrganizationSettings.emailDomains}
                   name="allowed-email-domains"
                   onChange={handleChange("allowedEmailDomains")}
-                  placeholder="yourcompany.com"
+                  placeholder={localizedMessages.extracted.componentsSettingsOrganizationSettings.yourcompanyCom}
                   readOnly={false}
                   value={values.allowedEmailDomains}
                 />
@@ -360,19 +360,17 @@ export function OrganizationSettings({
           </fieldset>
 
           <div className="space-y-5 border-t border-(--border) pt-8">
-            <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-              Email addresses
-            </h3>
+            <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsSettingsOrganizationSettings.emailAddresses}</h3>
             <div className="grid gap-4 sm:grid-cols-2">
               <FieldShell
                 disabled={isSaving || values.senderAddressFromEnv}
                 error={errors.senderAddress}
                 helper={
                   values.senderAddressFromEnv
-                    ? "Set by the EMAIL_FROM (or RESEND_FROM_EMAIL) environment variable."
-                    : "The address emails come from, at a domain you own. A subdomain such as notifications@sign.yourcompany.com keeps this site's mail apart from your everyday email."
+                    ? residualMessages.residualUi.src_components_settings_organization_settings.m5365742062792074686520454d41494c5f46524f4d20286f7220524553454e445f46524f4d5f454d41494c2920656e7669726f6e6d656e74207661726961626c652e
+                    : coverageMessages.coverageUi.src_components_settings_organization_settings.m546865206164647265737320656d61696c7320636f6d652066726f6d2c206174206120646f6d61696e20796f75206f776e2e204120737562646f6d61696e2073756368206173206e6f74696669636174696f6e73407369676e2e796f7572636f6d70616e792e636f6d206b65657073207468697320736974652773206d61696c2061706172742066726f6d20796f757220657665727964617920656d61696c2e
                 }
-                label="Send email from"
+                label={localizedMessages.extracted.componentsSettingsOrganizationSettings.sendEmailFrom}
                 name="sender-address"
                 onChange={handleChange("senderAddress")}
                 placeholder="sign@yourcompany.com"
@@ -385,10 +383,10 @@ export function OrganizationSettings({
                 error={errors.supportAddress}
                 helper={
                   values.supportAddressFromEnv
-                    ? "Set by the SUPPORT_EMAIL environment variable."
-                    : "Where replies and questions from signers go."
+                    ? residualMessages.residualUi.src_components_settings_organization_settings.m5365742062792074686520535550504f52545f454d41494c20656e7669726f6e6d656e74207661726961626c652e
+                    : residualMessages.residualUi.src_components_settings_organization_settings.m5768657265207265706c69657320616e64207175657374696f6e732066726f6d207369676e65727320676f2e
                 }
-                label="Support address"
+                label={localizedMessages.extracted.componentsSettingsOrganizationSettings.supportAddress}
                 name="support-address"
                 onChange={handleChange("supportAddress")}
                 placeholder="help@yourcompany.com"
@@ -402,19 +400,14 @@ export function OrganizationSettings({
           {!values.hosted ? (
             <div className="space-y-5 border-t border-(--border) pt-8">
               <div className="space-y-2">
-                <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-                  Your terms and privacy policy
-                </h3>
-                <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-                  Optional. Links to pages on your own website, shown in the
-                  footer of this site and of its emails.
-                </p>
+                <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsSettingsOrganizationSettings.yourTermsAndPrivacyPolicy}</h3>
+                <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsOrganizationSettings.optionalLinksToPagesOnYour}</p>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <FieldShell
                   disabled={isSaving}
                   error={errors.termsUrl}
-                  label="Terms link"
+                  label={localizedMessages.extracted.componentsSettingsOrganizationSettings.termsLink}
                   name="terms-url"
                   onChange={handleChange("termsUrl")}
                   placeholder="https://yourcompany.com/terms"
@@ -424,7 +417,7 @@ export function OrganizationSettings({
                 <FieldShell
                   disabled={isSaving}
                   error={errors.privacyUrl}
-                  label="Privacy policy link"
+                  label={localizedMessages.extracted.componentsSettingsOrganizationSettings.privacyPolicyLink}
                   name="privacy-url"
                   onChange={handleChange("privacyUrl")}
                   placeholder="https://yourcompany.com/privacy"
@@ -432,41 +425,26 @@ export function OrganizationSettings({
                   value={values.privacyUrl}
                 />
               </div>
-              <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-                Without a privacy policy link, signers see{" "}
+              <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsOrganizationSettings.withoutAPrivacyPolicyLinkSigners}{" "}
                 <a
                   className="font-semibold text-(--accent-ink) underline decoration-[rgb(var(--accent-rgb)/0.35)] underline-offset-4"
                   href="/signer-privacy"
                   target="_blank"
-                >
-                  a notice built from these settings
-                </a>
-                . Check that it is right for your organization.
-              </p>
+                >{localizedMessages.extracted.componentsSettingsOrganizationSettings.aNoticeBuiltFromTheseSettings}</a>{localizedMessages.extracted.componentsSettingsOrganizationSettings.checkThatItIsRightFor}</p>
             </div>
           ) : null}
 
           {!values.hosted ? (
             <div className="space-y-5 border-t border-(--border) pt-8">
               <div className="space-y-2">
-                <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-                  What signers agree to before signing
-                </h3>
-                <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-                  Optional. Signers read this and tick a box to agree to use
-                  electronic records and signatures before they sign. Leave it
-                  empty to use the standard text, or press &ldquo;Start from the
-                  standard text&rdquo; to edit it. The words each signer saw are
-                  kept with their record.
-                </p>
+                <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsSettingsOrganizationSettings.whatSignersAgreeToBeforeSigning}</h3>
+                <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsOrganizationSettings.optionalSignersReadThisAndTick}</p>
               </div>
               <Field className="gap-2 text-sm">
                 <FieldLabel
                   className="text-[0.8125rem] font-semibold text-(--secondary)"
                   htmlFor="consent-disclosure"
-                >
-                  Disclosure text
-                </FieldLabel>
+                >{localizedMessages.extracted.componentsSettingsOrganizationSettings.disclosureText}</FieldLabel>
                 <Textarea
                   aria-describedby="consent-disclosure-description"
                   aria-invalid={errors.consentDisclosure ? true : undefined}
@@ -480,7 +458,7 @@ export function OrganizationSettings({
                   maxLength={6000}
                   name="consent-disclosure"
                   onChange={(event) => setConsentDisclosure(event.target.value)}
-                  placeholder="Standard text"
+                  placeholder={localizedMessages.extracted.componentsSettingsOrganizationSettings.standardText}
                   value={values.consentDisclosure}
                 />
                 {errors.consentDisclosure ? (
@@ -494,12 +472,7 @@ export function OrganizationSettings({
                   <FieldDescription
                     className="text-xs leading-5 text-(--tertiary)"
                     id="consent-disclosure-description"
-                  >
-                    Separate paragraphs with a blank line. Start a line with ##
-                    and a space to make a heading. Write {"{sender}"} where the
-                    sender&apos;s name goes and {"{contact}"} where the address
-                    to write to goes.
-                  </FieldDescription>
+                  >{localizedMessages.extracted.componentsSettingsOrganizationSettings.separateParagraphsWithABlankLine}{"{sender}"}{localizedMessages.extracted.componentsSettingsOrganizationSettings.whereTheSenderSNameGoes}{"{contact}"}{localizedMessages.extracted.componentsSettingsOrganizationSettings.whereTheAddressToWriteTo}</FieldDescription>
                 )}
                 <p className="text-xs leading-5 text-(--secondary)">
                   {CUSTOM_DISCLOSURE_LEGAL_NOTE}
@@ -512,23 +485,17 @@ export function OrganizationSettings({
                     setConsentDisclosure(values.defaultConsentDisclosure)
                   }
                   variant="secondary"
-                >
-                  Start from the standard text
-                </ShellButton>
+                >{localizedMessages.extracted.componentsSettingsOrganizationSettings.startFromTheStandardText}</ShellButton>
                 {values.consentDisclosure.length > 0 ? (
                   <ShellButton
                     disabled={isSaving}
                     onClick={() => setConsentDisclosure("")}
                     variant="ghost"
-                  >
-                    Use the standard text
-                  </ShellButton>
+                  >{localizedMessages.extracted.componentsSettingsOrganizationSettings.useTheStandardText}</ShellButton>
                 ) : null}
               </div>
               <fieldset className="space-y-3">
-                <legend className="mb-3 text-[0.8125rem] font-semibold text-(--secondary)">
-                  When signers agree
-                </legend>
+                <legend className="mb-3 text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsSettingsOrganizationSettings.whenSignersAgree}</legend>
                 {consentTimingOptions.map((option) => (
                   <label
                     className="flex cursor-pointer items-start gap-3 rounded-2xl bg-(--surface) px-4 py-3.5 ring-2 ring-transparent transition has-[:checked]:bg-(--accent-softer) has-[:checked]:ring-(--accent)"
@@ -565,16 +532,8 @@ export function OrganizationSettings({
 
           <div className="space-y-5 border-t border-(--border) pt-8">
             <div className="space-y-2">
-              <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-                How long to keep finished documents
-              </h3>
-              <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-                Optional. After this many days a completed, declined or voided
-                envelope is deleted with its audit trail. Its sender is emailed
-                30 days before. Leave empty to keep them until someone deletes
-                them. Many records must be kept for years, so check what applies
-                to you before setting this.
-              </p>
+              <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsSettingsOrganizationSettings.howLongToKeepFinishedDocuments}</h3>
+              <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsOrganizationSettings.optionalAfterThisManyDaysA}</p>
             </div>
             <div className="max-w-xs">
               <FieldShell
@@ -582,13 +541,13 @@ export function OrganizationSettings({
                 error={errors.retentionDays}
                 helper={
                   values.part11Mode
-                    ? "Off while Part 11 mode is on: those records are deleted by hand only."
+                    ? residualMessages.residualUi.src_components_settings_organization_settings.m4f6666207768696c652050617274203131206d6f6465206973206f6e3a2074686f7365207265636f726473206172652064656c657465642062792068616e64206f6e6c792e
                     : undefined
                 }
-                label="Days to keep"
+                label={localizedMessages.extracted.componentsSettingsOrganizationSettings.daysToKeep}
                 name="retention-days"
                 onChange={handleChange("retentionDays")}
-                placeholder="Keep until deleted"
+                placeholder={localizedMessages.extracted.componentsSettingsOrganizationSettings.keepUntilDeleted}
                 readOnly={false}
                 value={values.retentionDays}
               />
@@ -596,7 +555,7 @@ export function OrganizationSettings({
           </div>
 
           <ShellButton className="w-fit" loading={isSaving} type="submit">
-            {isSaving ? "Saving..." : "Save organization settings"}
+            {isSaving ? residualMessages.residualUi.src_components_settings_organization_settings.m536176696e672e2e2e : residualMessages.residualUi.src_components_settings_organization_settings.m53617665206f7267616e697a6174696f6e2073657474696e6773}
           </ShellButton>
         </form>
 
@@ -634,9 +593,7 @@ export function OrganizationSettings({
                 <ShellButton
                   onClick={() => setIsDisclosureNoticeOpen(false)}
                   variant="secondary"
-                >
-                  Cancel
-                </ShellButton>
+                >{localizedMessages.extracted.componentsSettingsOrganizationSettings.cancel}</ShellButton>
                 <ShellButton onClick={() => void saveSettings(true)}>
                   {CUSTOM_DISCLOSURE_NOTICE.agree}
                 </ShellButton>
@@ -770,9 +727,7 @@ function EmailSetupPanel() {
 
   return (
     <div className="space-y-5 border-t border-(--border) pt-8" id="email-setup">
-      <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-        Email setup
-      </h3>
+      <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsSettingsOrganizationSettings.emailSetup}</h3>
 
       {loadError ? (
         <p className="notice notice-danger" role="alert">
@@ -782,7 +737,7 @@ function EmailSetupPanel() {
 
       {!summary ? (
         loadError ? null : (
-          <p className="text-sm text-(--secondary)">Checking email…</p>
+          <p className="text-sm text-(--secondary)">{localizedMessages.extracted.componentsSettingsOrganizationSettings.checkingEmail}</p>
         )
       ) : (
         <div
@@ -834,7 +789,7 @@ function EmailSetupPanel() {
             onClick={() => void runAction("add_domain")}
           >
             {pendingAction === "add_domain"
-              ? "Adding..."
+              ? residualMessages.residualUi.src_components_settings_organization_settings.m416464696e672e2e2e
               : `Set up ${status.domain}`}
           </ShellButton>
         ) : null}
@@ -844,7 +799,7 @@ function EmailSetupPanel() {
             loading={pendingAction === "recheck"}
             onClick={() => void runAction("recheck")}
           >
-            {pendingAction === "recheck" ? "Checking..." : "Check DNS records"}
+            {pendingAction === "recheck" ? residualMessages.residualUi.src_components_settings_organization_settings.m436865636b696e672e2e2e : residualMessages.residualUi.src_components_settings_organization_settings.m436865636b20444e53207265636f726473}
           </ShellButton>
         ) : null}
         {canSendTest ? (
@@ -855,16 +810,14 @@ function EmailSetupPanel() {
             variant="secondary"
           >
             {pendingAction === "send_test"
-              ? "Sending..."
-              : "Send me a test email"}
+              ? residualMessages.residualUi.src_components_settings_organization_settings.m53656e64696e672e2e2e
+              : residualMessages.residualUi.src_components_settings_organization_settings.m53656e64206d652061207465737420656d61696c}
           </ShellButton>
         ) : null}
         {status?.state === "restricted_key" ||
         status?.state === "error" ||
         status?.state === "test_sender" ? (
-          <ShellButton href={RESEND_DOMAINS_URL} variant="ghost">
-            Open Resend
-          </ShellButton>
+          <ShellButton href={RESEND_DOMAINS_URL} variant="ghost">{localizedMessages.extracted.componentsSettingsOrganizationSettings.openResend}</ShellButton>
         ) : null}
       </div>
 
@@ -900,7 +853,7 @@ function describeEmailStatus(status: EmailStatus): {
           "This is a development setup. Emails are saved to a folder on this machine instead of being sent.",
         ],
         ready: true,
-        title: "Emails are being captured, not sent",
+        title: localizedMessages.extracted.componentsSettingsOrganizationSettings.emailsAreBeingCapturedNotSent,
       };
     case "capture_refused":
       return status.onVercel
@@ -916,7 +869,7 @@ function describeEmailStatus(status: EmailStatus): {
               {
                 link: {
                   href: RESEND_MARKETPLACE_URL,
-                  label: "Resend on the Vercel Marketplace",
+                  label: localizedMessages.extracted.componentsSettingsOrganizationSettings.resendOnTheVercelMarketplace,
                 },
                 text: "Connect Resend and check that RESEND_API_KEY is listed for Production.",
               },
@@ -924,7 +877,7 @@ function describeEmailStatus(status: EmailStatus): {
                 text: "Open Deployments, open the ••• menu on the latest Production deployment and choose Redeploy, then reload this page.",
               },
             ],
-            title: "Email cannot be sent with EMAIL_DRIVER=capture",
+            title: localizedMessages.extracted.componentsSettingsOrganizationSettings.emailCannotBeSentWithEmail,
           }
         : {
             lines: [
@@ -938,13 +891,13 @@ function describeEmailStatus(status: EmailStatus): {
               {
                 link: {
                   href: "https://resend.com/api-keys",
-                  label: "Resend API keys",
+                  label: localizedMessages.extracted.componentsSettingsOrganizationSettings.resendApiKeys,
                 },
                 text: "Configure a delivery provider by setting RESEND_API_KEY if it is not set already.",
               },
               { text: "Restart the app, then reload this page." },
             ],
-            title: "Email cannot be sent with EMAIL_DRIVER=capture",
+            title: localizedMessages.extracted.componentsSettingsOrganizationSettings.emailCannotBeSentWithEmail,
           };
     case "missing_key":
       return status.onVercel
@@ -957,7 +910,7 @@ function describeEmailStatus(status: EmailStatus): {
               {
                 link: {
                   href: RESEND_MARKETPLACE_URL,
-                  label: "Resend on the Vercel Marketplace",
+                  label: localizedMessages.extracted.componentsSettingsOrganizationSettings.resendOnTheVercelMarketplace,
                 },
                 text: "Open Resend on the Vercel Marketplace. Choose Install (or Connect Project if your team already has Resend) and connect it to this project.",
               },
@@ -971,7 +924,7 @@ function describeEmailStatus(status: EmailStatus): {
                 text: "When the new deployment is ready, reload this page.",
               },
             ],
-            title: "Email is not connected",
+            title: localizedMessages.extracted.componentsSettingsOrganizationSettings.emailIsNotConnected,
           }
         : {
             lines: [
@@ -982,7 +935,7 @@ function describeEmailStatus(status: EmailStatus): {
               {
                 link: {
                   href: "https://resend.com/api-keys",
-                  label: "Resend API keys",
+                  label: localizedMessages.extracted.componentsSettingsOrganizationSettings.resendApiKeys,
                 },
                 text: "Create an API key in Resend with full access, so this page can add your domain and check its DNS records.",
               },
@@ -991,7 +944,7 @@ function describeEmailStatus(status: EmailStatus): {
               },
               { text: "Restart the app, then reload this page." },
             ],
-            title: "Email is not connected",
+            title: localizedMessages.extracted.componentsSettingsOrganizationSettings.emailIsNotConnected,
           };
     case "test_sender":
       return {
@@ -1000,7 +953,7 @@ function describeEmailStatus(status: EmailStatus): {
           'Enter an address at your own domain in "Send email from" above and save. The DNS records to add will appear here.',
         ],
         ready: false,
-        title: "Email only reaches you so far",
+        title: localizedMessages.extracted.componentsSettingsOrganizationSettings.emailOnlyReachesYouSoFar,
       };
     case "domain_missing":
       return {
@@ -1030,7 +983,7 @@ function describeEmailStatus(status: EmailStatus): {
           "When that is done, send yourself a test email. If it arrives, email is working.",
         ],
         ready: false,
-        title: "Finish the domain in Resend",
+        title: localizedMessages.extracted.componentsSettingsOrganizationSettings.finishTheDomainInResend,
       };
     case "smtp_incomplete":
       return {
@@ -1044,7 +997,7 @@ function describeEmailStatus(status: EmailStatus): {
           },
           { text: "Restart the app, then reload this page." },
         ],
-        title: "SMTP is not set up yet",
+        title: localizedMessages.extracted.componentsSettingsOrganizationSettings.smtpIsNotSetUpYet,
       };
     case "smtp":
       return {
@@ -1065,7 +1018,7 @@ function describeEmailStatus(status: EmailStatus): {
           `Emails are sent from ${status.senderAddress}, and ${status.domain} is verified.`,
         ],
         ready: true,
-        title: "Email is working",
+        title: localizedMessages.extracted.componentsSettingsOrganizationSettings.emailIsWorking,
       };
     case "error":
       return {
@@ -1073,7 +1026,7 @@ function describeEmailStatus(status: EmailStatus): {
           `Resend could not be asked about this site's email: ${status.message}`,
         ],
         ready: false,
-        title: "Email could not be checked",
+        title: localizedMessages.extracted.componentsSettingsOrganizationSettings.emailCouldNotBeChecked,
       };
   }
 }
@@ -1087,30 +1040,20 @@ function DnsRecordsTable({
 }) {
   if (records.length === 0) {
     return (
-      <p className="text-sm leading-6 text-(--secondary)">
-        Resend did not list any records for {domain}. Open Resend to see them.
-      </p>
+      <p className="text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsOrganizationSettings.resendDidNotListAnyRecords}{domain}{localizedMessages.extracted.componentsSettingsOrganizationSettings.openResendToSeeThem}</p>
     );
   }
 
   return (
     <div className="overflow-x-auto rounded-2xl border border-(--border)">
       <table className="w-full min-w-[640px] border-collapse text-left text-sm">
-        <caption className="sr-only">DNS records to add for {domain}</caption>
+        <caption className="sr-only">{localizedMessages.extracted.componentsSettingsOrganizationSettings.dnsRecordsToAddFor}{domain}</caption>
         <thead>
           <tr className="border-b border-(--border) bg-(--surface) text-xs text-(--tertiary)">
-            <th className="px-4 py-3 font-semibold" scope="col">
-              Type
-            </th>
-            <th className="px-4 py-3 font-semibold" scope="col">
-              Name
-            </th>
-            <th className="px-4 py-3 font-semibold" scope="col">
-              Value
-            </th>
-            <th className="px-4 py-3 font-semibold" scope="col">
-              Status
-            </th>
+            <th className="px-4 py-3 font-semibold" scope="col">{localizedMessages.extracted.componentsSettingsOrganizationSettings.type}</th>
+            <th className="px-4 py-3 font-semibold" scope="col">{localizedMessages.extracted.componentsSettingsOrganizationSettings.name}</th>
+            <th className="px-4 py-3 font-semibold" scope="col">{localizedMessages.extracted.componentsSettingsOrganizationSettings.value}</th>
+            <th className="px-4 py-3 font-semibold" scope="col">{localizedMessages.extracted.componentsSettingsOrganizationSettings.status}</th>
           </tr>
         </thead>
         <tbody>
@@ -1122,8 +1065,7 @@ function DnsRecordsTable({
               <td className="px-4 py-3 font-semibold text-(--fg)">
                 {record.type}
                 {record.priority !== null ? (
-                  <span className="block text-xs font-normal text-(--tertiary)">
-                    Priority {record.priority}
+                  <span className="block text-xs font-normal text-(--tertiary)">{localizedMessages.extracted.componentsSettingsOrganizationSettings.priority}{record.priority}
                   </span>
                 ) : null}
               </td>
@@ -1134,7 +1076,7 @@ function DnsRecordsTable({
                 {record.value}
               </td>
               <td className="px-4 py-3 text-(--secondary)">
-                {record.status === "verified" ? "Found" : "Not found yet"}
+                {record.status === "verified" ? residualMessages.residualUi.src_components_settings_organization_settings.m466f756e64 : residualMessages.residualUi.src_components_settings_organization_settings.m4e6f7420666f756e6420796574}
               </td>
             </tr>
           ))}

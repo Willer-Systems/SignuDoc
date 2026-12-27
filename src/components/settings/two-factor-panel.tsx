@@ -6,12 +6,13 @@ import { encode } from "uqr";
 import { useBranding } from "@/components/layout/branding-provider";
 import { FieldShell, ShellButton } from "@/components/shared/form-shell";
 import { describeTwoFactorPanel } from "@/lib/two-factor-view";
+import { messages } from "@/lib/i18n";
 
 // Two-step sign-in for the signed-in person: set it up with an
 // authenticator app, make new backup codes, or turn it off. The work is
 // done by Better Auth's two-factor endpoints under /api/auth/two-factor.
 
-const GENERIC_ERROR_MESSAGE = "Something went wrong. Please try again.";
+const GENERIC_ERROR_MESSAGE = messages.auth.login.unexpectedError;
 
 type Step =
   | { kind: "idle" }
@@ -42,9 +43,9 @@ async function postAuth(path: string, body: unknown) {
 function describeAuthError(payload: ApiPayload): string {
   switch (payload?.code) {
     case "INVALID_PASSWORD":
-      return "That password is not right.";
+      return messages.auth.twoFactorPanel.invalidPassword;
     case "INVALID_CODE":
-      return "That code is not right. Check the time on your phone and try the newest code.";
+      return messages.auth.twoStep.invalidCode;
     case "PASSWORD_REQUIRED_FOR_TWO_FACTOR":
     case "TWO_FACTOR_REQUIRED_BY_ADMINISTRATOR":
       return payload.message ?? GENERIC_ERROR_MESSAGE;
@@ -84,7 +85,7 @@ function QrCode({ value }: { value: string }) {
 
   return (
     <svg
-      aria-label="QR code for your authenticator app"
+      aria-label={messages.auth.twoFactorPanel.qrCodeLabel}
       className="h-48 w-48 rounded-lg bg-white p-1"
       role="img"
       shapeRendering="crispEdges"
@@ -105,9 +106,9 @@ function BackupCodes({
 }) {
   const download = useMemo(() => {
     const text = [
-      `${productName} backup codes`,
+      messages.auth.twoFactorPanel.backupFileTitle(productName),
       "",
-      "Each code works once, in place of a code from your authenticator app.",
+      messages.auth.twoFactorPanel.backupFileInstruction,
       "",
       ...codes,
       "",
@@ -119,12 +120,10 @@ function BackupCodes({
   return (
     <div className="space-y-3">
       <p className="text-sm leading-6 text-(--secondary)">
-        Keep these backup codes somewhere safe, such as your password manager.
-        Each one works once, in place of a code from your app, if you lose your
-        phone. You will not see them again.
+        {messages.auth.twoFactorPanel.backupDescription}
       </p>
       <ul
-        aria-label="Backup codes"
+        aria-label={messages.auth.twoFactorPanel.backupCodes}
         className="well grid grid-cols-2 gap-2 p-4 font-mono text-sm sm:grid-cols-5"
       >
         {codes.map((code) => (
@@ -132,7 +131,7 @@ function BackupCodes({
         ))}
       </ul>
       <a className="btn-quiet" download="backup-codes.txt" href={download}>
-        Download codes
+        {messages.auth.twoFactorPanel.downloadCodes}
       </a>
     </div>
   );
@@ -188,7 +187,7 @@ export function TwoFactorPanel({
     }
 
     if (!password) {
-      setFeedback({ message: "Enter your password.", tone: "error" });
+      setFeedback({ message: messages.auth.twoFactorPanel.passwordRequired, tone: "error" });
       return;
     }
 
@@ -262,7 +261,7 @@ export function TwoFactorPanel({
 
     if (!/^\d{6}$/.test(trimmed)) {
       setFeedback({
-        message: "Enter the 6-digit code your app shows.",
+        message: messages.auth.twoFactorPanel.codeRequired,
         tone: "error",
       });
       return;
@@ -294,7 +293,7 @@ export function TwoFactorPanel({
       <div className="space-y-5">
         <div className="flex flex-wrap items-center gap-3">
           <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-            Two-step sign-in
+            {messages.auth.twoStep.title}
           </h2>
           <span
             className={`pill ${view.statusTone === "success" ? "pill-success" : "pill-neutral"}`}
@@ -325,14 +324,14 @@ export function TwoFactorPanel({
                       onClick={() => start("codes")}
                       variant="secondary"
                     >
-                      Make new backup codes
+                      {messages.auth.twoFactorPanel.makeBackupCodes}
                     </ShellButton>
                     {view.canDisable ? (
                       <ShellButton
                         onClick={() => start("disable")}
                         variant="secondary"
                       >
-                        Turn off two-step sign-in
+                        {messages.auth.twoFactorPanel.disable}
                       </ShellButton>
                     ) : null}
                   </>
@@ -341,7 +340,7 @@ export function TwoFactorPanel({
                     className="w-fit"
                     onClick={() => start("enable")}
                   >
-                    Set up two-step sign-in
+                    {messages.auth.twoStep.setupTitle}
                   </ShellButton>
                 )}
               </div>
@@ -353,7 +352,7 @@ export function TwoFactorPanel({
                   <FieldShell
                     autoComplete="current-password"
                     disabled={isBusy}
-                    label="Your password"
+                    label={messages.auth.twoFactorPanel.yourPassword}
                     name="two-factor-password"
                     onChange={(event) => {
                       setPassword(event.target.value);
@@ -367,17 +366,17 @@ export function TwoFactorPanel({
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <ShellButton loading={isBusy} type="submit">
                     {step.purpose === "enable"
-                      ? "Continue"
+                      ? messages.auth.twoStep.continue
                       : step.purpose === "codes"
-                        ? "Make new codes"
-                        : "Turn off"}
+                        ? messages.auth.twoFactorPanel.makeNewCodes
+                        : messages.auth.twoFactorPanel.turnOff}
                   </ShellButton>
                   <ShellButton
                     disabled={isBusy}
                     onClick={cancel}
                     variant="secondary"
                   >
-                    Cancel
+                    {messages.auth.passwordReset.cancel}
                   </ShellButton>
                 </div>
               </form>
@@ -389,10 +388,9 @@ export function TwoFactorPanel({
                   <QrCode value={step.totpURI} />
                   <div className="space-y-2 text-sm leading-6 text-(--secondary)">
                     <p>
-                      <span className="font-semibold text-(--fg)">1.</span> Scan
-                      this code with your authenticator app.
+                      <span className="font-semibold text-(--fg)">1.</span>{" "}{messages.auth.twoFactorPanel.scanCode}
                     </p>
-                    <p>Or type in this key:</p>
+                    <p>{messages.auth.twoFactorPanel.manualKey}</p>
                     <p
                       className="font-mono text-(--fg)"
                       data-testid="totp-secret"
@@ -404,7 +402,7 @@ export function TwoFactorPanel({
 
                 <div className="space-y-2">
                   <p className="text-sm font-semibold text-(--fg)">
-                    2. Save your backup codes
+                    {messages.auth.twoFactorPanel.saveBackupCodes}
                   </p>
                   <BackupCodes
                     codes={step.backupCodes}
@@ -414,13 +412,13 @@ export function TwoFactorPanel({
 
                 <form className="space-y-4" noValidate onSubmit={handleCode}>
                   <p className="text-sm font-semibold text-(--fg)">
-                    3. Enter the code your app shows
+                    {messages.auth.twoFactorPanel.enterAppCode}
                   </p>
                   <div className="max-w-xs">
                     <FieldShell
                       autoComplete="one-time-code"
                       disabled={isBusy}
-                      label="6-digit code"
+                      label={messages.auth.twoStep.sixDigitCode}
                       name="two-factor-setup-code"
                       onChange={(event) => {
                         setCode(event.target.value);
@@ -432,14 +430,14 @@ export function TwoFactorPanel({
                   </div>
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <ShellButton loading={isBusy} type="submit">
-                      Turn on two-step sign-in
+                      {messages.auth.twoFactorPanel.enable}
                     </ShellButton>
                     <ShellButton
                       disabled={isBusy}
                       onClick={cancel}
                       variant="secondary"
                     >
-                      Cancel
+                      {messages.auth.passwordReset.cancel}
                     </ShellButton>
                   </div>
                 </form>
@@ -449,7 +447,7 @@ export function TwoFactorPanel({
             {step.kind === "new-codes" ? (
               <div className="space-y-4">
                 <p className="notice notice-success" role="status">
-                  New backup codes made. The old ones no longer work.
+                  {messages.auth.twoFactorPanel.newCodesSuccess}
                 </p>
                 <BackupCodes
                   codes={step.backupCodes}
@@ -460,7 +458,7 @@ export function TwoFactorPanel({
                   onClick={cancel}
                   variant="secondary"
                 >
-                  Done
+                  {messages.auth.twoFactorPanel.done}
                 </ShellButton>
               </div>
             ) : null}

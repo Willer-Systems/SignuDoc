@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import {
@@ -66,7 +67,7 @@ export function POST(request: Request) {
         return NextResponse.json(
           {
             error:
-              "Choose at least one event, and keep the description to 200 characters.",
+              localizedMessages.extracted.appApiAdminWebhooksRoute.chooseAtLeastOneEventAnd,
           },
           { headers: noStore, status: 400 },
         );

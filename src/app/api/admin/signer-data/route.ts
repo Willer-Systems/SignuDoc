@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireAdminSession } from "@/lib/auth/admin";
@@ -50,7 +51,7 @@ function errorResponse(error: unknown, request: Request) {
   });
 
   return NextResponse.json(
-    { error: "That request could not be completed." },
+    { error: localizedMessages.extracted.appApiAdminSignerDataRoute.thatRequestCouldNotBeCompleted },
     { status: 500 },
   );
 }

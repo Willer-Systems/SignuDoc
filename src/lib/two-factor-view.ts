@@ -1,3 +1,5 @@
+import { messages } from "./i18n/index.ts";
+
 // What the Two-step sign-in panel in Settings shows for an account. Kept
 // apart from the React component so every account kind (password-only,
 // SSO-only, and accounts with both) can be tested without a browser.
@@ -19,7 +21,7 @@ export type TwoFactorPanelView =
       canManage: false;
       description: string;
       mode: "sso-only";
-      statusLabel: "Managed by identity provider";
+      statusLabel: typeof messages.auth.twoFactorView.managedByProvider;
       statusTone: "neutral";
     }
   | {
@@ -27,7 +29,7 @@ export type TwoFactorPanelView =
       canManage: true;
       description: string;
       mode: "password";
-      statusLabel: "Off" | "On";
+      statusLabel: typeof messages.auth.twoFactorView.off | typeof messages.auth.twoFactorView.on;
       statusTone: "neutral" | "success";
     };
 
@@ -62,15 +64,15 @@ export function describeTwoFactorPanel({
   if (!hasPassword) {
     const providerQualifier = formatSsoProviderQualifier(ssoProviderName);
     const requirementNote = required
-      ? " The organization's two-step sign-in requirement applies only to accounts with a password, so it does not apply to this account."
+      ? messages.auth.twoFactorView.ssoRequirementNote
       : "";
 
     return {
       canDisable: false,
       canManage: false,
-      description: `This account signs in with single sign-on${providerQualifier} and has no ${productName} password. Two-step sign-in is managed by your identity provider instead of here.${requirementNote}`,
+      description: messages.auth.twoFactorView.ssoDescription(providerQualifier, productName, requirementNote),
       mode: "sso-only",
-      statusLabel: "Managed by identity provider",
+      statusLabel: messages.auth.twoFactorView.managedByProvider,
       statusTone: "neutral",
     };
   }
@@ -78,9 +80,9 @@ export function describeTwoFactorPanel({
   return {
     canDisable: enabled && !required,
     canManage: true,
-    description: `After your password, ${productName} asks for a 6-digit code from an authenticator app on your phone, such as 1Password, Google Authenticator or Microsoft Authenticator. Someone who learns your password still cannot sign in.${required ? " Your organization requires it." : ""}`,
+    description: messages.auth.twoFactorView.passwordDescription(productName, required ? messages.auth.twoFactorView.passwordRequirementNote : ""),
     mode: "password",
-    statusLabel: enabled ? "On" : "Off",
+    statusLabel: enabled ? messages.auth.twoFactorView.on : messages.auth.twoFactorView.off,
     statusTone: enabled ? "success" : "neutral",
   };
 }

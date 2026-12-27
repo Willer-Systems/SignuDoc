@@ -1,3 +1,5 @@
+import { messages } from "../i18n/index.ts";
+
 import { readEnv, type EnvSource } from "../utils/env.ts";
 
 // Single sign-on with the organization's own identity provider, over OpenID
@@ -111,7 +113,7 @@ export function readSsoConfig(env: EnvSource = process.env): SsoConfig | null {
     clientSecret,
     discoveryUrl: `${issuer}/.well-known/openid-configuration`,
     issuer,
-    name: readEnv(env, "SSO_NAME") ?? "single sign-on",
+    name: readEnv(env, "SSO_NAME") ?? messages.auth.serverSecurity.defaultSsoName,
   };
 }
 

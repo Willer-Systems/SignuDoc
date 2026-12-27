@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
@@ -43,7 +44,7 @@ export async function POST(request: Request, context: BulkSendRouteContext) {
 
   if (bodyBytes === null) {
     return NextResponse.json(
-      { error: "This CSV is too large to send in one batch." },
+      { error: localizedMessages.extracted.appApiTemplatesIdBulkSendRoute.thisCsvIsTooLargeTo },
       { status: 413 },
     );
   }
@@ -56,7 +57,7 @@ export async function POST(request: Request, context: BulkSendRouteContext) {
     };
   } catch {
     return NextResponse.json(
-      { error: "This request was not valid JSON." },
+      { error: localizedMessages.extracted.appApiTemplatesIdBulkSendRoute.thisRequestWasNotValidJson },
       { status: 400 },
     );
   }
@@ -152,7 +153,7 @@ export async function POST(request: Request, context: BulkSendRouteContext) {
     });
 
     return NextResponse.json(
-      { error: "Unable to send this template to many people." },
+      { error: localizedMessages.extracted.appApiTemplatesIdBulkSendRoute.unableToSendThisTemplateTo },
       { status: 500 },
     );
   }

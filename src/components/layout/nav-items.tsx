@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export type ShellNavItem = {
@@ -8,7 +9,7 @@ export type ShellNavItem = {
 export const primaryNavItems: ShellNavItem[] = [
   { href: "/dashboard", label: "Documents" },
   { href: "/templates", label: "Templates" },
-  { href: "/envelopes/new", label: "New envelope" },
+  { href: "/envelopes/new", label: localizedMessages.extracted.componentsLayoutNavItems.newEnvelope },
   { href: "/settings", label: "Settings" },
 ];
 

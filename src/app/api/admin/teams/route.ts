@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireAdminSession } from "@/lib/auth/admin";
@@ -27,7 +28,7 @@ export async function GET(request: Request) {
     });
 
     return NextResponse.json(
-      { error: "The teams could not be loaded." },
+      { error: localizedMessages.extracted.appApiAdminTeamsRoute.theTeamsCouldNotBeLoaded },
       { status: 500 },
     );
   }

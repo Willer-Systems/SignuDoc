@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireVerifiedSenderSession } from "@/lib/auth/route-session";
@@ -51,7 +52,7 @@ export async function DELETE(request: Request, context: EnvelopeRouteContext) {
     });
 
     return NextResponse.json(
-      { error: "Unable to delete this draft envelope." },
+      { error: localizedMessages.extracted.appApiEnvelopesIdRoute.unableToDeleteThisDraftEnvelope },
       { status: 500 },
     );
   }

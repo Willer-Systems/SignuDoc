@@ -1,4 +1,9 @@
 "use client";
+import { messages as residualMessages } from "@/lib/i18n";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useEffect, useState } from "react";
 
@@ -107,31 +112,19 @@ export function EmbeddingPanel() {
   return (
     <div className="space-y-5 border-t border-(--border) pt-8">
       <div className="space-y-2">
-        <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-          Embedded signing
-        </h3>
-        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-          Let an app show the signing page inside its own site, for envelopes it
-          sends through the API with{" "}
+        <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsSettingsEmbeddingPanel.embeddedSigning}</h3>
+        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsEmbeddingPanel.letAnAppShowTheSigning}{" "}
           <a
             className="font-semibold text-(--accent) underline-offset-4 hover:underline"
             href={EMBED_DOCS_URL}
             rel="noreferrer"
             target="_blank"
-          >
-            embedded delivery
-          </a>
-          . No invitations are emailed for those: the app signs the person in
-          and says who they are, so list only sites you trust. Every other page
-          of SignuDoc stays impossible to frame.
-        </p>
+          >{localizedMessages.extracted.componentsSettingsEmbeddingPanel.embeddedDelivery}</a>{localizedMessages.extracted.componentsSettingsEmbeddingPanel.noInvitationsAreEmailedForThose}</p>
       </div>
 
       <div className="flex max-w-xl flex-wrap items-end gap-3">
         <label className="grid min-w-0 flex-1 gap-1.5">
-          <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-            Site
-          </span>
+          <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsSettingsEmbeddingPanel.site}</span>
           <input
             autoComplete="off"
             className="field-input"
@@ -149,7 +142,7 @@ export function EmbeddingPanel() {
           onClick={() => void change("POST", value)}
           type="button"
         >
-          {pending?.method === "POST" ? "Adding..." : "Allow site"}
+          {pending?.method === "POST" ? residualMessages.residualUi.src_components_settings_embedding_panel.m416464696e672e2e2e : residualMessages.residualUi.src_components_settings_embedding_panel.m416c6c6f772073697465}
         </button>
       </div>
 
@@ -173,19 +166,15 @@ export function EmbeddingPanel() {
             className="btn-quiet"
             onClick={() => setRevision((current) => current + 1)}
             type="button"
-          >
-            Try again
-          </button>
+          >{localizedMessages.extracted.componentsSettingsEmbeddingPanel.tryAgain}</button>
         </div>
       ) : null}
 
       {origins === null ? null : origins.length === 0 ? (
-        <p className="text-sm text-(--secondary)">
-          No sites yet, so embedded signing is off.
-        </p>
+        <p className="text-sm text-(--secondary)">{localizedMessages.extracted.componentsSettingsEmbeddingPanel.noSitesYetSoEmbeddedSigning}</p>
       ) : (
         <ul
-          aria-label="Sites allowed to embed signing"
+          aria-label={localizedMessages.extracted.componentsSettingsEmbeddingPanel.sitesAllowedToEmbedSigning}
           className="grid max-w-2xl gap-2"
         >
           {origins.map((origin) => (
@@ -204,8 +193,8 @@ export function EmbeddingPanel() {
                 type="button"
               >
                 {pending?.method === "DELETE" && pending.origin === origin
-                  ? "Removing..."
-                  : "Remove"}
+                  ? residualMessages.residualUi.src_components_settings_embedding_panel.m52656d6f76696e672e2e2e
+                  : residualMessages.residualUi.src_components_settings_embedding_panel.m52656d6f7665}
               </button>
             </li>
           ))}

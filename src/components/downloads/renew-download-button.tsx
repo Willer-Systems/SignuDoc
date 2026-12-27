@@ -1,4 +1,9 @@
 "use client";
+import { messages as coverageMessages } from "../../lib/i18n/index.ts";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useState } from "react";
 
@@ -45,14 +50,13 @@ export function RenewDownloadButton({ token }: { token: string }) {
   return (
     <div className="space-y-4">
       {state.kind === "sent" ? (
-        <p role="status" className="notice notice-success">
-          New links are on their way to {state.maskedEmail}.
+        <p role="status" className="notice notice-success">{localizedMessages.extracted.componentsDownloadsRenewDownloadButton.newLinksAreOnTheirWay}{state.maskedEmail}.
         </p>
       ) : (
         <ShellButton loading={state.kind === "sending"} onClick={handleClick}>
           {state.kind === "sending"
             ? "Sending..."
-            : "Email me new download links"}
+            : coverageMessages.coverageUi.src_components_downloads_renew_download_button.m456d61696c206d65206e657720646f776e6c6f6164206c696e6b73}
         </ShellButton>
       )}
       {state.kind === "error" ? (

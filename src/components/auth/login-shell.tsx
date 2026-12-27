@@ -12,6 +12,7 @@ import {
 } from "@/components/auth/sso-button";
 import { FieldShell, ShellButton } from "@/components/shared/form-shell";
 import { authClient } from "@/lib/auth/client";
+import { messages } from "@/lib/i18n";
 import {
   describePasswordRefusal,
   newPasswordLengthError,
@@ -32,7 +33,7 @@ import {
 } from "@/components/ui/dialog";
 
 const verificationRequiredMessage =
-  "Verify your email before logging in. Check your inbox for a fresh link.";
+  messages.auth.login.verificationRequired;
 
 type AuthErrorLike = {
   code?: string;
@@ -141,7 +142,7 @@ function LiveLoginShell({
   const [errors, setErrors] = useState<LoginFormErrors>({});
   const [bannerMessage, setBannerMessage] = useState<string | null>(
     resetError === "INVALID_TOKEN"
-      ? "This reset link is invalid or has expired."
+      ? messages.auth.login.invalidResetLink
       : ssoError
         ? describeSsoError(ssoError, { passwordSignIn })
         : null,
@@ -227,11 +228,11 @@ function LiveLoginShell({
         const field = issue.path[0];
 
         if (field === "email") {
-          nextErrors.email = "Enter a valid email address";
+          nextErrors.email = messages.auth.login.invalidEmail;
         }
 
         if (field === "password") {
-          nextErrors.password = "Enter your password";
+          nextErrors.password = messages.auth.login.passwordRequired;
         }
       }
 
@@ -263,7 +264,7 @@ function LiveLoginShell({
       ) {
         setBannerMessage(
           result.error.message ??
-            "Too many wrong passwords. Try again in 15 minutes.",
+            messages.auth.login.tooManyWrongPasswords,
         );
       } else if (normalizedErrorMessage.includes("email not verified")) {
         setBannerMessage(verificationRequiredMessage);
@@ -277,8 +278,8 @@ function LiveLoginShell({
       } else {
         setBannerMessage(
           normalizedErrorMessage.includes("invalid email or password")
-            ? "Invalid email or password. Please try again."
-            : "Something went wrong. Please try again.",
+            ? messages.auth.login.invalidCredentials
+            : messages.auth.login.unexpectedError,
         );
       }
       setIsSubmitting(false);
@@ -318,7 +319,7 @@ function LiveLoginShell({
         ...currentForgotPassword,
         bannerMessage: null,
         errors: {
-          email: "Enter a valid email address",
+          email: messages.auth.login.invalidEmail,
         },
         successMessage: null,
         values: trimmedValues,
@@ -343,13 +344,13 @@ function LiveLoginShell({
     setForgotPassword((currentForgotPassword) => ({
       ...currentForgotPassword,
       bannerMessage: result.error
-        ? "We couldn't send the reset link. Please try again."
+        ? messages.auth.login.resetLinkFailed
         : null,
       errors: {},
       isSubmitting: false,
       successMessage: result.error
         ? null
-        : "Check your email for a reset link.",
+        : messages.auth.login.resetLinkSent,
     }));
   }
 
@@ -375,13 +376,13 @@ function LiveLoginShell({
       });
 
       if (!response.ok) {
-        setBannerMessage("We couldn't resend the verification email.");
+        setBannerMessage(messages.auth.login.verificationResendFailed);
         return;
       }
 
-      setBannerMessage("Verification email sent. Check your inbox.");
+      setBannerMessage(messages.auth.login.verificationSent);
     } catch {
-      setBannerMessage("We couldn't resend the verification email.");
+      setBannerMessage(messages.auth.login.verificationResendFailed);
     } finally {
       setIsResendingVerification(false);
     }
@@ -412,9 +413,9 @@ function LiveLoginShell({
       <section className="panel w-full max-w-[460px] p-8 sm:p-10">
         <div className="space-y-7">
           <div className="space-y-2">
-            <p className="section-eyebrow">Log in</p>
+            <p className="section-eyebrow">{messages.auth.navigation.logIn}</p>
             <h1 className="text-[clamp(1.875rem,4.5vw,2.375rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-(--fg)">
-              Welcome back
+              {messages.auth.login.welcomeBack}
             </h1>
           </div>
 
@@ -434,7 +435,7 @@ function LiveLoginShell({
 
           {sso && showPasswordForm ? (
             <p className="text-center text-xs font-semibold uppercase tracking-[0.12em] text-(--secondary)">
-              or
+              {messages.auth.login.or}
             </p>
           ) : null}
 
@@ -445,7 +446,7 @@ function LiveLoginShell({
                   autoComplete="email"
                   disabled={formLocked}
                   error={errors.email}
-                  label="Email"
+                  label={messages.auth.login.email}
                   name="login-email"
                   onChange={handleChange("email")}
                   placeholder="jane@acmecorp.com"
@@ -457,7 +458,7 @@ function LiveLoginShell({
                   autoComplete="current-password"
                   disabled={formLocked}
                   error={errors.password}
-                  label="Password"
+                  label={messages.auth.login.password}
                   name="login-password"
                   onChange={handleChange("password")}
                   readOnly={formLocked}
@@ -470,7 +471,7 @@ function LiveLoginShell({
                   loading={isSubmitting}
                   type="submit"
                 >
-                  {isSubmitting ? "Logging in..." : "Log in"}
+                  {isSubmitting ? messages.auth.login.loggingIn : messages.auth.navigation.logIn}
                 </ShellButton>
                 {showResendVerification ? (
                   <ShellButton
@@ -482,8 +483,8 @@ function LiveLoginShell({
                     variant="secondary"
                   >
                     {isResendingVerification
-                      ? "Sending..."
-                      : "Resend verification email"}
+                      ? messages.auth.login.sending
+                      : messages.auth.login.resendVerification}
                   </ShellButton>
                 ) : null}
               </form>
@@ -494,7 +495,7 @@ function LiveLoginShell({
               onClick={() => setShowPasswordForm(true)}
               type="button"
             >
-              Sign in with a password instead
+              {messages.auth.login.passwordAlternative}
             </button>
           ) : null}
 
@@ -505,17 +506,17 @@ function LiveLoginShell({
                 onClick={openForgotPasswordModal}
                 type="button"
               >
-                Forgot your password?
+                {messages.auth.login.forgotPassword}
               </button>
             ) : null}
             {signupAvailable ? (
               <p>
-                Don&apos;t have an account?{" "}
+                {messages.auth.login.noAccount}{" "}
                 <Link
                   className="font-bold text-(--accent-ink) underline-offset-4 hover:underline"
                   href="/signup"
                 >
-                  Sign up
+                  {messages.auth.navigation.signUp}
                 </Link>
               </p>
             ) : null}
@@ -573,10 +574,9 @@ function ForgotPasswordDialog({
       <DialogContent className="max-w-[560px] sm:p-8" showCloseButton={false}>
         <div className="space-y-6">
           <DialogHeader className="space-y-3">
-            <DialogTitle>Reset your password</DialogTitle>
+            <DialogTitle>{messages.auth.passwordReset.dialogTitle}</DialogTitle>
             <DialogDescription className="max-w-[40ch]">
-              Enter the email address associated with your account and
-              we&apos;ll send you a reset link.
+              {messages.auth.passwordReset.dialogDescription}
             </DialogDescription>
           </DialogHeader>
 
@@ -597,7 +597,7 @@ function ForgotPasswordDialog({
               autoComplete="email"
               disabled={isSubmitting}
               error={emailError}
-              label="Email"
+              label={messages.auth.login.email}
               name="forgot-password-email"
               onChange={onEmailChange}
               placeholder="jane@acmecorp.com"
@@ -613,14 +613,14 @@ function ForgotPasswordDialog({
                 type="button"
                 variant="secondary"
               >
-                Cancel
+                {messages.auth.passwordReset.cancel}
               </ShellButton>
               <ShellButton
                 disabled={isSubmitting}
                 loading={isSubmitting}
                 type="submit"
               >
-                {isSubmitting ? "Sending..." : "Send reset link"}
+                {isSubmitting ? messages.auth.login.sending : messages.auth.passwordReset.sendResetLink}
               </ShellButton>
             </div>
           </form>
@@ -674,16 +674,16 @@ function ResetPasswordCard({ resetToken }: { resetToken: string }) {
 
       setError(
         normalizedErrorMessage.includes("invalid token")
-          ? "This reset link is invalid or has expired."
+          ? messages.auth.login.invalidResetLink
           : (describePasswordRefusal(result.error) ??
-              "Something went wrong. Please try again."),
+              messages.auth.login.unexpectedError),
       );
       setIsSubmitting(false);
       return;
     }
 
     setSuccessMessage(
-      "Your password has been reset. Log in with your new password.",
+      messages.auth.login.passwordResetSuccess,
     );
     setIsSubmitting(false);
   }
@@ -694,9 +694,9 @@ function ResetPasswordCard({ resetToken }: { resetToken: string }) {
     <section className="panel w-full max-w-[440px] p-8 sm:p-10">
       <div className="space-y-8">
         <div className="space-y-2">
-          <p className="section-eyebrow">Reset password</p>
+          <p className="section-eyebrow">{messages.auth.passwordReset.resetPassword}</p>
           <h1 className="text-[clamp(1.875rem,4.5vw,2.375rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-(--fg)">
-            Create a new password
+            {messages.auth.passwordReset.createNewPassword}
           </h1>
         </div>
 
@@ -717,8 +717,8 @@ function ResetPasswordCard({ resetToken }: { resetToken: string }) {
             autoComplete="new-password"
             disabled={formLocked}
             error={error ?? undefined}
-            helper="Must be at least 15 characters"
-            label="New password"
+            helper={messages.auth.passwordReset.passwordHelper}
+            label={messages.auth.passwordReset.newPassword}
             name="reset-password"
             onChange={(event) => {
               setPassword(event.target.value);
@@ -735,7 +735,7 @@ function ResetPasswordCard({ resetToken }: { resetToken: string }) {
             loading={isSubmitting}
             type="submit"
           >
-            {isSubmitting ? "Updating password..." : "Update password"}
+            {isSubmitting ? messages.auth.passwordReset.updatingPassword : messages.auth.passwordReset.updatePassword}
           </ShellButton>
         </form>
       </div>
@@ -765,12 +765,12 @@ function SecondStepCard({ onRestart, onSignedIn }: SecondStepCardProps) {
     const trimmed = code.replace(/\s+/g, "");
 
     if (!useBackupCode && !/^\d{6}$/.test(trimmed)) {
-      setError("Enter the 6-digit code your authenticator app shows.");
+      setError(messages.auth.twoStep.codeRequired);
       return;
     }
 
     if (useBackupCode && trimmed.length === 0) {
-      setError("Enter one of your backup codes.");
+      setError(messages.auth.twoStep.backupCodeRequired);
       return;
     }
 
@@ -802,28 +802,28 @@ function SecondStepCard({ onRestart, onSignedIn }: SecondStepCardProps) {
       switch (payload?.code) {
         case "INVALID_CODE":
           setError(
-            "That code is not right. Check the time on your phone and try the newest code.",
+            messages.auth.twoStep.invalidCode,
           );
           break;
         case "INVALID_BACKUP_CODE":
-          setError("That backup code is not right, or it was used before.");
+          setError(messages.auth.twoStep.invalidBackupCode);
           break;
         case "ACCOUNT_TEMPORARILY_LOCKED":
           setError(
-            "Too many wrong codes. Two-step sign-in is locked for 15 minutes.",
+            messages.auth.twoStep.temporarilyLocked,
           );
           break;
         case "TOO_MANY_ATTEMPTS_REQUEST_NEW_CODE":
-          onRestart("Too many wrong codes. Log in again to get a new try.");
+          onRestart(messages.auth.twoStep.tooManyAttempts);
           return;
         case "INVALID_TWO_FACTOR_COOKIE":
-          onRestart("That took too long. Log in again.");
+          onRestart(messages.auth.twoStep.sessionExpired);
           return;
         default:
-          setError("Something went wrong. Please try again.");
+          setError(messages.auth.login.unexpectedError);
       }
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError(messages.auth.login.unexpectedError);
     } finally {
       setIsSubmitting(false);
     }
@@ -833,14 +833,14 @@ function SecondStepCard({ onRestart, onSignedIn }: SecondStepCardProps) {
     <section className="panel w-full max-w-[460px] p-8 sm:p-10">
       <div className="space-y-7">
         <div className="space-y-2">
-          <p className="section-eyebrow">Two-step sign-in</p>
+          <p className="section-eyebrow">{messages.auth.twoStep.title}</p>
           <h1 className="text-[clamp(1.875rem,4.5vw,2.375rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-(--fg)">
-            {useBackupCode ? "Enter a backup code" : "Enter your code"}
+            {useBackupCode ? messages.auth.twoStep.enterBackupCode : messages.auth.twoStep.enterCode}
           </h1>
           <p className="text-sm leading-6 text-(--secondary)">
             {useBackupCode
-              ? "Each backup code works once."
-              : "Open your authenticator app and enter the 6-digit code it shows."}
+              ? messages.auth.twoStep.backupCodeDescription
+              : messages.auth.twoStep.authenticatorDescription}
           </p>
         </div>
 
@@ -854,7 +854,7 @@ function SecondStepCard({ onRestart, onSignedIn }: SecondStepCardProps) {
           <FieldShell
             autoComplete="one-time-code"
             disabled={isSubmitting}
-            label={useBackupCode ? "Backup code" : "6-digit code"}
+            label={useBackupCode ? messages.auth.twoStep.backupCode : messages.auth.twoStep.sixDigitCode}
             name="second-step-code"
             onChange={(event) => {
               setCode(event.target.value);
@@ -869,7 +869,7 @@ function SecondStepCard({ onRestart, onSignedIn }: SecondStepCardProps) {
             loading={isSubmitting}
             type="submit"
           >
-            {isSubmitting ? "Checking..." : "Continue"}
+            {isSubmitting ? messages.auth.twoStep.checking : messages.auth.twoStep.continue}
           </ShellButton>
         </form>
 
@@ -884,8 +884,8 @@ function SecondStepCard({ onRestart, onSignedIn }: SecondStepCardProps) {
             type="button"
           >
             {useBackupCode
-              ? "Use a code from your app instead"
-              : "Lost your phone? Use a backup code"}
+              ? messages.auth.twoStep.useAuthenticator
+              : messages.auth.twoStep.useBackupCode}
           </button>
         </div>
       </div>

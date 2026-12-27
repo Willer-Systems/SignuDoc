@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import {
@@ -32,19 +33,19 @@ type FaqItem = {
 
 const workflowSteps: readonly WorkflowStep[] = [
   {
-    title: "Upload your PDF",
+    title: localizedMessages.extracted.componentsLandingLandingShell.uploadYourPdf,
     body: "Bring the contract you already wrote. No template rebuilding.",
   },
   {
-    title: "Add signers",
+    title: localizedMessages.extracted.componentsLandingLandingShell.addSigners,
     body: "Pick who signs first, second, third. Each person gets invited after the last one finishes.",
   },
   {
-    title: "Place fields",
+    title: localizedMessages.extracted.componentsLandingLandingShell.placeFields,
     body: "Drop signature, initials, date, name, text, number, checkbox, dropdown, and radio fields onto the page.",
   },
   {
-    title: "Send and track",
+    title: localizedMessages.extracted.componentsLandingLandingShell.sendAndTrack,
     body: "Fire off a signing link. Nudge the slow ones. Download the final PDF.",
   },
 ] as const;
@@ -105,22 +106,22 @@ type SecurityPillar = {
 
 const securityPillars: readonly SecurityPillar[] = [
   {
-    title: "Encrypted at rest and in transit",
+    title: localizedMessages.extracted.componentsLandingLandingShell.encryptedAtRestAndInTransit,
     body: "Documents are kept in private, encrypted storage. All connections use HTTPS with HSTS enforcement.",
     icon: ShieldCheck,
   },
   {
-    title: "Complete audit trail",
+    title: localizedMessages.extracted.componentsLandingLandingShell.completeAuditTrail,
     body: "Every view, signature, and decline is logged with timestamps and IP addresses. Download the certificate PDF as proof.",
     icon: ClipboardCheck,
   },
   {
-    title: "Secure signing links",
+    title: localizedMessages.extracted.componentsLandingLandingShell.secureSigningLinks,
     body: "Each signer gets a unique cryptographic token. Links expire at the deadline the sender sets and can't be guessed or reused.",
     icon: Link2,
   },
   {
-    title: "Open source",
+    title: localizedMessages.extracted.componentsLandingLandingShell.openSource,
     body: "The entire codebase is public. Inspect the security model, audit the logic, or self-host on your own infrastructure.",
     icon: Globe,
   },
@@ -140,7 +141,7 @@ export function LandingShell() {
 
           <PublicSessionMenu>
             <nav
-              aria-label="Public navigation"
+              aria-label={localizedMessages.extracted.componentsLandingLandingShell.publicNavigation}
               className="flex items-center gap-1 sm:gap-2"
             >
               <Link
@@ -150,16 +151,12 @@ export function LandingShell() {
                 )}
                 href="/login"
                 prefetch
-              >
-                Log in
-              </Link>
+              >{localizedMessages.extracted.componentsLandingLandingShell.logIn}</Link>
               <Link
                 className={buttonVariants({ size: "sm" })}
                 href="/signup"
                 prefetch
-              >
-                Start free
-              </Link>
+              >{localizedMessages.extracted.componentsLandingLandingShell.startFree}</Link>
             </nav>
           </PublicSessionMenu>
         </div>
@@ -171,25 +168,20 @@ export function LandingShell() {
             className="mx-auto max-w-[52rem] text-center"
             data-animate="enter"
           >
-            <SectionMarker>Free e-signature software</SectionMarker>
+            <SectionMarker>{localizedMessages.extracted.componentsLandingLandingShell.freeESignatureSoftware}</SectionMarker>
 
-            <h1 className="mx-auto max-w-[18ch] text-[clamp(2.375rem,6vw,4.25rem)] font-extrabold leading-[1.04] tracking-[-0.045em] text-(--fg)">
-              Sign PDFs Online for Free.{" "}
-              <span className="text-(--accent)">No catch.</span>
+            <h1 className="mx-auto max-w-[18ch] text-[clamp(2.375rem,6vw,4.25rem)] font-extrabold leading-[1.04] tracking-[-0.045em] text-(--fg)">{localizedMessages.extracted.componentsLandingLandingShell.signPdfsOnlineForFree}{" "}
+              <span className="text-(--accent)">{localizedMessages.extracted.componentsLandingLandingShell.noCatch}</span>
             </h1>
 
-            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-(--secondary) sm:text-[1.1875rem]">
-              Upload a PDF, drop in signature fields, and send. That&apos;s it.
-            </p>
+            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-(--secondary) sm:text-[1.1875rem]">{localizedMessages.extracted.componentsLandingLandingShell.uploadAPdfDropInSignature}</p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <LandingSessionPrimaryAction />
               <Link
                 className={buttonVariants({ size: "lg", variant: "outline" })}
                 href="#workflow"
-              >
-                See how it works
-              </Link>
+              >{localizedMessages.extracted.componentsLandingLandingShell.seeHowItWorks}</Link>
             </div>
           </div>
 
@@ -205,14 +197,9 @@ export function LandingShell() {
         <section className="scroll-mt-20 py-14 lg:py-20" id="workflow">
           <div className="page-width">
             <div className="mx-auto max-w-[40rem] text-center">
-              <SectionMarker>How it works</SectionMarker>
-              <h2 className={sectionHeadingClassName}>
-                Four steps. One signed document.
-              </h2>
-              <p className={sectionLeadClassName}>
-                Upload a PDF, set the signing order, place fields, and hit send.
-                Your signers don&apos;t even need an account.
-              </p>
+              <SectionMarker>{localizedMessages.extracted.componentsLandingLandingShell.howItWorks}</SectionMarker>
+              <h2 className={sectionHeadingClassName}>{localizedMessages.extracted.componentsLandingLandingShell.fourStepsOneSignedDocument}</h2>
+              <p className={sectionLeadClassName}>{localizedMessages.extracted.componentsLandingLandingShell.uploadAPdfSetTheSigning}</p>
             </div>
 
             <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -239,15 +226,9 @@ export function LandingShell() {
         <section className="py-14 lg:py-20">
           <div className="page-width">
             <div className="mx-auto max-w-[40rem] text-center">
-              <SectionMarker>Security</SectionMarker>
-              <h2 className={sectionHeadingClassName}>
-                Your documents stay safe.
-              </h2>
-              <p className={sectionLeadClassName}>
-                Every PDF is encrypted, every action is logged, and every
-                signing link is cryptographically secured. The code is open
-                source so you can verify it yourself.
-              </p>
+              <SectionMarker>{localizedMessages.extracted.componentsLandingLandingShell.security}</SectionMarker>
+              <h2 className={sectionHeadingClassName}>{localizedMessages.extracted.componentsLandingLandingShell.yourDocumentsStaySafe}</h2>
+              <p className={sectionLeadClassName}>{localizedMessages.extracted.componentsLandingLandingShell.everyPdfIsEncryptedEveryAction}</p>
             </div>
 
             <div className="mx-auto mt-10 grid max-w-[60rem] gap-4 sm:grid-cols-2">
@@ -266,14 +247,9 @@ export function LandingShell() {
         <section className="py-14 lg:py-20">
           <div className="page-width">
             <div className="mx-auto max-w-[40rem] text-center">
-              <SectionMarker>Pricing</SectionMarker>
-              <h2 className={sectionHeadingClassName}>
-                Free beats $120 a year.
-              </h2>
-              <p className={sectionLeadClassName}>
-                Everything below is included. Forever. For $0. See how that
-                stacks up against a typical per-seat e-signature plan.
-              </p>
+              <SectionMarker>{localizedMessages.extracted.componentsLandingLandingShell.pricing}</SectionMarker>
+              <h2 className={sectionHeadingClassName}>{localizedMessages.extracted.componentsLandingLandingShell.freeBeats120AYear}</h2>
+              <p className={sectionLeadClassName}>{localizedMessages.extracted.componentsLandingLandingShell.everythingBelowIsIncludedForeverFor}</p>
             </div>
 
             <div className="mx-auto mt-10 max-w-[60rem]">
@@ -282,9 +258,7 @@ export function LandingShell() {
 
             <div className="mt-8 flex flex-col items-center gap-3 text-center">
               <LandingSessionPrimaryAction />
-              <p className="text-sm text-(--tertiary)">
-                Your signers never need to create an account.
-              </p>
+              <p className="text-sm text-(--tertiary)">{localizedMessages.extracted.componentsLandingLandingShell.yourSignersNeverNeedToCreate}</p>
             </div>
           </div>
         </section>
@@ -293,8 +267,8 @@ export function LandingShell() {
           <div className="page-width">
             <div className="mx-auto max-w-[48rem]">
               <div className="text-center">
-                <SectionMarker>FAQ</SectionMarker>
-                <h2 className={sectionHeadingClassName}>Quick answers.</h2>
+                <SectionMarker>{localizedMessages.extracted.componentsLandingLandingShell.faq}</SectionMarker>
+                <h2 className={sectionHeadingClassName}>{localizedMessages.extracted.componentsLandingLandingShell.quickAnswers}</h2>
               </div>
               <div className="mt-8 space-y-3">
                 {faqItems.map((item) => (
@@ -318,23 +292,16 @@ export function LandingShell() {
         <section className="page-width pb-10 pt-6 lg:pb-14">
           <div className="rounded-[2rem] bg-(--accent) px-6 py-14 text-center sm:px-10 lg:py-20">
             <div className="mx-auto max-w-[44rem]">
-              <p className="text-sm font-semibold text-white/80">Start free</p>
-              <h2 className="mt-3 text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.06] tracking-[-0.04em] text-white">
-                Send your next agreement. On us.
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-white/85">
-                No credit card. No per-envelope fees. Just upload and send.
-              </p>
+              <p className="text-sm font-semibold text-white/80">{localizedMessages.extracted.componentsLandingLandingShell.startFree}</p>
+              <h2 className="mt-3 text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.06] tracking-[-0.04em] text-white">{localizedMessages.extracted.componentsLandingLandingShell.sendYourNextAgreementOnUs}</h2>
+              <p className="mx-auto mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-white/85">{localizedMessages.extracted.componentsLandingLandingShell.noCreditCardNoPerEnvelope}</p>
 
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <LandingSessionPrimaryAction tone="inverse" />
                 <LandingSessionLoginAction tone="inverse" />
               </div>
 
-              <p className="mt-7 text-sm text-white/75">
-                Free • no signer account required • up to 25 signers per
-                document
-              </p>
+              <p className="mt-7 text-sm text-white/75">{localizedMessages.extracted.componentsLandingLandingShell.freeNoSignerAccountRequiredUp}</p>
             </div>
           </div>
         </section>
@@ -384,19 +351,13 @@ function ComparisonTable() {
         <table className="w-full border-separate border-spacing-0 text-left">
           <thead>
             <tr>
-              <th className="w-[36%] px-5 py-4 text-[0.8125rem] font-semibold text-(--tertiary)">
-                Feature
-              </th>
+              <th className="w-[36%] px-5 py-4 text-[0.8125rem] font-semibold text-(--tertiary)">{localizedMessages.extracted.componentsLandingLandingShell.feature}</th>
               <th className="w-[32%] rounded-t-2xl bg-(--accent-softer) px-5 py-4 text-center">
                 <span className="inline-flex items-center gap-2 text-[1.0625rem] font-extrabold tracking-[-0.02em] text-(--fg)">
-                  <BrandMark className="size-6 rounded-[0.5rem]" />
-                  SignuDoc
-                </span>
+                  <BrandMark className="size-6 rounded-[0.5rem]" />{localizedMessages.extracted.componentsLandingLandingShell.signudoc}</span>
               </th>
               <th className="w-[32%] px-5 py-4 text-center">
-                <span className="text-[1.0625rem] font-bold tracking-[-0.02em] text-(--tertiary)">
-                  Per-seat plans
-                </span>
+                <span className="text-[1.0625rem] font-bold tracking-[-0.02em] text-(--tertiary)">{localizedMessages.extracted.componentsLandingLandingShell.perSeatPlans}</span>
               </th>
             </tr>
           </thead>
@@ -432,10 +393,10 @@ function ComparisonTable() {
             </p>
             <ComparisonMobileRow
               advantage
-              label="SignuDoc"
+              label={localizedMessages.extracted.componentsLandingLandingShell.signudoc}
               value={row.signudoc}
             />
-            <ComparisonMobileRow label="Per-seat plans" value={row.perSeat} />
+            <ComparisonMobileRow label={localizedMessages.extracted.componentsLandingLandingShell.perSeatPlans} value={row.perSeat} />
           </div>
         ))}
       </div>
@@ -485,12 +446,12 @@ function ComparisonValue({
     return value ? (
       <span className="inline-flex size-7 items-center justify-center rounded-full bg-(--success-soft) text-(--success)">
         <CheckIcon aria-hidden="true" className="size-4" strokeWidth={3} />
-        <span className="sr-only">Included</span>
+        <span className="sr-only">{localizedMessages.extracted.componentsLandingLandingShell.included}</span>
       </span>
     ) : (
       <span className="inline-flex size-7 items-center justify-center rounded-full bg-(--danger-soft) text-(--danger)">
         <XIcon aria-hidden="true" className="size-4" strokeWidth={3} />
-        <span className="sr-only">Not included</span>
+        <span className="sr-only">{localizedMessages.extracted.componentsLandingLandingShell.notIncluded}</span>
       </span>
     );
   }

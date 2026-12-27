@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
@@ -131,7 +132,7 @@ export async function POST(
 
     return NextResponse.json(
       {
-        error: "Unable to finish signing.",
+        error: localizedMessages.extracted.appApiSigningTokenSubmitRoute.unableToFinishSigning,
       },
       {
         headers: {

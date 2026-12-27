@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { getAuthSessionFromHeaders } from "@/lib/auth/server";
@@ -9,7 +10,7 @@ export async function POST(request: Request) {
   const session = await getAuthSessionFromHeaders(request.headers);
 
   if (!session) {
-    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+    return NextResponse.json({ error: localizedMessages.extracted.appApiAccountClosureRequestRoute.unauthorized }, { status: 401 });
   }
 
   const payload = (await request.json().catch(() => null)) as Record<
@@ -43,7 +44,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json(
       {
-        error: "Unable to submit the closure request.",
+        error: localizedMessages.extracted.appApiAccountClosureRequestRoute.unableToSubmitTheClosureRequest,
       },
       { status: 500 },
     );

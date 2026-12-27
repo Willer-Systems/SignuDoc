@@ -1,5 +1,8 @@
 "use client";
 
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
+
 import { FileTextIcon, UploadIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -61,23 +64,23 @@ type UploadCopy = {
 const uploadCopy: Record<UploadKind, UploadCopy> = {
   envelope: {
     busyDescription: "Validating the PDF before you continue to signer setup.",
-    description: "Step 1 of 4 - Upload document",
+    description: localizedMessages.extracted.componentsEnvelopesUploadShell.step1Of4UploadDocument,
     endpoint: "/api/envelopes",
     labelKey: "title",
     nameLabel: "Envelope title",
     namePlaceholder: "e.g., NDA - Client Bravo",
     steps: ["Upload", "Signers", "Place fields", "Review"],
-    title: "New envelope",
+    title: localizedMessages.extracted.componentsEnvelopesUploadShell.newEnvelope,
   },
   template: {
     busyDescription: "Validating the PDF before you name who signs.",
-    description: "Step 1 of 3 - Upload document",
+    description: localizedMessages.extracted.componentsEnvelopesUploadShell.step1Of3UploadDocument,
     endpoint: "/api/templates",
     labelKey: "name",
     nameLabel: "Template name",
     namePlaceholder: "e.g., Consulting agreement",
     steps: ["Upload", "Signers", "Place fields"],
-    title: "New template",
+    title: localizedMessages.extracted.componentsEnvelopesUploadShell.newTemplate,
   },
 };
 
@@ -170,13 +173,9 @@ function UploadShellLayout({
       <PageHeader
         action={
           copy.labelKey === "title" ? (
-            <Link className="btn-quiet min-h-11 px-4" href="/templates">
-              Start from a template
-            </Link>
+            <Link className="btn-quiet min-h-11 px-4" href="/templates">{localizedMessages.extracted.componentsEnvelopesUploadShell.startFromATemplate}</Link>
           ) : (
-            <Link className="btn-quiet min-h-11 px-4" href="/templates">
-              Back to templates
-            </Link>
+            <Link className="btn-quiet min-h-11 px-4" href="/templates">{localizedMessages.extracted.componentsEnvelopesUploadShell.backToTemplates}</Link>
           )
         }
         description={copy.description}
@@ -208,7 +207,7 @@ function UploadShellLayout({
 
           <div
             aria-busy={isBusy}
-            aria-label="Document upload dropzone"
+            aria-label={localizedMessages.extracted.componentsEnvelopesUploadShell.documentUploadDropzone}
             className={cn(
               "cursor-pointer rounded-[1.25rem] border-2 border-dashed px-6 py-10 text-center transition sm:px-10 sm:py-12",
               dropzoneClasses,
@@ -225,16 +224,14 @@ function UploadShellLayout({
               {isBusy ? (
                 <>
                   <div
-                    aria-label="Upload progress"
+                    aria-label={localizedMessages.extracted.componentsEnvelopesUploadShell.uploadProgress}
                     className="h-2 w-full max-w-sm overflow-hidden rounded-full bg-white"
                     role="progressbar"
                   >
                     <div className="h-full w-2/3 animate-pulse rounded-full bg-(--accent)" />
                   </div>
                   <div className="space-y-1.5">
-                    <p className="text-lg font-bold tracking-[-0.02em] text-(--fg)">
-                      Uploading...
-                    </p>
+                    <p className="text-lg font-bold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsEnvelopesUploadShell.uploading}</p>
                     <p className="text-sm leading-6 text-(--secondary)">
                       {copy.busyDescription}
                     </p>
@@ -250,19 +247,12 @@ function UploadShellLayout({
                     />
                   </span>
                   <div className="space-y-1.5">
-                    <p className="text-lg font-bold tracking-[-0.02em] text-(--fg)">
-                      Drag and drop your PDF here
-                    </p>
-                    <p className="text-sm text-(--secondary)">
-                      or{" "}
-                      <span className="font-bold text-(--accent-ink) underline decoration-[rgb(var(--accent-rgb)/0.35)] underline-offset-4">
-                        click to browse
-                      </span>
+                    <p className="text-lg font-bold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsEnvelopesUploadShell.dragAndDropYourPdfHere}</p>
+                    <p className="text-sm text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesUploadShell.or}{" "}
+                      <span className="font-bold text-(--accent-ink) underline decoration-[rgb(var(--accent-rgb)/0.35)] underline-offset-4">{localizedMessages.extracted.componentsEnvelopesUploadShell.clickToBrowse}</span>
                     </p>
                   </div>
-                  <p className="text-[0.8125rem] font-medium text-(--tertiary)">
-                    PDF only - 20 MB max
-                  </p>
+                  <p className="text-[0.8125rem] font-medium text-(--tertiary)">{localizedMessages.extracted.componentsEnvelopesUploadShell.pdfOnly20MbMax}</p>
                 </>
               )}
             </div>
@@ -309,9 +299,7 @@ function UploadShellLayout({
                 size="sm"
                 type="button"
                 variant="outline"
-              >
-                Remove
-              </Button>
+              >{localizedMessages.extracted.componentsEnvelopesUploadShell.remove}</Button>
             </section>
           ) : null}
 
@@ -320,9 +308,7 @@ function UploadShellLayout({
               disabled={!canContinue}
               loading={isSubmitting}
               onClick={onContinue}
-            >
-              Next -&gt;
-            </ShellButton>
+            >{localizedMessages.extracted.componentsEnvelopesUploadShell.next}</ShellButton>
           </div>
         </div>
       </section>
@@ -687,7 +673,7 @@ export function UploadShell({
     >
       <input
         accept=".pdf,application/pdf"
-        aria-label="Upload PDF"
+        aria-label={localizedMessages.extracted.componentsEnvelopesUploadShell.uploadPdf}
         className="sr-only"
         onChange={handleInputChange}
         ref={fileInputRef}

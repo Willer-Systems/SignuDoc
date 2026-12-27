@@ -1,5 +1,8 @@
 "use client";
 
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
+
 import { useState } from "react";
 
 import { ShellButton } from "@/components/shared/form-shell";
@@ -73,19 +76,13 @@ export function SavedSignaturePanel({
 
   return (
     <section className="panel space-y-5 p-6 sm:p-8">
-      <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-        Signature
-      </h2>
-      <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-        Upload a photo or scan of your signature, dark ink on light paper. It is
-        offered when you sign a document sent to your account&apos;s address
-        while signed in.
-      </p>
+      <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsSettingsSavedSignaturePanel.signature}</h2>
+      <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsSavedSignaturePanel.uploadAPhotoOrScanOf}</p>
       {signature ? (
         <div className="flex h-[140px] max-w-md items-center justify-center rounded-xl border border-(--border-strong) bg-white p-4">
           {/* eslint-disable-next-line @next/next/no-img-element -- a data URL */}
           <img
-            alt="Your saved signature"
+            alt={localizedMessages.extracted.componentsSettingsSavedSignaturePanel.yourSavedSignature}
             className="max-h-full max-w-full object-contain"
             src={signature}
           />
@@ -93,7 +90,7 @@ export function SavedSignaturePanel({
       ) : null}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <label className="block">
-          <span className="sr-only">Choose a signature image</span>
+          <span className="sr-only">{localizedMessages.extracted.componentsSettingsSavedSignaturePanel.chooseASignatureImage}</span>
           <input
             accept="image/png,image/jpeg,image/webp"
             className="block w-full text-sm text-(--secondary) file:mr-3 file:rounded-lg file:border-0 file:bg-(--surface-strong) file:px-3 file:py-2 file:text-sm file:font-semibold"
@@ -110,9 +107,7 @@ export function SavedSignaturePanel({
             disabled={isBusy}
             onClick={() => void handleRemove()}
             variant="secondary"
-          >
-            Remove
-          </ShellButton>
+          >{localizedMessages.extracted.componentsSettingsSavedSignaturePanel.remove}</ShellButton>
         ) : null}
       </div>
       {error ? (

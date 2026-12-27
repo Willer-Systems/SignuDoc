@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireAdminSession } from "@/lib/auth/admin";
@@ -62,7 +63,7 @@ export async function PATCH(request: Request, context: PersonRouteContext) {
 
   if (!role) {
     return NextResponse.json(
-      { error: "Choose administrator or member." },
+      { error: localizedMessages.extracted.appApiAdminPeopleIdRoute.chooseAdministratorOrMember },
       { headers: noStore, status: 400 },
     );
   }
@@ -106,7 +107,7 @@ export async function PATCH(request: Request, context: PersonRouteContext) {
     });
 
     return NextResponse.json(
-      { error: "That change could not be saved." },
+      { error: localizedMessages.extracted.appApiAdminPeopleIdRoute.thatChangeCouldNotBeSaved },
       { headers: noStore, status: 500 },
     );
   }

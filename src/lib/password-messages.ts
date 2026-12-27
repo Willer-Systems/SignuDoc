@@ -1,3 +1,5 @@
+import { messages } from "./i18n/index.ts";
+
 // What a person is told about a password's length, the same on every form.
 // The limits match Better Auth's minPasswordLength and maxPasswordLength in
 // src/lib/auth/server.ts (15 to 128 characters).
@@ -5,10 +7,10 @@
 export const PASSWORD_MIN_LENGTH = 15;
 export const PASSWORD_MAX_LENGTH = 128;
 
-export const PASSWORD_TOO_SHORT_MESSAGE = `Password must be at least ${PASSWORD_MIN_LENGTH} characters`;
-export const PASSWORD_TOO_LONG_MESSAGE = `Password must be at most ${PASSWORD_MAX_LENGTH} characters`;
+export const PASSWORD_TOO_SHORT_MESSAGE = messages.auth.password.tooShort(PASSWORD_MIN_LENGTH);
+export const PASSWORD_TOO_LONG_MESSAGE = messages.auth.password.tooLong(PASSWORD_MAX_LENGTH);
 export const PASSWORD_BREACHED_MESSAGE =
-  "Choose a password that hasn't appeared in a breach";
+  messages.auth.password.breached;
 
 /** The length problem with a new password, or null when it fits. */
 export function newPasswordLengthError(password: string): string | null {

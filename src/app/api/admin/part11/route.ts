@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireAdminSession } from "@/lib/auth/admin";
@@ -44,14 +45,14 @@ export async function PUT(request: Request) {
 
   if (typeof body?.enabled !== "boolean") {
     return NextResponse.json(
-      { error: "Say whether Part 11 mode should be on." },
+      { error: localizedMessages.extracted.appApiAdminPart11Route.sayWhetherPart11ModeShould },
       { headers: noStore, status: 400 },
     );
   }
 
   if ((await getSettings()).hosted) {
     return NextResponse.json(
-      { error: "Part 11 mode is for self-hosted installs." },
+      { error: localizedMessages.extracted.appApiAdminPart11Route.part11ModeIsForSelf },
       { headers: noStore, status: 400 },
     );
   }
@@ -88,7 +89,7 @@ export async function PUT(request: Request) {
     });
 
     return NextResponse.json(
-      { error: "That change could not be saved." },
+      { error: localizedMessages.extracted.appApiAdminPart11Route.thatChangeCouldNotBeSaved },
       { headers: noStore, status: 500 },
     );
   }

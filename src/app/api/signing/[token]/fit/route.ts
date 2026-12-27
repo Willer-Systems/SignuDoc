@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
@@ -60,7 +61,7 @@ export async function POST(request: Request, context: FitRouteContext) {
   } catch (error) {
     if (error instanceof ZodError) {
       return NextResponse.json(
-        { error: "Invalid request." },
+        { error: localizedMessages.extracted.appApiSigningTokenFitRoute.invalidRequest },
         { headers: NO_STORE, status: 400 },
       );
     }
@@ -91,7 +92,7 @@ export async function POST(request: Request, context: FitRouteContext) {
     });
 
     return NextResponse.json(
-      { error: "The answer could not be checked right now." },
+      { error: localizedMessages.extracted.appApiSigningTokenFitRoute.theAnswerCouldNotBeChecked },
       { headers: NO_STORE, status: 500 },
     );
   }

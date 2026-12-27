@@ -1,3 +1,5 @@
+import { messages } from "./i18n/index.ts";
+
 import {
   type DbExecutor,
   type DbPool,
@@ -32,7 +34,7 @@ export const MAX_FAILED_SIGN_INS = 10;
 export const SIGN_IN_LOCKOUT_MS = 15 * 60 * 1000;
 
 export const SIGN_IN_LOCKED_MESSAGE =
-  "Too many wrong passwords for this email address. Try again in 15 minutes, or reset your password.";
+  messages.auth.serverSecurity.signInLocked;
 
 export class SignInSecurityError extends Error {
   readonly statusCode: number;
@@ -173,7 +175,7 @@ async function lockActor(actor: Actor, tx: DbExecutor) {
   );
 
   if (row?.role !== "admin") {
-    throw new SignInSecurityError("Only an administrator can do this.", 403);
+    throw new SignInSecurityError(messages.auth.serverSecurity.administratorOnly, 403);
   }
 
   return row;
@@ -215,7 +217,7 @@ export async function setTwoFactorRequirement(
       ))
     ) {
       throw new SignInSecurityError(
-        "Set up two-step sign-in for your own account first, under Settings, Two-step sign-in.",
+        messages.auth.serverSecurity.administratorSetupRequired,
         409,
       );
     }
@@ -265,12 +267,12 @@ export async function resetTwoFactor(
     );
 
     if (!target) {
-      throw new SignInSecurityError("That account no longer exists.", 404);
+      throw new SignInSecurityError(messages.auth.serverSecurity.accountNotFound, 404);
     }
 
     if (!target.twoFactorEnabled) {
       throw new SignInSecurityError(
-        "This person does not use two-step sign-in.",
+        messages.auth.serverSecurity.twoFactorNotEnabled,
         409,
       );
     }

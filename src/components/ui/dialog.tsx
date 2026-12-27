@@ -1,5 +1,8 @@
 "use client";
 
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
+
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 
@@ -160,7 +163,7 @@ function DialogContent({
               size="icon-sm"
             >
               <XIcon />
-              <span className="sr-only">Close</span>
+              <span className="sr-only">{localizedMessages.extracted.componentsUiDialog.close}</span>
             </Button>
           </DialogPrimitive.Close>
         )}
@@ -199,7 +202,7 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <DialogPrimitive.Close asChild>
-          <Button variant="outline">Close</Button>
+          <Button variant="outline">{localizedMessages.extracted.componentsUiDialog.close}</Button>
         </DialogPrimitive.Close>
       )}
     </div>

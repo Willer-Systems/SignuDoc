@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
@@ -101,7 +102,7 @@ export async function POST(request: Request, context: UseTemplateRouteContext) {
     });
 
     return NextResponse.json(
-      { error: "Unable to start an envelope from this template." },
+      { error: localizedMessages.extracted.appApiTemplatesIdUseRoute.unableToStartAnEnvelopeFrom },
       { status: 500 },
     );
   }

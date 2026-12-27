@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireAdminSession } from "@/lib/auth/admin";
@@ -47,7 +48,7 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json(
-      { error: "Updates could not be checked. Please try again." },
+      { error: localizedMessages.extracted.appApiAdminUpdatesRoute.updatesCouldNotBeCheckedPlease },
       { status: 500 },
     );
   }

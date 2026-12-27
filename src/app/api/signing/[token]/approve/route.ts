@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
@@ -120,7 +121,7 @@ export async function POST(request: Request, context: ApproveRouteContext) {
     });
 
     return NextResponse.json(
-      { error: "Unable to record the approval." },
+      { error: localizedMessages.extracted.appApiSigningTokenApproveRoute.unableToRecordTheApproval },
       { headers: NO_STORE, status: 500 },
     );
   }

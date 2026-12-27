@@ -1,3 +1,5 @@
+import { messages } from "../i18n/index.ts";
+
 import { NextResponse } from "next/server";
 
 import { getAuthSessionFromHeaders } from "./server.ts";
@@ -10,13 +12,13 @@ export async function requireVerifiedSenderSession(request: Request) {
   const session = await getAuthSessionFromHeaders(request.headers);
 
   if (!session) {
-    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+    return NextResponse.json({ error: messages.auth.serverSecurity.unauthorized }, { status: 401 });
   }
 
   if (session.user.emailVerified === true) {
     if (await needsTwoFactorSetup(await getSettings(), session.user)) {
       return NextResponse.json(
-        { error: "Set up two-step sign-in before continuing." },
+        { error: messages.auth.serverSecurity.twoFactorSetupRequired },
         { status: 403 },
       );
     }
@@ -34,7 +36,7 @@ export async function requireVerifiedSenderSession(request: Request) {
 
   return NextResponse.json(
     {
-      error: "Verify your email address before continuing.",
+      error: messages.auth.serverSecurity.emailVerificationRequired,
     },
     { status: 403 },
   );

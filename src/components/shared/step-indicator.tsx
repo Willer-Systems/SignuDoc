@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
 import { CheckIcon } from "lucide-react";
 
 type StepIndicatorProps = {
@@ -8,7 +9,7 @@ type StepIndicatorProps = {
 export function StepIndicator({ current, steps }: StepIndicatorProps) {
   return (
     <nav
-      aria-label="Progress"
+      aria-label={localizedMessages.extracted.componentsSharedStepIndicator.progress}
       className="panel px-3 py-3 sm:px-4"
       data-animate="enter"
       data-animate-delay="1"

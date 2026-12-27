@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../lib/i18n/index.ts";
 import { SigningDoneShell } from "@/components/signing/signing-done-shell";
 import { SigningStateScreen } from "@/components/signing/signing-state-screen";
 
@@ -20,8 +21,8 @@ export default async function SignDonePage({
   if (status === "voided") {
     return (
       <SigningStateScreen
-        description="The sender cancelled this document. No further action is needed."
-        title="This envelope has been voided"
+        description={localizedMessages.extracted.appSignTokenDonePage.theSenderCancelledThisDocumentNo}
+        title={localizedMessages.extracted.appSignTokenDonePage.thisEnvelopeHasBeenVoided}
       />
     );
   }
@@ -29,8 +30,8 @@ export default async function SignDonePage({
   if (status === "declined") {
     return (
       <SigningStateScreen
-        description="A signer declined, or an approver rejected, this document. No further action is needed."
-        title="This envelope has been declined"
+        description={localizedMessages.extracted.appSignTokenDonePage.aSignerDeclinedOrAnApprover}
+        title={localizedMessages.extracted.appSignTokenDonePage.thisEnvelopeHasBeenDeclined}
       />
     );
   }

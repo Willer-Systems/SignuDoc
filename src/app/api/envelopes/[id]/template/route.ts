@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
@@ -95,7 +96,7 @@ export async function POST(
     });
 
     return NextResponse.json(
-      { error: "Unable to save this as a template." },
+      { error: localizedMessages.extracted.appApiEnvelopesIdTemplateRoute.unableToSaveThisAsA },
       { status: 500 },
     );
   }

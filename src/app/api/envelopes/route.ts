@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireVerifiedSenderSession } from "@/lib/auth/route-session";
@@ -81,7 +82,7 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json(
-      { error: "Unable to create the draft envelope." },
+      { error: localizedMessages.extracted.appApiEnvelopesRoute.unableToCreateTheDraftEnvelope },
       { status: 500 },
     );
   } finally {

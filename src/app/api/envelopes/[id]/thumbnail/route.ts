@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireVerifiedSenderSession } from "@/lib/auth/route-session";
@@ -111,7 +112,7 @@ export async function GET(
     });
 
     return NextResponse.json(
-      { error: "Unable to load this thumbnail." },
+      { error: localizedMessages.extracted.appApiEnvelopesIdThumbnailRoute.unableToLoadThisThumbnail },
       { headers: privateNoStore, status: 500 },
     );
   }
@@ -147,7 +148,7 @@ export async function PUT(
 
   if (Number.isFinite(declaredLength) && declaredLength > THUMBNAIL_MAX_BYTES) {
     return NextResponse.json(
-      { error: "The thumbnail is too large." },
+      { error: localizedMessages.extracted.appApiEnvelopesIdThumbnailRoute.theThumbnailIsTooLarge },
       { status: 413 },
     );
   }
@@ -159,7 +160,7 @@ export async function PUT(
 
     if (!body) {
       return NextResponse.json(
-        { error: "The thumbnail is too large." },
+        { error: localizedMessages.extracted.appApiEnvelopesIdThumbnailRoute.theThumbnailIsTooLarge },
         { status: 413 },
       );
     }
@@ -178,7 +179,7 @@ export async function PUT(
 
     if (access && !access.viewerIsOwner && !access.viewerIsAdmin) {
       return NextResponse.json(
-        { error: "Only the sender can save this thumbnail." },
+        { error: localizedMessages.extracted.appApiEnvelopesIdThumbnailRoute.onlyTheSenderCanSaveThis },
         { headers: privateNoStore, status: 403 },
       );
     }
@@ -212,7 +213,7 @@ export async function PUT(
     });
 
     return NextResponse.json(
-      { error: "Unable to save this thumbnail." },
+      { error: localizedMessages.extracted.appApiEnvelopesIdThumbnailRoute.unableToSaveThisThumbnail },
       { status: 500 },
     );
   }

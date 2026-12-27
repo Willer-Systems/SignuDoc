@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireVerifiedSenderSession } from "@/lib/auth/route-session";
@@ -98,7 +99,7 @@ export async function POST(
     });
 
     return NextResponse.json(
-      { error: "Unable to void this envelope." },
+      { error: localizedMessages.extracted.appApiEnvelopesIdVoidRoute.unableToVoidThisEnvelope },
       {
         headers: {
           "cache-control": "private, no-store",

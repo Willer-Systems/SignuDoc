@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 import { z, ZodError } from "zod";
 
@@ -111,7 +112,7 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json(
-      { error: "Unable to create the template." },
+      { error: localizedMessages.extracted.appApiTemplatesRoute.unableToCreateTheTemplate },
       { status: 500 },
     );
   } finally {

@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
@@ -110,7 +111,7 @@ export async function GET(
     });
 
     return NextResponse.json(
-      { error: "Unable to start this download." },
+      { error: localizedMessages.extracted.appApiEnvelopesIdDownloadRoute.unableToStartThisDownload },
       {
         headers: {
           "cache-control": "private, no-store",

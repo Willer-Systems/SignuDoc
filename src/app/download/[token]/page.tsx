@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../lib/i18n/index.ts";
 import type { Metadata } from "next";
 
 import { PublicDocumentShell } from "@/components/layout/public-document-shell";
@@ -5,7 +6,7 @@ import { RenewDownloadButton } from "@/components/downloads/renew-download-butto
 
 export const metadata: Metadata = {
   robots: { follow: false, index: false },
-  title: "Download link expired",
+  title: localizedMessages.extracted.appDownloadTokenPage.downloadLinkExpired,
 };
 
 type ExpiredDownloadPageProps = {
@@ -19,8 +20,8 @@ export default async function ExpiredDownloadPage({
 
   return (
     <PublicDocumentShell
-      description="Download links work for a limited time. You can have new ones sent to the email address this document was sent to."
-      title="This download link has expired"
+      description={localizedMessages.extracted.appDownloadTokenPage.downloadLinksWorkForALimited}
+      title={localizedMessages.extracted.appDownloadTokenPage.thisDownloadLinkHasExpired}
     >
       <div className="mx-auto w-full max-w-[52rem]">
         <RenewDownloadButton token={token} />

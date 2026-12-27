@@ -1,4 +1,9 @@
 "use client";
+import { messages as residualMessages } from "@/lib/i18n";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useState } from "react";
 
@@ -36,14 +41,8 @@ export function SessionsPanel() {
   return (
     <div className="panel p-6 sm:p-8">
       <div className="space-y-5">
-        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          Signed-in devices
-        </h2>
-        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-          If you signed in on a computer that is not yours, or lost a device,
-          sign out everywhere. Every browser signed in to your account,
-          including this one, has to sign in again.
-        </p>
+        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsSettingsSessionsPanel.signedInDevices}</h2>
+        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsSessionsPanel.ifYouSignedInOnA}</p>
         {error ? (
           <p className="notice notice-danger" role="alert">
             {error}
@@ -55,7 +54,7 @@ export function SessionsPanel() {
           onClick={() => void signOutEverywhere()}
           variant="secondary"
         >
-          {isBusy ? "Signing out..." : "Sign out everywhere"}
+          {isBusy ? residualMessages.residualUi.src_components_settings_sessions_panel.m5369676e696e67206f75742e2e2e : residualMessages.residualUi.src_components_settings_sessions_panel.m5369676e206f75742065766572797768657265}
         </ShellButton>
       </div>
     </div>

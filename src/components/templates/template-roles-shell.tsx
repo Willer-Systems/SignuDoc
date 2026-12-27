@@ -1,4 +1,9 @@
 "use client";
+import { messages as residualMessages } from "@/lib/i18n";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useRef, useState, type ChangeEvent } from "react";
 
@@ -126,14 +131,14 @@ export function TemplateRolesShell({
     return (
       <div className="space-y-5">
         <PageHeader
-          description="Step 2 of 3 - Add signers"
-          title="New template"
+          description={localizedMessages.extracted.componentsTemplatesTemplateRolesShell.step2Of3AddSigners}
+          title={localizedMessages.extracted.componentsTemplatesTemplateRolesShell.newTemplate}
         />
         <StepIndicator current={2} steps={templateSteps} />
         <StatusPanel
-          action={{ href: "/templates", label: "Back to templates" }}
-          description="We couldn't load this template's signers. Try again in a moment."
-          title="Couldn't load the signers"
+          action={{ href: "/templates", label: localizedMessages.extracted.componentsTemplatesTemplateRolesShell.backToTemplates }}
+          description={localizedMessages.extracted.componentsTemplatesTemplateRolesShell.weCouldnTLoadThisTemplate}
+          title={localizedMessages.extracted.componentsTemplatesTemplateRolesShell.couldnTLoadTheSigners}
           tone="error"
         />
       </div>
@@ -261,7 +266,7 @@ export function TemplateRolesShell({
   return (
     <div className="space-y-5">
       <PageHeader
-        description="Step 2 of 3 - Add signers"
+        description={localizedMessages.extracted.componentsTemplatesTemplateRolesShell.step2Of3AddSigners}
         title={`New template: ${template.name}`}
       />
 
@@ -274,15 +279,11 @@ export function TemplateRolesShell({
       >
         <div className="space-y-5">
           <div className="space-y-1">
-            <h2 className="text-lg font-extrabold text-(--fg)">
-              Who signs, in this order
-            </h2>
-            <p className="text-sm leading-6 text-(--secondary)">
-              Name each place in the signing order, such as Client or Landlord.
-              You say who that is each time you use the template.{" "}
+            <h2 className="text-lg font-extrabold text-(--fg)">{localizedMessages.extracted.componentsTemplatesTemplateRolesShell.whoSignsInThisOrder}</h2>
+            <p className="text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsTemplatesTemplateRolesShell.nameEachPlaceInTheSigning}{" "}
               {part11Mode
-                ? "In Part 11 mode each signer signs after the one before."
-                : "Signers who sign at the same time are invited together."}
+                ? residualMessages.residualUi.src_components_templates_template_roles_shell.m496e2050617274203131206d6f64652065616368207369676e6572207369676e7320616674657220746865206f6e65206265666f72652e
+                : residualMessages.residualUi.src_components_templates_template_roles_shell.m5369676e6572732077686f207369676e206174207468652073616d652074696d652061726520696e766974656420746f6765746865722e}
             </p>
           </div>
 
@@ -316,8 +317,7 @@ export function TemplateRolesShell({
                             aria-hidden="true"
                             className="size-2 rounded-full"
                             style={{ backgroundColor: palette.color }}
-                          />
-                          Signer {order}
+                          />{localizedMessages.extracted.componentsTemplatesTemplateRolesShell.signer}{order}
                           {isApprover ? " · Approver" : ""}
                           {hasSharedStep
                             ? ` · Step ${String(steps[index])}`
@@ -341,10 +341,8 @@ export function TemplateRolesShell({
                               }
                               value={role.kind}
                             >
-                              <option value="signer">Signs the document</option>
-                              <option value="approver">
-                                Approves or rejects it (no fields)
-                              </option>
+                              <option value="signer">{localizedMessages.extracted.componentsTemplatesTemplateRolesShell.signsTheDocument}</option>
+                              <option value="approver">{localizedMessages.extracted.componentsTemplatesTemplateRolesShell.approvesOrRejectsItNoFields}</option>
                             </select>
                           </label>
                         ) : null}
@@ -362,8 +360,7 @@ export function TemplateRolesShell({
                                 })
                               }
                               type="checkbox"
-                            />
-                            Sign at the same time as Signer {order - 1}
+                            />{localizedMessages.extracted.componentsTemplatesTemplateRolesShell.signAtTheSameTimeAs}{order - 1}
                           </label>
                         ) : null}
                       </div>
@@ -381,18 +378,14 @@ export function TemplateRolesShell({
                           <ChevronLeftIcon
                             aria-hidden="true"
                             className="-ml-1 size-4"
-                          />
-                          Earlier
-                        </button>
+                          />{localizedMessages.extracted.componentsTemplatesTemplateRolesShell.earlier}</button>
                         <button
                           aria-label={`Move signer ${order} later`}
                           className="btn-quiet"
                           disabled={isSubmitting || index === roles.length - 1}
                           onClick={() => handleMoveRole(role.localId, "later")}
                           type="button"
-                        >
-                          Later
-                          <ChevronRightIcon
+                        >{localizedMessages.extracted.componentsTemplatesTemplateRolesShell.later}<ChevronRightIcon
                             aria-hidden="true"
                             className="-mr-1 size-4"
                           />
@@ -403,16 +396,12 @@ export function TemplateRolesShell({
                           disabled={isSubmitting || roles.length === 1}
                           onClick={() => handleRemoveRole(role.localId)}
                           type="button"
-                        >
-                          Remove
-                        </button>
+                        >{localizedMessages.extracted.componentsTemplatesTemplateRolesShell.remove}</button>
                       </div>
                     </div>
 
                     <label className="grid auto-rows-min gap-1.5 md:max-w-md">
-                      <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                        Role
-                      </span>
+                      <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsTemplatesTemplateRolesShell.role}</span>
                       <input
                         aria-invalid={error ? true : undefined}
                         aria-label={`Signer ${order} role name`}
@@ -423,7 +412,7 @@ export function TemplateRolesShell({
                         onChange={(event: ChangeEvent<HTMLInputElement>) =>
                           update(role.localId, { name: event.target.value })
                         }
-                        placeholder="e.g., Client"
+                        placeholder={localizedMessages.extracted.componentsTemplatesTemplateRolesShell.eGClient}
                         type="text"
                         value={role.name}
                       />
@@ -435,10 +424,7 @@ export function TemplateRolesShell({
                           {error}
                         </span>
                       ) : isApprover ? (
-                        <span className="text-xs text-(--tertiary)">
-                          Approves or rejects, with no fields. Any fields placed
-                          for this signer are removed.
-                        </span>
+                        <span className="text-xs text-(--tertiary)">{localizedMessages.extracted.componentsTemplatesTemplateRolesShell.approvesOrRejectsWithNoFields}</span>
                       ) : null}
                     </label>
                   </div>
@@ -453,29 +439,21 @@ export function TemplateRolesShell({
               disabled={!canAddRole || isSubmitting}
               onClick={handleAddRole}
               type="button"
-            >
-              + Add another signer
-            </button>
+            >{localizedMessages.extracted.componentsTemplatesTemplateRolesShell.addAnotherSigner}</button>
             {!canAddRole ? (
-              <p className="text-[0.8125rem] font-semibold text-(--tertiary)">
-                Maximum reached
-              </p>
+              <p className="text-[0.8125rem] font-semibold text-(--tertiary)">{localizedMessages.extracted.componentsTemplatesTemplateRolesShell.maximumReached}</p>
             ) : null}
           </div>
 
           <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
             {/* The template is already saved and listed, so Back goes to
                 the list, where it can be finished later or deleted. */}
-            <ShellButton href="/templates" variant="secondary">
-              ← Back
-            </ShellButton>
+            <ShellButton href="/templates" variant="secondary">{localizedMessages.extracted.componentsTemplatesTemplateRolesShell.back}</ShellButton>
             <ShellButton
               disabled={isSubmitting}
               loading={isSubmitting}
               onClick={() => void handleContinue()}
-            >
-              Next →
-            </ShellButton>
+            >{localizedMessages.extracted.componentsTemplatesTemplateRolesShell.next}</ShellButton>
           </div>
         </div>
       </section>

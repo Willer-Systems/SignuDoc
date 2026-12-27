@@ -1,4 +1,9 @@
 "use client";
+import { messages as coverageMessages } from "../../lib/i18n/index.ts";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
@@ -59,7 +64,7 @@ export function PublicSessionMenu({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
-          aria-label="Open account menu"
+          aria-label={localizedMessages.extracted.componentsLayoutPublicSessionMenu.openAccountMenu}
           className={cn(
             "inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[#ffd9c2] text-[0.8125rem] font-bold text-[#7a3412] transition hover:ring-4 hover:ring-[rgba(28,29,43,0.06)]",
             buttonClassName,
@@ -84,9 +89,7 @@ export function PublicSessionMenu({
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
           <Link href="/dashboard" prefetch>
-            <LayoutDashboard className="size-4" />
-            Dashboard
-          </Link>
+            <LayoutDashboard className="size-4" />{localizedMessages.extracted.componentsLayoutPublicSessionMenu.dashboard}</Link>
         </DropdownMenuItem>
         <DropdownMenuItem
           disabled={isSigningOut}
@@ -97,7 +100,7 @@ export function PublicSessionMenu({
           variant="destructive"
         >
           <LogOut className="size-4" />
-          {isSigningOut ? "Signing out..." : "Log out"}
+          {isSigningOut ? coverageMessages.coverageUi.src_components_layout_public_session_menu.m5369676e696e67206f75742e2e2e : coverageMessages.coverageUi.src_components_layout_public_session_menu.m4c6f67206f7574}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

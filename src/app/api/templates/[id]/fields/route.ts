@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
@@ -64,7 +65,7 @@ export async function PUT(
     });
 
     return NextResponse.json(
-      { error: "Unable to update this template's fields." },
+      { error: localizedMessages.extracted.appApiTemplatesIdFieldsRoute.unableToUpdateThisTemplateS },
       { status: 500 },
     );
   }

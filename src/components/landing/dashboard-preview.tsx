@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
 import {
   DashboardDocumentsHeader,
   DashboardDocumentsPanel,
@@ -22,7 +23,7 @@ const previewEnvelopes: readonly DashboardEnvelopeListItem[] = [
     searchableEmails: ["ops@northline.example", "legal@riverbank.example"],
     status: "draft",
     statusLabel: "Draft",
-    title: "Master Services Agreement",
+    title: localizedMessages.extracted.componentsLandingDashboardPreview.masterServicesAgreement,
   },
   {
     contextLine: "Sent to: counsel@oakline.example, finance@aster.example",
@@ -31,7 +32,7 @@ const previewEnvelopes: readonly DashboardEnvelopeListItem[] = [
     searchableEmails: ["counsel@oakline.example", "finance@aster.example"],
     status: "completed",
     statusLabel: "Completed",
-    title: "Independent Contractor Agreement",
+    title: localizedMessages.extracted.componentsLandingDashboardPreview.independentContractorAgreement,
   },
   {
     contextLine: "Waiting on: team@harbor.example",
@@ -40,7 +41,7 @@ const previewEnvelopes: readonly DashboardEnvelopeListItem[] = [
     searchableEmails: ["team@harbor.example"],
     status: "sent",
     statusLabel: "1 of 2 signed",
-    title: "NDA - Product Demo",
+    title: localizedMessages.extracted.componentsLandingDashboardPreview.ndaProductDemo,
   },
   {
     contextLine: "Voided on Mar 10, 2026",
@@ -49,7 +50,7 @@ const previewEnvelopes: readonly DashboardEnvelopeListItem[] = [
     searchableEmails: ["legal@atlas.example"],
     status: "voided",
     statusLabel: "Voided",
-    title: "Supplier Terms - Atlas",
+    title: localizedMessages.extracted.componentsLandingDashboardPreview.supplierTermsAtlas,
   },
   {
     contextLine: "Declined by: arivera@samplemail.example",
@@ -58,7 +59,7 @@ const previewEnvelopes: readonly DashboardEnvelopeListItem[] = [
     searchableEmails: ["arivera@samplemail.example"],
     status: "declined",
     statusLabel: "Declined",
-    title: "Offer Letter - A. Rivera",
+    title: localizedMessages.extracted.componentsLandingDashboardPreview.offerLetterARivera,
   },
 ] as const;
 

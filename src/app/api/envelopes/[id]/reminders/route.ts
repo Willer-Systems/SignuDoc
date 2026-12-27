@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireVerifiedSenderSession } from "@/lib/auth/route-session";
@@ -59,7 +60,7 @@ export async function POST(
     return NextResponse.json(
       {
         error:
-          "Choose reminders between 1 and 30 days apart, or turn them off.",
+          localizedMessages.extracted.appApiEnvelopesIdRemindersRoute.chooseRemindersBetween1And30,
       },
       { headers: noStore, status: 400 },
     );
@@ -91,7 +92,7 @@ export async function POST(
     });
 
     return NextResponse.json(
-      { error: "Unable to change the reminders." },
+      { error: localizedMessages.extracted.appApiEnvelopesIdRemindersRoute.unableToChangeTheReminders },
       { headers: noStore, status: 500 },
     );
   }

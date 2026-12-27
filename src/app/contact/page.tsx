@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
 import type { Metadata } from "next";
 
 import { ContactForm } from "@/components/contact/contact-form";
@@ -6,8 +7,8 @@ import { requireHostedMode } from "@/lib/hosted-pages";
 
 export const metadata: Metadata = {
   description:
-    "Get in touch with SignuDoc for support, privacy questions, accessibility requests, or legal inquiries.",
-  title: "Contact | SignuDoc",
+    localizedMessages.extracted.appContactPage.getInTouchWithSignudocFor,
+  title: localizedMessages.extracted.appContactPage.contactSignudoc,
 };
 
 export default async function ContactPage() {
@@ -15,9 +16,9 @@ export default async function ContactPage() {
 
   return (
     <PublicDocumentShell
-      description="Use the form below for product support, privacy requests, accessibility accommodations, legal notices, or questions about a document sent through SignuDoc."
+      description={localizedMessages.extracted.appContactPage.useTheFormBelowForProduct}
       lastUpdated="March 23, 2026"
-      title="Contact"
+      title={localizedMessages.extracted.appContactPage.contact}
     >
       <div className="mx-auto w-full max-w-[52rem]">
         <ContactForm />

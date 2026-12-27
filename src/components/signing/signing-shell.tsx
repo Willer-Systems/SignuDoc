@@ -1,4 +1,9 @@
 "use client";
+import { messages as coverageMessages } from "../../lib/i18n/index.ts";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import type {
   SigningPayload,
@@ -36,33 +41,33 @@ const tokenStateCopy: Record<
   { description: string; title: string }
 > = {
   error: {
-    title: "Something went wrong. Please try again.",
+    title: localizedMessages.extracted.componentsSigningSigningShell.somethingWentWrongPleaseTryAgain,
     description:
-      "We couldn't load this document right now. Reload the page or request a fresh signing link from the sender.",
+      localizedMessages.extracted.componentsSigningSigningShell.weCouldnTLoadThisDocument,
   },
   expired: {
-    title: "This link has expired",
-    description: "Request a new signing link from the sender.",
+    title: localizedMessages.extracted.componentsSigningSigningShell.thisLinkHasExpired,
+    description: localizedMessages.extracted.componentsSigningSigningShell.requestANewSigningLinkFrom,
   },
   "already-signed": {
-    title: "You've already finished",
+    title: localizedMessages.extracted.componentsSigningSigningShell.youVeAlreadyFinished,
     description:
-      "You already signed or approved this document. No further action is needed.",
+      localizedMessages.extracted.componentsSigningSigningShell.youAlreadySignedOrApprovedThis,
   },
   completed: {
-    title: "This envelope has been completed",
+    title: localizedMessages.extracted.componentsSigningSigningShell.thisEnvelopeHasBeenCompleted,
     description:
-      "Everyone has signed this document. No further action is needed.",
+      localizedMessages.extracted.componentsSigningSigningShell.everyoneHasSignedThisDocumentNo,
   },
   voided: {
-    title: "This envelope has been voided",
+    title: localizedMessages.extracted.componentsSigningSigningShell.thisEnvelopeHasBeenVoided,
     description:
-      "The sender cancelled this document. No further action is needed.",
+      localizedMessages.extracted.componentsSigningSigningShell.theSenderCancelledThisDocumentNo,
   },
   declined: {
-    title: "This envelope has been declined",
+    title: localizedMessages.extracted.componentsSigningSigningShell.thisEnvelopeHasBeenDeclined,
     description:
-      "A signer declined, or an approver rejected, this document. No further action is needed.",
+      localizedMessages.extracted.componentsSigningSigningShell.aSignerDeclinedOrAnApprover,
   },
 };
 
@@ -106,7 +111,7 @@ export function SigningShell({
       <SigningStateScreen
         description={
           embedOrigin && state === "expired"
-            ? "Ask the app you are using for a new signing link."
+            ? coverageMessages.coverageUi.src_components_signing_signing_shell.m41736b207468652061707020796f7520617265207573696e6720666f722061206e6577207369676e696e67206c696e6b2e
             : tokenState.description
         }
         title={tokenState.title}

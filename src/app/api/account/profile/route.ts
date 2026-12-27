@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { getAuthSessionFromHeaders } from "@/lib/auth/server";
@@ -8,7 +9,7 @@ export async function PATCH(request: Request) {
   const session = await getAuthSessionFromHeaders(request.headers);
 
   if (!session) {
-    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+    return NextResponse.json({ error: localizedMessages.extracted.appApiAccountProfileRoute.unauthorized }, { status: 401 });
   }
 
   const payload = (await request.json().catch(() => null)) as Record<
@@ -40,7 +41,7 @@ export async function PATCH(request: Request) {
 
     return NextResponse.json(
       {
-        error: "Unable to update your profile.",
+        error: localizedMessages.extracted.appApiAccountProfileRoute.unableToUpdateYourProfile,
       },
       { status: 500 },
     );

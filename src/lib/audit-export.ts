@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "./i18n/index.ts";
 import {
   type DbExecutor,
   getDb,
@@ -115,11 +116,11 @@ export async function exportEnvelopeAuditCsv(
   );
   const chain = await verifyAuditChain(envelopeId, database);
   const body = toCsv([
-    ["Envelope", envelopeId, envelope.title],
-    ["Part 11 envelope", envelope.part11 ? "yes" : "no"],
-    ["Exported at (UTC)", new Date().toISOString()],
+    [localizedMessages.extracted.libAuditExport.envelope, envelopeId, envelope.title],
+    [localizedMessages.extracted.libAuditExport.part11Envelope, envelope.part11 ? "yes" : "no"],
+    [localizedMessages.extracted.libAuditExport.exportedAtUtc, new Date().toISOString()],
     [
-      "Hash chain check",
+      localizedMessages.extracted.libAuditExport.hashChainCheck,
       chain.ok
         ? `intact (${chain.chainedEvents} chained events)`
         : `BROKEN at sequence ${chain.brokenAtSequence}`,
@@ -141,7 +142,7 @@ export async function exportEnvelopeAuditCsv(
     ...rows.map((row) => [
       row.sequence,
       isoTime(row.createdAt),
-      row.event === "signer_corrected" ? "Signer corrected" : row.event,
+      row.event === "signer_corrected" ? localizedMessages.extracted.libAuditExport.signerCorrected : row.event,
       row.actorType,
       row.actorEmail,
       row.ipAddress,
@@ -169,11 +170,11 @@ export async function exportSystemAuditCsv(
   const events = await listSystemAuditEventsBetween(from, to, database);
   const chain = await verifySystemAuditChain(database);
   const body = toCsv([
-    ["Install audit trail"],
-    ["From (UTC)", isoTime(from), "To (UTC)", isoTime(to)],
-    ["Exported at (UTC)", new Date().toISOString()],
+    [localizedMessages.extracted.libAuditExport.installAuditTrail],
+    [localizedMessages.extracted.libAuditExport.fromUtc, isoTime(from), localizedMessages.extracted.libAuditExport.toUtc, isoTime(to)],
+    [localizedMessages.extracted.libAuditExport.exportedAtUtc, new Date().toISOString()],
     [
-      "Hash chain check (whole trail)",
+      localizedMessages.extracted.libAuditExport.hashChainCheckWholeTrail,
       chain.ok
         ? `intact (${chain.events} events)`
         : `BROKEN at sequence ${chain.brokenAtSequence}`,

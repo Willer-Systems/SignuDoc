@@ -1,5 +1,8 @@
 "use client";
 
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
+
 import { ShellButton } from "@/components/shared/form-shell";
 import { resolveShellState } from "@/components/shared/shell-state";
 
@@ -34,12 +37,8 @@ export function NotFoundShell({
         <p className="text-[4.5rem] font-extrabold leading-none tracking-[-0.05em] text-(--accent)">
           404
         </p>
-        <h1 className="mt-4 text-[clamp(1.875rem,5vw,2.5rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-(--fg)">
-          Page not found
-        </h1>
-        <p className="mx-auto mt-3 max-w-md text-base leading-7 text-(--secondary)">
-          The page you&apos;re looking for doesn&apos;t exist or has been moved.
-        </p>
+        <h1 className="mt-4 text-[clamp(1.875rem,5vw,2.5rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-(--fg)">{localizedMessages.extracted.componentsNotFoundNotFoundShell.pageNotFound}</h1>
+        <p className="mx-auto mt-3 max-w-md text-base leading-7 text-(--secondary)">{localizedMessages.extracted.componentsNotFoundNotFoundShell.thePageYouReLookingFor}</p>
 
         <div className="mt-8 flex justify-center">
           <ShellButton className="px-6" href={ctaHref}>

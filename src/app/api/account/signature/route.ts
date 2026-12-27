@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { getAuthSessionFromHeaders } from "@/lib/auth/server";
@@ -17,7 +18,7 @@ export async function PUT(request: Request) {
   const session = await getAuthSessionFromHeaders(request.headers);
 
   if (!session) {
-    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+    return NextResponse.json({ error: localizedMessages.extracted.appApiAccountSignatureRoute.unauthorized }, { status: 401 });
   }
 
   if (!hasConfirmedEmail(session.user)) {
@@ -32,7 +33,7 @@ export async function PUT(request: Request) {
 
   if (!body) {
     return NextResponse.json(
-      { error: "The signature image is too large." },
+      { error: localizedMessages.extracted.appApiAccountSignatureRoute.theSignatureImageIsTooLarge },
       { status: 413 },
     );
   }
@@ -56,7 +57,7 @@ export async function PUT(request: Request) {
     }
 
     return NextResponse.json(
-      { error: "Unable to save your signature." },
+      { error: localizedMessages.extracted.appApiAccountSignatureRoute.unableToSaveYourSignature },
       { status: 500 },
     );
   }
@@ -68,7 +69,7 @@ export async function DELETE(request: Request) {
   const session = await getAuthSessionFromHeaders(request.headers);
 
   if (!session) {
-    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+    return NextResponse.json({ error: localizedMessages.extracted.appApiAccountSignatureRoute.unauthorized }, { status: 401 });
   }
 
   if (!hasConfirmedEmail(session.user)) {

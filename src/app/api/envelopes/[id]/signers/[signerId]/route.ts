@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
@@ -103,7 +104,7 @@ export async function PATCH(
     });
 
     return NextResponse.json(
-      { error: "Unable to correct this signer." },
+      { error: localizedMessages.extracted.appApiEnvelopesIdSignersSignerIdRoute.unableToCorrectThisSigner },
       { headers: noStore, status: 500 },
     );
   }

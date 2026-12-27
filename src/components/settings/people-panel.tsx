@@ -1,4 +1,9 @@
 "use client";
+import { messages as residualMessages } from "@/lib/i18n";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useEffect, useRef, useState } from "react";
 
@@ -258,17 +263,8 @@ export function PeoplePanel({ part11Mode = false }: { part11Mode?: boolean }) {
   return (
     <div className="space-y-5 border-t border-(--border) pt-8">
       <div className="space-y-2">
-        <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-          People
-        </h3>
-        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-          Everyone with an account here. Administrators can change these
-          settings, answer signer data requests and receive the finished
-          documents of accounts that are closed. When someone stops being an
-          administrator, the documents they received that way move to an
-          administrator who stays. Keep at least two, so that one person leaving
-          does not lock everyone out.
-        </p>
+        <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsSettingsPeoplePanel.people}</h3>
+        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsPeoplePanel.everyoneWithAnAccountHereAdministrators}</p>
       </div>
 
       {error ? (
@@ -278,18 +274,16 @@ export function PeoplePanel({ part11Mode = false }: { part11Mode?: boolean }) {
       ) : null}
 
       {people === null && !error ? (
-        <p className="text-sm text-(--secondary)">Loading people...</p>
+        <p className="text-sm text-(--secondary)">{localizedMessages.extracted.componentsSettingsPeoplePanel.loadingPeople}</p>
       ) : null}
 
       {canSearch ? (
         <label className="grid max-w-sm gap-1.5">
-          <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-            Find a person
-          </span>
+          <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsSettingsPeoplePanel.findAPerson}</span>
           <input
             className="field-input"
             onChange={(event) => setFilter(event.target.value)}
-            placeholder="Name or email"
+            placeholder={localizedMessages.extracted.componentsSettingsPeoplePanel.nameOrEmail}
             type="search"
             value={filter}
           />
@@ -297,7 +291,7 @@ export function PeoplePanel({ part11Mode = false }: { part11Mode?: boolean }) {
       ) : null}
 
       {people ? (
-        <ul aria-label="People" className="space-y-3">
+        <ul aria-label={localizedMessages.extracted.componentsSettingsPeoplePanel.people} className="space-y-3">
           {people.map((person) => {
             const isAdmin = person.role === "admin";
             const isYou = person.id === you;
@@ -324,64 +318,53 @@ export function PeoplePanel({ part11Mode = false }: { part11Mode?: boolean }) {
                     <span
                       className={`pill ${isAdmin ? "pill-accent" : "pill-neutral"}`}
                     >
-                      {isAdmin ? "Administrator" : "Member"}
+                      {isAdmin ? residualMessages.residualUi.src_components_settings_people_panel.m41646d696e6973747261746f72 : residualMessages.residualUi.src_components_settings_people_panel.m4d656d626572}
                     </span>
                     {isYou ? (
-                      <span className="pill pill-neutral">You</span>
+                      <span className="pill pill-neutral">{localizedMessages.extracted.componentsSettingsPeoplePanel.you}</span>
                     ) : null}
                     {!person.emailVerified ? (
-                      <span className="pill pill-warning">
-                        Email not confirmed
-                      </span>
+                      <span className="pill pill-warning">{localizedMessages.extracted.componentsSettingsPeoplePanel.emailNotConfirmed}</span>
                     ) : null}
                     {person.closing ? (
-                      <span className="pill pill-warning">Closing</span>
+                      <span className="pill pill-warning">{localizedMessages.extracted.componentsSettingsPeoplePanel.closing}</span>
                     ) : null}
                     {showsPart11(person) ? (
                       person.identityVerifiedAt !== null ? (
                         <span
                           className="pill pill-success"
                           title={person.identityVerificationNote ?? undefined}
-                        >
-                          Identity confirmed
-                        </span>
+                        >{localizedMessages.extracted.componentsSettingsPeoplePanel.identityConfirmed}</span>
                       ) : (
-                        <span className="pill pill-neutral">
-                          Identity not confirmed
-                        </span>
+                        <span className="pill pill-neutral">{localizedMessages.extracted.componentsSettingsPeoplePanel.identityNotConfirmed}</span>
                       )
                     ) : null}
                     {person.signingLockedAt !== null ? (
-                      <span className="pill pill-danger">Signing locked</span>
+                      <span className="pill pill-danger">{localizedMessages.extracted.componentsSettingsPeoplePanel.signingLocked}</span>
                     ) : null}
                     {person.twoFactorEnabled ? (
-                      <span className="pill pill-success">Two-step on</span>
+                      <span className="pill pill-success">{localizedMessages.extracted.componentsSettingsPeoplePanel.twoStepOn}</span>
                     ) : null}
                   </div>
                   {person.twoFactorEnabled && !isYou ? (
                     <div className="flex flex-wrap items-center gap-2 pt-1">
                       {resettingId === person.id ? (
                         <>
-                          <span className="text-sm text-(--secondary)">
-                            Turn off their two-step sign-in and sign them out
-                            everywhere?
-                          </span>
+                          <span className="text-sm text-(--secondary)">{localizedMessages.extracted.componentsSettingsPeoplePanel.turnOffTheirTwoStepSign}</span>
                           <button
                             className="btn-quiet btn-quiet-danger"
                             disabled={pendingId !== null}
                             onClick={() => void resetTwoFactorFor(person)}
                             type="button"
                           >
-                            {pendingId === person.id ? "Resetting..." : "Reset"}
+                            {pendingId === person.id ? residualMessages.residualUi.src_components_settings_people_panel.m526573657474696e672e2e2e : residualMessages.residualUi.src_components_settings_people_panel.m5265736574}
                           </button>
                           <button
                             className="btn-quiet"
                             disabled={pendingId !== null}
                             onClick={() => setResettingId(null)}
                             type="button"
-                          >
-                            Cancel
-                          </button>
+                          >{localizedMessages.extracted.componentsSettingsPeoplePanel.cancel}</button>
                         </>
                       ) : (
                         <button
@@ -389,11 +372,9 @@ export function PeoplePanel({ part11Mode = false }: { part11Mode?: boolean }) {
                           className="btn-quiet"
                           disabled={pendingId !== null}
                           onClick={() => setResettingId(person.id)}
-                          title="For someone who lost their phone and their backup codes."
+                          title={localizedMessages.extracted.componentsSettingsPeoplePanel.forSomeoneWhoLostTheirPhone}
                           type="button"
-                        >
-                          Reset two-step sign-in
-                        </button>
+                        >{localizedMessages.extracted.componentsSettingsPeoplePanel.resetTwoStepSignIn}</button>
                       )}
                     </div>
                   ) : null}
@@ -417,9 +398,7 @@ export function PeoplePanel({ part11Mode = false }: { part11Mode?: boolean }) {
                               setVerificationNote("");
                             }}
                             type="button"
-                          >
-                            Confirm identity
-                          </button>
+                          >{localizedMessages.extracted.componentsSettingsPeoplePanel.confirmIdentity}</button>
                         ) : null
                       ) : (
                         <button
@@ -428,9 +407,7 @@ export function PeoplePanel({ part11Mode = false }: { part11Mode?: boolean }) {
                           disabled={pendingId !== null}
                           onClick={() => void changePart11(person, "revoke")}
                           type="button"
-                        >
-                          Take back confirmation
-                        </button>
+                        >{localizedMessages.extracted.componentsSettingsPeoplePanel.takeBackConfirmation}</button>
                       )}
                       {person.signingLockedAt !== null ? (
                         <button
@@ -439,25 +416,21 @@ export function PeoplePanel({ part11Mode = false }: { part11Mode?: boolean }) {
                           disabled={pendingId !== null}
                           onClick={() => void changePart11(person, "unlock")}
                           type="button"
-                        >
-                          Unlock signing
-                        </button>
+                        >{localizedMessages.extracted.componentsSettingsPeoplePanel.unlockSigning}</button>
                       ) : null}
                     </div>
                   ) : null}
                   {verifyingId === person.id ? (
                     <div className="grid max-w-md gap-2 pt-2">
                       <label className="grid gap-1.5">
-                        <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                          How did you check who this is?
-                        </span>
+                        <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsSettingsPeoplePanel.howDidYouCheckWhoThis}</span>
                         <input
                           className="field-input"
                           maxLength={500}
                           onChange={(event) =>
                             setVerificationNote(event.target.value)
                           }
-                          placeholder="For example: passport seen in person, HR record 4417"
+                          placeholder={localizedMessages.extracted.componentsSettingsPeoplePanel.forExamplePassportSeenInPerson}
                           value={verificationNote}
                         />
                       </label>
@@ -471,16 +444,14 @@ export function PeoplePanel({ part11Mode = false }: { part11Mode?: boolean }) {
                           onClick={() => void changePart11(person, "verify")}
                           type="button"
                         >
-                          {pendingId === person.id ? "Saving..." : "Save"}
+                          {pendingId === person.id ? residualMessages.residualUi.src_components_settings_people_panel.m536176696e672e2e2e : residualMessages.residualUi.src_components_settings_people_panel.m53617665}
                         </button>
                         <button
                           className="btn-quiet"
                           disabled={pendingId !== null}
                           onClick={() => setVerifyingId(null)}
                           type="button"
-                        >
-                          Cancel
-                        </button>
+                        >{localizedMessages.extracted.componentsSettingsPeoplePanel.cancel}</button>
                       </div>
                     </div>
                   ) : null}
@@ -495,15 +466,15 @@ export function PeoplePanel({ part11Mode = false }: { part11Mode?: boolean }) {
                     title={
                       isLastAdmin
                         ? administratorCount <= 1
-                          ? "There has to be at least one administrator."
-                          : "There has to be at least one administrator whose account is staying. Make someone else an administrator first."
+                          ? residualMessages.residualUi.src_components_settings_people_panel.m54686572652068617320746f206265206174206c65617374206f6e652061646d696e6973747261746f722e
+                          : residualMessages.residualUi.src_components_settings_people_panel.m54686572652068617320746f206265206174206c65617374206f6e652061646d696e6973747261746f722077686f7365206163636f756e742069732073746179696e672e204d616b6520736f6d656f6e6520656c736520616e2061646d696e6973747261746f722066697273742e
                         : undefined
                     }
                     type="button"
                   >
                     {pendingId === person.id
-                      ? "Saving..."
-                      : "Remove as administrator"}
+                      ? residualMessages.residualUi.src_components_settings_people_panel.m536176696e672e2e2e
+                      : residualMessages.residualUi.src_components_settings_people_panel.m52656d6f76652061732061646d696e6973747261746f72}
                   </button>
                 ) : (
                   <button
@@ -518,8 +489,8 @@ export function PeoplePanel({ part11Mode = false }: { part11Mode?: boolean }) {
                     type="button"
                   >
                     {pendingId === person.id
-                      ? "Saving..."
-                      : "Make administrator"}
+                      ? residualMessages.residualUi.src_components_settings_people_panel.m536176696e672e2e2e
+                      : residualMessages.residualUi.src_components_settings_people_panel.m4d616b652061646d696e6973747261746f72}
                   </button>
                 )}
               </li>
@@ -529,14 +500,11 @@ export function PeoplePanel({ part11Mode = false }: { part11Mode?: boolean }) {
       ) : null}
 
       {people && people.length === 0 ? (
-        <p className="text-sm text-(--secondary)">Nobody matches that.</p>
+        <p className="text-sm text-(--secondary)">{localizedMessages.extracted.componentsSettingsPeoplePanel.nobodyMatchesThat}</p>
       ) : null}
 
       {list && list.total > list.people.length ? (
-        <p className="text-sm text-(--secondary)">
-          Showing the first {list.people.length} of {list.total}. Type part of a
-          name or an email address above to find the others.
-        </p>
+        <p className="text-sm text-(--secondary)">{localizedMessages.extracted.componentsSettingsPeoplePanel.showingTheFirst}{list.people.length}{localizedMessages.extracted.componentsSettingsPeoplePanel.of}{list.total}{localizedMessages.extracted.componentsSettingsPeoplePanel.typePartOfANameOr}</p>
       ) : null}
     </div>
   );

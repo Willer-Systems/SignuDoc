@@ -1,4 +1,9 @@
 "use client";
+import { messages as coverageMessages } from "../../lib/i18n/index.ts";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import {
   CalendarIcon,
@@ -279,7 +284,7 @@ const fieldTools: readonly FieldTool[] = [
     defaultHeight: 0.023,
     defaultWidth: 0.03,
     id: "radio",
-    label: "Radio button",
+    label: localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.radioButton,
     minHeight: 0.0045,
     minWidth: 0.006,
     placeholderLabel: "Radio button",
@@ -289,7 +294,7 @@ const fieldTools: readonly FieldTool[] = [
     defaultHeight: 0.023,
     defaultWidth: 0.03,
     id: "yes-no",
-    label: "Yes/No",
+    label: localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.yesNo,
     minHeight: 0.0045,
     minWidth: 0.006,
     placeholderLabel: "Radio button",
@@ -494,17 +499,12 @@ function PrepareLiveShellNoSigners({ target }: { target: PrepareTarget }) {
       nextDisabled
       nextLabel={target.nextLabel}
       stepLabel={target.stepLabel}
-      title='"Document"'
+      title={localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.document}
     >
       <div className="flex min-h-[calc(100vh-73px)] items-center justify-center p-4 sm:p-6 lg:p-8">
         <section className="panel w-full max-w-[520px] p-8 text-center sm:p-10">
-          <h1 className="text-2xl font-extrabold tracking-[-0.03em] text-(--fg)">
-            Add a signer first
-          </h1>
-          <p className="mt-2 text-sm leading-6 text-(--secondary)">
-            This document has only approvers, and approvers have no fields to
-            place.
-          </p>
+          <h1 className="text-2xl font-extrabold tracking-[-0.03em] text-(--fg)">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.addASignerFirst}</h1>
+          <p className="mt-2 text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.thisDocumentHasOnlyApproversAnd}</p>
           <a
             className="mt-7 inline-block text-sm font-semibold text-(--accent)"
             href={target.backHref}
@@ -525,26 +525,20 @@ function PrepareLiveShellError({ target }: { target: PrepareTarget }) {
       nextDisabled
       nextLabel={target.nextLabel}
       stepLabel={target.stepLabel}
-      title='"Document"'
+      title={localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.document}
     >
       <div className="flex min-h-[calc(100vh-73px)] items-center justify-center p-4 sm:p-6 lg:p-8">
         <section className="panel w-full max-w-[520px] p-8 text-center sm:p-10">
           <div className="mx-auto inline-flex size-14 items-center justify-center rounded-2xl bg-(--danger-soft) text-lg font-extrabold text-(--danger)">
             !
           </div>
-          <h1 className="mt-5 text-2xl font-extrabold tracking-[-0.03em] text-(--fg)">
-            Couldn&apos;t load this document
-          </h1>
-          <p className="mt-2 text-sm leading-6 text-(--secondary)">
-            Something went wrong. Please try again.
-          </p>
+          <h1 className="mt-5 text-2xl font-extrabold tracking-[-0.03em] text-(--fg)">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.couldnTLoadThisDocument}</h1>
+          <p className="mt-2 text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.somethingWentWrongPleaseTryAgain}</p>
           <Button
             className="mt-7"
             onClick={() => window.location.reload()}
             type="button"
-          >
-            Retry
-          </Button>
+          >{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.retry}</Button>
         </section>
       </div>
     </CanvasShell>
@@ -1080,7 +1074,7 @@ function PrepareLiveShellContent({
         <aside className="hidden lg:block">
           <div className="sticky top-[4.5rem] flex max-h-[calc(100vh-4.5rem)] flex-col gap-4 overflow-y-auto py-5 pl-5">
             <section className="panel space-y-3 rounded-[1.25rem] p-4">
-              <p className="section-eyebrow px-1">Fields</p>
+              <p className="section-eyebrow px-1">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.fields}</p>
               <div className="grid gap-2">
                 {fieldTools.map((tool) => (
                   <FieldToolButton
@@ -1102,7 +1096,7 @@ function PrepareLiveShellContent({
 
             <section className="panel space-y-3 rounded-[1.25rem] p-4">
               <div className="flex items-center justify-between px-1">
-                <p className="section-eyebrow">Signers</p>
+                <p className="section-eyebrow">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.signers}</p>
                 <span className="text-xs font-medium text-(--tertiary)">
                   {fields.length === 1
                     ? "1 field placed"
@@ -1155,7 +1149,7 @@ function PrepareLiveShellContent({
 
               <div className="flex items-center justify-center gap-3">
                 <button
-                  aria-label="Previous page"
+                  aria-label={localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.previousPage}
                   className="btn-quiet size-10 px-0"
                   disabled={activePage === 1}
                   onClick={() =>
@@ -1172,13 +1166,13 @@ function PrepareLiveShellContent({
                   <ChevronLeftIcon className="size-4" />
                 </button>
                 <div className="min-w-[7.5rem] text-center">
-                  <p className="sr-only">Document page</p>
+                  <p className="sr-only">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.documentPage}</p>
                   <p className="text-sm font-bold text-(--fg)">
                     {`Page ${activePage} of ${pageCount}`}
                   </p>
                 </div>
                 <button
-                  aria-label="Next page"
+                  aria-label={localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.nextPage}
                   className="btn-quiet size-10 px-0"
                   disabled={activePage === pageCount}
                   onClick={() =>
@@ -1211,11 +1205,9 @@ function PrepareLiveShellContent({
           <div className="panel rounded-[1.25rem] p-4 lg:hidden">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <label className="grid flex-1 gap-1.5">
-                <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                  Selected signer
-                </span>
+                <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.selectedSigner}</span>
                 <select
-                  aria-label="Selected signer"
+                  aria-label={localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.selectedSigner}
                   className="field-input"
                   onChange={(event) => setSelectedSignerId(event.target.value)}
                   value={selectedSignerId}
@@ -1233,9 +1225,7 @@ function PrepareLiveShellContent({
                 ref={openMobileToolsRef}
                 type="button"
                 variant="secondary"
-              >
-                Open field tools
-              </Button>
+              >{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.openFieldTools}</Button>
             </div>
           </div>
 
@@ -1308,23 +1298,15 @@ function PrepareLiveShellContent({
                         }
                         type="button"
                       >
-                        <span className="sr-only">
-                          Place {getToolById(armedTool).label} on the document
-                          page
-                        </span>
+                        <span className="sr-only">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.place}{getToolById(armedTool).label}{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.onTheDocumentPage}</span>
                       </button>
                     ) : null}
 
                     {fields.length === 0 ? (
                       <div className="absolute inset-0 z-1 flex items-center justify-center px-6">
                         <div className="max-w-[300px] rounded-[1.25rem] border-2 border-dashed border-(--border-strong) bg-white/92 px-6 py-7 text-center">
-                          <p className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-                            No fields placed yet
-                          </p>
-                          <p className="mt-2 text-sm leading-6 text-(--secondary)">
-                            Pick a field, then click the page to place it for
-                            the selected signer.
-                          </p>
+                          <p className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.noFieldsPlacedYet}</p>
+                          <p className="mt-2 text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.pickAFieldThenClickThe}</p>
                         </div>
                       </div>
                     ) : null}
@@ -1372,15 +1354,11 @@ function PrepareLiveShellContent({
 
                     {armedTool ? (
                       <div className="pointer-events-none absolute inset-x-4 bottom-4 z-11 rounded-2xl bg-white/95 px-4 py-3 shadow-(--shadow-lift) ring-1 ring-[rgb(var(--accent-rgb)/0.18)] sm:inset-x-6 sm:bottom-6">
-                        <p className="text-[0.8125rem] font-bold text-(--accent-ink)">
-                          Ready to place
-                        </p>
-                        <p className="mt-1 text-sm text-(--secondary)">
-                          Click the page to place{" "}
+                        <p className="text-[0.8125rem] font-bold text-(--accent-ink)">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.readyToPlace}</p>
+                        <p className="mt-1 text-sm text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.clickThePageToPlace}{" "}
                           <span className="font-semibold text-(--fg)">
                             {getToolById(armedTool).label}
-                          </span>{" "}
-                          for{" "}
+                          </span>{" "}{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.for}{" "}
                           <span className="font-semibold text-(--fg)">
                             {selectedSigner.name}
                           </span>
@@ -1417,7 +1395,7 @@ function PrepareLiveShellContent({
         <aside className="hidden lg:block">
           <div className="sticky top-[4.5rem] flex max-h-[calc(100vh-4.5rem)] flex-col gap-4 overflow-y-auto py-5 pr-5">
             <section className="panel space-y-3 rounded-[1.25rem] p-4">
-              <p className="section-eyebrow px-1">Inspector</p>
+              <p className="section-eyebrow px-1">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.inspector}</p>
               <div>
                 {selectedField && fieldEditorActions ? (
                   <FieldEditor
@@ -1568,14 +1546,14 @@ function MobileFieldToolsSheet({
   return (
     <div className="fixed inset-0 z-40 lg:hidden">
       <button
-        aria-label="Close field tools"
+        aria-label={localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.closeFieldTools}
         className="absolute inset-0 bg-[rgba(28,29,43,0.32)]"
         onClick={onClose}
         tabIndex={-1}
         type="button"
       />
       <div
-        aria-label="Field tools"
+        aria-label={localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.fieldTools}
         aria-modal="true"
         className="absolute inset-x-0 bottom-0 flex max-h-[calc(100dvh-1rem)] flex-col rounded-t-[1.75rem] bg-white pt-5 shadow-[0_-24px_60px_rgba(28,29,43,0.18)]"
         ref={sheetRef}
@@ -1584,15 +1562,13 @@ function MobileFieldToolsSheet({
         <div className="shrink-0 px-4 pb-4">
           <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-(--surface-strong)" />
           <div className="flex items-center justify-between">
-            <p className="section-eyebrow">Fields</p>
+            <p className="section-eyebrow">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.fields}</p>
             <button
               className="min-h-11 px-2 text-sm font-bold text-(--accent-ink)"
               onClick={onClose}
               ref={doneRef}
               type="button"
-            >
-              Done
-            </button>
+            >{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.done}</button>
           </div>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
@@ -1680,14 +1656,13 @@ function SignerCard({
             {signer.name}
           </p>
           <p className="mt-0.5 text-xs text-(--secondary)">
-            {fieldCount} field{fieldCount === 1 ? "" : "s"} placed
-          </p>
+            {fieldCount}{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.field}{fieldCount === 1 ? "" : "s"}{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.placed}</p>
           <p
             className={`mt-1.5 text-xs font-bold ${
               hasSignatureField ? "text-(--success)" : "text-(--danger)"
             }`}
           >
-            {hasSignatureField ? "Signature ready" : "Signature needed"}
+            {hasSignatureField ? coverageMessages.coverageUi.src_components_envelopes_prepare_live_shell.m5369676e6174757265207265616479 : coverageMessages.coverageUi.src_components_envelopes_prepare_live_shell.m5369676e6174757265206e6565646564}
           </p>
         </div>
       </div>
@@ -1709,12 +1684,12 @@ function EmptyFieldInspector({
       <p className="text-sm font-bold text-(--fg)">
         {activeTool
           ? `${activeTool.label} ready to place`
-          : "No field selected"}
+          : coverageMessages.coverageUi.src_components_envelopes_prepare_live_shell.m4e6f206669656c642073656c6563746564}
       </p>
       <p className="mt-1.5 text-sm leading-6 text-(--secondary)">
         {activeTool
           ? `Click the document to place ${activeTool.label.toLowerCase()} for ${selectedSigner.name}.`
-          : "Select a field on the page to edit its settings, or choose a field tool on the left to place a new one."}
+          : coverageMessages.coverageUi.src_components_envelopes_prepare_live_shell.m53656c6563742061206669656c64206f6e20746865207061676520746f2065646974206974732073657474696e67732c206f722063686f6f73652061206669656c6420746f6f6c206f6e20746865206c65667420746f20706c6163652061206e6577206f6e652e}
       </p>
     </div>
   );
@@ -1731,7 +1706,7 @@ function SelectedSignerPanel({
 
   return (
     <section className="panel space-y-3 rounded-[1.25rem] p-4">
-      <p className="section-eyebrow px-1">Selected signer</p>
+      <p className="section-eyebrow px-1">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.selectedSigner}</p>
       <div className="flex items-center gap-3 px-1">
         <span
           className="inline-flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-bold"
@@ -1749,7 +1724,7 @@ function SelectedSignerPanel({
           <p className="mt-0.5 text-[0.8125rem] text-(--secondary)">
             {activeTool
               ? `Placing ${activeTool.label.toLowerCase()}`
-              : "New fields will be assigned here"}
+              : coverageMessages.coverageUi.src_components_envelopes_prepare_live_shell.m4e6577206669656c64732077696c6c2062652061737369676e65642068657265}
           </p>
         </div>
       </div>
@@ -1810,7 +1785,7 @@ function SaveStatusIndicator({
       </span>
       <div className="min-w-0">
         <p className="font-bold text-(--fg)">
-          {isError ? "Save failed" : isSaving ? "Saving..." : "Saved"}
+          {isError ? coverageMessages.coverageUi.src_components_envelopes_prepare_live_shell.m53617665206661696c6564 : isSaving ? "Saving..." : "Saved"}
         </p>
         {saveError ? (
           <p className="truncate text-xs text-(--danger)">{saveError}</p>
@@ -1821,9 +1796,7 @@ function SaveStatusIndicator({
           className="btn-quiet btn-quiet-danger min-h-8 px-3 text-xs"
           onClick={onRetrySave}
           type="button"
-        >
-          Retry
-        </button>
+        >{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.retry}</button>
       ) : null}
     </div>
   );
@@ -1887,9 +1860,9 @@ function FieldEditor({
     selectionBounds(selectionRule, selectionCount, groupSize).min > groupSize;
 
   return (
-    <section aria-label="Field settings" role="region">
+    <section aria-label={localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.fieldSettings} role="region">
       <div className="px-1">
-        <p className="section-eyebrow">Field settings</p>
+        <p className="section-eyebrow">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.fieldSettings}</p>
         <p className="mt-1 text-base font-extrabold text-(--fg)">
           {tool.label}
         </p>
@@ -1897,9 +1870,7 @@ function FieldEditor({
 
       <div className="mt-4 space-y-4">
         <div>
-          <p className="px-1 text-[0.8125rem] font-semibold text-(--secondary)">
-            Assigned to
-          </p>
+          <p className="px-1 text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.assignedTo}</p>
           <div className="mt-2 grid gap-2">
             {signers.map((signer) => {
               const isAssigned = field.signerId === signer.id;
@@ -1933,9 +1904,7 @@ function FieldEditor({
             <label
               className="block px-1 text-[0.8125rem] font-semibold text-(--secondary)"
               htmlFor={optionsId}
-            >
-              Choices
-            </label>
+            >{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.choices}</label>
             <textarea
               aria-describedby={`${optionsId}-help`}
               className="field-input mt-2 min-h-32 resize-y leading-6"
@@ -1944,7 +1913,7 @@ function FieldEditor({
                 setOptionsDraft(event.target.value);
                 onSetOptions(parseOptionLines(event.target.value));
               }}
-              placeholder={"Yes\nNo\nNot sure"}
+              placeholder={coverageMessages.coverageUi.src_components_envelopes_prepare_live_shell.m5965730a4e6f0a4e6f742073757265}
               spellCheck={false}
               value={shownOptions}
             />
@@ -1957,7 +1926,7 @@ function FieldEditor({
               id={`${optionsId}-help`}
             >
               {optionCount < 2
-                ? "One choice per line. Add at least two."
+                ? coverageMessages.coverageUi.src_components_envelopes_prepare_live_shell.m4f6e652063686f69636520706572206c696e652e20416464206174206c656173742074776f2e
                 : `One choice per line. ${String(optionCount)} of up to ${String(MAX_FIELD_OPTIONS)}. The signer picks one.`}
             </p>
           </div>
@@ -1968,9 +1937,7 @@ function FieldEditor({
             <label
               className="block px-1 text-[0.8125rem] font-semibold text-(--secondary)"
               htmlFor={labelId}
-            >
-              What this button means
-            </label>
+            >{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.whatThisButtonMeans}</label>
             <input
               aria-describedby={`${labelId}-help`}
               className="field-input mt-2"
@@ -1982,7 +1949,7 @@ function FieldEditor({
                   toWellFormedText(event.target.value).trim() || undefined,
                 );
               }}
-              placeholder="Yes"
+              placeholder={localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.yes}
               value={shownLabel}
             />
             <p
@@ -2002,9 +1969,7 @@ function FieldEditor({
               disabled={groupSize >= MAX_RADIO_GROUP_BUTTONS}
               onClick={onAddRadioButton}
               type="button"
-            >
-              + Add a button to this group
-            </button>
+            >{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.addAButtonToThisGroup}</button>
           </div>
         ) : null}
 
@@ -2013,9 +1978,7 @@ function FieldEditor({
             <label
               className="block px-1 text-[0.8125rem] font-semibold text-(--secondary)"
               htmlFor={selectionId}
-            >
-              The signer ticks
-            </label>
+            >{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.theSignerTicks}</label>
             <div className="mt-2 flex gap-2">
               <select
                 aria-describedby={`${selectionId}-help`}
@@ -2029,14 +1992,14 @@ function FieldEditor({
                 }
                 value={selectionRule}
               >
-                <option value="at_least">At least</option>
-                <option value="at_most">At most</option>
-                <option value="exactly">Exactly</option>
-                <option value="all">Every box</option>
+                <option value="at_least">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.atLeast}</option>
+                <option value="at_most">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.atMost}</option>
+                <option value="exactly">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.exactly}</option>
+                <option value="all">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.everyBox}</option>
               </select>
               {selectionRule === "all" ? null : (
                 <select
-                  aria-label="Number of boxes"
+                  aria-label={localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.numberOfBoxes}
                   className="field-input w-20"
                   onChange={(event) =>
                     onSetSelection(selectionRule, Number(event.target.value))
@@ -2070,9 +2033,7 @@ function FieldEditor({
               disabled={groupSize >= MAX_CHECKBOX_GROUP_BOXES}
               onClick={onAddCheckbox}
               type="button"
-            >
-              + Add a box to this group
-            </button>
+            >{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.addABoxToThisGroup}</button>
           </div>
         ) : null}
 
@@ -2082,21 +2043,14 @@ function FieldEditor({
               className="btn-quiet w-full"
               onClick={onAddCheckbox}
               type="button"
-            >
-              + Add a box to make a group
-            </button>
-            <p className="mt-1.5 px-1 text-xs leading-5 text-(--tertiary)">
-              In a group, the signer ticks at least, at most or exactly a number
-              of boxes, or every box.
-            </p>
+            >{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.addABoxToMakeA}</button>
+            <p className="mt-1.5 px-1 text-xs leading-5 text-(--tertiary)">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.inAGroupTheSignerTicks}</p>
           </div>
         ) : null}
 
         {field.type === "date" ? (
           <div>
-            <p className="px-1 text-[0.8125rem] font-semibold text-(--secondary)">
-              Stamps
-            </p>
+            <p className="px-1 text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.stamps}</p>
             <div className="segmented mt-2 flex w-full">
               {dateFormats.map((format) => (
                 <button
@@ -2110,8 +2064,7 @@ function FieldEditor({
                 </button>
               ))}
             </div>
-            <p className="mt-1.5 px-1 text-xs leading-5 text-(--tertiary)">
-              Filled in when the signer signs, in their time zone. For example:{" "}
+            <p className="mt-1.5 px-1 text-xs leading-5 text-(--tertiary)">{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.filledInWhenTheSignerSigns}{" "}
               {formatSigningDate(
                 Date.UTC(2026, 10, 19, 14, 30),
                 0,
@@ -2124,7 +2077,7 @@ function FieldEditor({
         {isOptionalField ? (
           <div>
             <p className="px-1 text-[0.8125rem] font-semibold text-(--secondary)">
-              {field.type === "radio" ? "Required (whole group)" : "Required"}
+              {field.type === "radio" ? coverageMessages.coverageUi.src_components_envelopes_prepare_live_shell.m5265717569726564202877686f6c652067726f757029 : "Required"}
             </p>
             <div className="segmented mt-2 flex w-full">
               {[
@@ -2156,9 +2109,7 @@ function FieldEditor({
           onClick={onDelete}
           type="button"
           variant="ghost"
-        >
-          Delete
-        </Button>
+        >{localizedMessages.extracted.componentsEnvelopesPrepareLiveShell.delete}</Button>
       </div>
     </section>
   );

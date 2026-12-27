@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../lib/i18n/index.ts";
 import { APIError } from "better-auth";
 import { NextResponse } from "next/server";
 
@@ -117,7 +118,7 @@ export async function POST(request: Request) {
   // JSON keeps a stranger's page from running setup in a visitor's browser.
   if (!isJsonRequest(request)) {
     return NextResponse.json(
-      { error: "Send this request as JSON." },
+      { error: localizedMessages.extracted.appApiSetupRoute.sendThisRequestAsJson },
       { status: 415 },
     );
   }
@@ -203,7 +204,7 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json(
-      { error: "Setup could not be completed. Please try again." },
+      { error: localizedMessages.extracted.appApiSetupRoute.setupCouldNotBeCompletedPlease },
       { status: 500 },
     );
   }

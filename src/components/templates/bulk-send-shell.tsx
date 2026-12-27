@@ -1,4 +1,11 @@
 "use client";
+import { messages as coverageMessages } from "../../lib/i18n/index.ts";
+
+import { messages as residualMessages } from "@/lib/i18n";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import Link from "next/link";
 import { useRef, useState, type ChangeEvent } from "react";
@@ -153,14 +160,14 @@ export function BulkSendShell({
   if (!template) {
     return (
       <div className="space-y-5">
-        <PageHeader title="Send to many" />
+        <PageHeader title={localizedMessages.extracted.componentsTemplatesBulkSendShell.sendToMany} />
         <StatusPanel
-          action={{ href: "/templates", label: "Back to templates" }}
+          action={{ href: "/templates", label: localizedMessages.extracted.componentsTemplatesBulkSendShell.backToTemplates }}
           description={
             errorMessage ??
-            "We couldn't load this template. Try again in a moment."
+            coverageMessages.coverageUi.src_components_templates_bulk_send_shell.m576520636f756c646e2774206c6f616420746869732074656d706c6174652e2054727920616761696e20696e2061206d6f6d656e742e
           }
-          title="This template can't be used"
+          title={localizedMessages.extracted.componentsTemplatesBulkSendShell.thisTemplateCanTBeUsed}
           tone="error"
         />
       </div>
@@ -313,35 +320,28 @@ export function BulkSendShell({
     <div className="space-y-5">
       <PageHeader
         description={`${template.name} · ${template.pageCountLabel} · ${template.fieldCountLabel}`}
-        title="Send to many"
+        title={localizedMessages.extracted.componentsTemplatesBulkSendShell.sendToMany}
       />
 
       {results ? (
         <section className="panel space-y-5 p-5 sm:p-8" data-animate="enter">
           <div className="space-y-1">
-            <h2 className="text-lg font-extrabold text-(--fg)">Results</h2>
+            <h2 className="text-lg font-extrabold text-(--fg)">{localizedMessages.extracted.componentsTemplatesBulkSendShell.results}</h2>
             <p className="text-sm leading-6 text-(--secondary)">
-              {results.summary.sent} sent
-              {results.summary.skipped > 0
+              {results.summary.sent}{localizedMessages.extracted.componentsTemplatesBulkSendShell.sent}{results.summary.skipped > 0
                 ? ` · ${String(results.summary.skipped)} skipped`
                 : ""}
               {results.summary.failed > 0
                 ? ` · ${String(results.summary.failed)} failed`
-                : ""}
-              . Each sent envelope is independent.
-            </p>
+                : ""}{localizedMessages.extracted.componentsTemplatesBulkSendShell.eachSentEnvelopeIsIndependent}</p>
           </div>
           <RowTable result={results} roleNames={roleNames} />
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-            <ShellButton href="/dashboard" variant="secondary">
-              Go to documents
-            </ShellButton>
+            <ShellButton href="/dashboard" variant="secondary">{localizedMessages.extracted.componentsTemplatesBulkSendShell.goToDocuments}</ShellButton>
             <ShellButton
               onClick={() => downloadResults(results, roleNames, current.name)}
               variant="secondary"
-            >
-              Download results CSV
-            </ShellButton>
+            >{localizedMessages.extracted.componentsTemplatesBulkSendShell.downloadResultsCsv}</ShellButton>
             <ShellButton
               onClick={() => {
                 batchKeyRef.current = {
@@ -352,9 +352,7 @@ export function BulkSendShell({
                 setChecked(null);
                 setActionError(null);
               }}
-            >
-              Send another batch
-            </ShellButton>
+            >{localizedMessages.extracted.componentsTemplatesBulkSendShell.sendAnotherBatch}</ShellButton>
           </div>
         </section>
       ) : (
@@ -368,22 +366,14 @@ export function BulkSendShell({
           }}
         >
           <div className="space-y-2">
-            <h2 className="text-lg font-extrabold text-(--fg)">
-              Who should sign?
-            </h2>
-            <p className="text-sm leading-6 text-(--secondary)">
-              Upload a CSV or paste it below. {csvColumnHelp(roleNames)} A batch
-              can send at most {String(maxRows)} envelopes. Nothing is created
-              until you confirm.
-            </p>
+            <h2 className="text-lg font-extrabold text-(--fg)">{localizedMessages.extracted.componentsTemplatesBulkSendShell.whoShouldSign}</h2>
+            <p className="text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsTemplatesBulkSendShell.uploadACsvOrPasteIt}{csvColumnHelp(roleNames)}{localizedMessages.extracted.componentsTemplatesBulkSendShell.aBatchCanSendAtMost}{String(maxRows)}{localizedMessages.extracted.componentsTemplatesBulkSendShell.envelopesNothingIsCreatedUntilYou}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <label className="btn-quiet cursor-pointer">
-              Upload a CSV
-              <input
+            <label className="btn-quiet cursor-pointer">{localizedMessages.extracted.componentsTemplatesBulkSendShell.uploadACsv}<input
                 accept=".csv,text/csv,text/plain"
-                aria-label="Upload a CSV"
+                aria-label={localizedMessages.extracted.componentsTemplatesBulkSendShell.uploadACsv}
                 className="sr-only"
                 onChange={(event) => {
                   void handleFile(event);
@@ -400,17 +390,13 @@ export function BulkSendShell({
                 setActionError(null);
               }}
               type="button"
-            >
-              Use the example
-            </button>
+            >{localizedMessages.extracted.componentsTemplatesBulkSendShell.useTheExample}</button>
           </div>
 
           <label className="grid gap-1.5">
-            <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              CSV
-            </span>
+            <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsTemplatesBulkSendShell.csv}</span>
             <textarea
-              aria-label="People who should sign"
+              aria-label={localizedMessages.extracted.componentsTemplatesBulkSendShell.peopleWhoShouldSign}
               className="field-input min-h-40 font-mono text-[0.8125rem] leading-6"
               onChange={(event) => {
                 setCsv(event.target.value);
@@ -425,9 +411,7 @@ export function BulkSendShell({
           <div className="well space-y-4 p-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="grid gap-1.5">
-                <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                  Signing deadline
-                </span>
+                <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsTemplatesBulkSendShell.signingDeadline}</span>
                 <select
                   className="field-input"
                   onChange={(event) =>
@@ -437,15 +421,12 @@ export function BulkSendShell({
                 >
                   {ENVELOPE_DEADLINE_DAY_OPTIONS.map((days) => (
                     <option key={days} value={days}>
-                      {days} days
-                    </option>
+                      {days}{localizedMessages.extracted.componentsTemplatesBulkSendShell.days}</option>
                   ))}
                 </select>
               </label>
               <label className="grid gap-1.5">
-                <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                  Automatic reminders
-                </span>
+                <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsTemplatesBulkSendShell.automaticReminders}</span>
                 <select
                   className="field-input"
                   onChange={(event) =>
@@ -466,34 +447,26 @@ export function BulkSendShell({
                 </select>
               </label>
             </div>
-            <p className="text-sm leading-6 text-(--secondary)">
-              Every envelope in the batch gets the same deadline, reminders,
-              copy recipient and extra check. Consent and the audit trail are
-              the same as a hand-sent envelope.
-            </p>
+            <p className="text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsTemplatesBulkSendShell.everyEnvelopeInTheBatchGets}</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="grid gap-1.5">
-                <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                  Copy recipient name
-                </span>
+                <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsTemplatesBulkSendShell.copyRecipientName}</span>
                 <input
                   className="field-input"
                   maxLength={120}
                   onChange={(event) => setCopyName(event.target.value)}
-                  placeholder="Optional"
+                  placeholder={localizedMessages.extracted.componentsTemplatesBulkSendShell.optional}
                   type="text"
                   value={copyName}
                 />
               </label>
               <label className="grid gap-1.5">
-                <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                  Copy recipient email
-                </span>
+                <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsTemplatesBulkSendShell.copyRecipientEmail}</span>
                 <input
                   className="field-input"
                   maxLength={320}
                   onChange={(event) => setCopyEmail(event.target.value)}
-                  placeholder="Optional"
+                  placeholder={localizedMessages.extracted.componentsTemplatesBulkSendShell.optional}
                   type="email"
                   value={copyEmail}
                 />
@@ -511,14 +484,10 @@ export function BulkSendShell({
                 onCheckedChange={(checked) =>
                   setRequireEmailCode(checked === true)
                 }
-              />
-              Email a one-time code when each signer opens the link
-            </label>
+              />{localizedMessages.extracted.componentsTemplatesBulkSendShell.emailAOneTimeCodeWhen}</label>
             {part11Mode ? (
               <label className="grid max-w-md gap-1.5">
-                <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                  What each signature means
-                </span>
+                <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsTemplatesBulkSendShell.whatEachSignatureMeans}</span>
                 <select
                   className="field-input"
                   onChange={(event) =>
@@ -528,18 +497,14 @@ export function BulkSendShell({
                   }
                   value={signatureMeaning}
                 >
-                  <option value="">Choose one</option>
+                  <option value="">{localizedMessages.extracted.componentsTemplatesBulkSendShell.chooseOne}</option>
                   {signatureMeanings.map((meaning) => (
                     <option key={meaning} value={meaning}>
                       {SIGNATURE_MEANING_DETAILS[meaning].label}
                     </option>
                   ))}
                 </select>
-                <span className="text-sm leading-6 text-(--secondary)">
-                  Part 11 mode only lets people sign with a verified account
-                  whose identity an administrator has confirmed. Rows that do
-                  not meet that are skipped, with the reason.
-                </span>
+                <span className="text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsTemplatesBulkSendShell.part11ModeOnlyLetsPeople}</span>
               </label>
             ) : null}
           </div>
@@ -553,28 +518,22 @@ export function BulkSendShell({
           {preview ? (
             <div className="space-y-3">
               <p className="text-sm leading-6 text-(--secondary)">
-                {readyCount} {readyCount === 1 ? "envelope" : "envelopes"} can
-                be sent
-                {preview.summary.skipped > 0
+                {readyCount} {readyCount === 1 ? "envelope" : "envelopes"}{localizedMessages.extracted.componentsTemplatesBulkSendShell.canBeSent}{preview.summary.skipped > 0
                   ? ` · ${String(preview.summary.skipped)} skipped`
-                  : ""}
-                . Check the table before confirming.
-              </p>
+                  : ""}{localizedMessages.extracted.componentsTemplatesBulkSendShell.checkTheTableBeforeConfirming}</p>
               <RowTable result={preview} roleNames={roleNames} />
             </div>
           ) : null}
 
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-            <ShellButton href="/templates" variant="secondary">
-              Cancel
-            </ShellButton>
+            <ShellButton href="/templates" variant="secondary">{localizedMessages.extracted.componentsTemplatesBulkSendShell.cancel}</ShellButton>
             <ShellButton
               disabled={csv.trim().length === 0 || Boolean(copyError)}
               loading={isChecking}
               type="submit"
               variant="secondary"
             >
-              {isChecking ? "Checking..." : "Check this list"}
+              {isChecking ? residualMessages.residualUi.src_components_templates_bulk_send_shell.m436865636b696e672e2e2e : residualMessages.residualUi.src_components_templates_bulk_send_shell.m436865636b2074686973206c697374}
             </ShellButton>
             <ShellButton
               disabled={
@@ -587,7 +546,7 @@ export function BulkSendShell({
             >
               {readyCount > 0
                 ? `Send ${String(readyCount)} ${readyCount === 1 ? "envelope" : "envelopes"}`
-                : "Send envelopes"}
+                : residualMessages.residualUi.src_components_templates_bulk_send_shell.m53656e6420656e76656c6f706573}
             </ShellButton>
           </div>
         </form>
@@ -625,19 +584,19 @@ function RowTable({
     <div className="overflow-x-auto">
       <table className="w-full min-w-[40rem] border-separate border-spacing-y-2 text-left text-sm">
         <caption className="sr-only">
-          {result.summary.sent > 0 ? "Bulk send results" : "Bulk send preview"}
+          {result.summary.sent > 0 ? residualMessages.residualUi.src_components_templates_bulk_send_shell.m42756c6b2073656e6420726573756c7473 : residualMessages.residualUi.src_components_templates_bulk_send_shell.m42756c6b2073656e642070726576696577}
         </caption>
         <thead>
           <tr className="text-[0.8125rem] text-(--secondary)">
-            <th className="px-3 py-1 font-semibold">Row</th>
-            <th className="px-3 py-1 font-semibold">Status</th>
+            <th className="px-3 py-1 font-semibold">{localizedMessages.extracted.componentsTemplatesBulkSendShell.row}</th>
+            <th className="px-3 py-1 font-semibold">{localizedMessages.extracted.componentsTemplatesBulkSendShell.status}</th>
             {roleNames.map((name) => (
               <th className="px-3 py-1 font-semibold" key={name}>
                 {name}
               </th>
             ))}
-            <th className="px-3 py-1 font-semibold">Title</th>
-            <th className="px-3 py-1 font-semibold">Notes</th>
+            <th className="px-3 py-1 font-semibold">{localizedMessages.extracted.componentsTemplatesBulkSendShell.title}</th>
+            <th className="px-3 py-1 font-semibold">{localizedMessages.extracted.componentsTemplatesBulkSendShell.notes}</th>
           </tr>
         </thead>
         <tbody>
@@ -667,9 +626,7 @@ function RowTable({
                   <Link
                     className="font-semibold text-(--accent-ink) underline-offset-4 hover:underline"
                     href={row.envelopePath}
-                  >
-                    Open envelope
-                  </Link>
+                  >{localizedMessages.extracted.componentsTemplatesBulkSendShell.openEnvelope}</Link>
                 ) : null}
                 {row.reason ? (
                   <p className="text-(--secondary)">{row.reason}</p>
@@ -714,18 +671,15 @@ function SendManyDialog({
       <DialogContent className="max-w-md sm:p-8" showCloseButton={false}>
         <div className="space-y-4">
           <DialogHeader className="space-y-3">
-            <DialogTitle>Send these envelopes?</DialogTitle>
+            <DialogTitle>{localizedMessages.extracted.componentsTemplatesBulkSendShell.sendTheseEnvelopes}</DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-3 text-sm leading-6 text-(--secondary)">
                 <p>
-                  &quot;{templateName}&quot; will be sent as {readyCount}{" "}
+                  &quot;{templateName}{localizedMessages.extracted.componentsTemplatesBulkSendShell.willBeSentAs}{readyCount}{" "}
                   {readyCount === 1 ? "envelope" : "envelopes"}
                   {skippedCount > 0
                     ? `, and ${String(skippedCount)} ${skippedCount === 1 ? "row" : "rows"} will be skipped`
-                    : ""}
-                  . Each envelope is sent on its own, so one failure does not
-                  take the others with it.
-                </p>
+                    : ""}{localizedMessages.extracted.componentsTemplatesBulkSendShell.eachEnvelopeIsSentOnIts}</p>
               </div>
             </DialogDescription>
           </DialogHeader>
@@ -741,18 +695,13 @@ function SendManyDialog({
                   setIsPermittedUseConfirmed(checked === true)
                 }
               />
-              <span className="text-sm leading-6 text-(--secondary)">
-                By sending, you confirm these documents are ordinary business
-                agreements and not a will, court order, legally required
-                consumer disclosure, or other{" "}
+              <span className="text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsTemplatesBulkSendShell.bySendingYouConfirmTheseDocuments}{" "}
                 <a
                   className="font-semibold text-(--accent-ink) underline decoration-[rgb(var(--accent-rgb)/0.35)] underline-offset-4"
                   href={PERMITTED_USE_PATH}
                   rel="noreferrer"
                   target="_blank"
-                >
-                  document that cannot be signed electronically
-                </a>
+                >{localizedMessages.extracted.componentsTemplatesBulkSendShell.documentThatCannotBeSignedElectronically}</a>
                 .
               </span>
             </span>
@@ -769,15 +718,13 @@ function SendManyDialog({
               disabled={isSending}
               onClick={onCancel}
               variant="secondary"
-            >
-              Cancel
-            </ShellButton>
+            >{localizedMessages.extracted.componentsTemplatesBulkSendShell.cancel}</ShellButton>
             <ShellButton
               disabled={!isPermittedUseConfirmed}
               loading={isSending}
               onClick={onConfirm}
             >
-              {isSending ? "Sending..." : "Send now"}
+              {isSending ? residualMessages.residualUi.src_components_templates_bulk_send_shell.m53656e64696e672e2e2e : residualMessages.residualUi.src_components_templates_bulk_send_shell.m53656e64206e6f77}
             </ShellButton>
           </div>
         </div>

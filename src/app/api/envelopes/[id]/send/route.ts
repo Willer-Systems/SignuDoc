@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireVerifiedSenderSession } from "@/lib/auth/route-session";
@@ -63,7 +64,7 @@ export async function POST(
     return NextResponse.json(
       {
         error:
-          "Confirm that this envelope is an ordinary business agreement before sending.",
+          localizedMessages.extracted.appApiEnvelopesIdSendRoute.confirmThatThisEnvelopeIsAn,
       },
       { status: 400 },
     );
@@ -79,7 +80,7 @@ export async function POST(
     return NextResponse.json(
       {
         error:
-          "Choose a deadline between 1 and 365 days from now, reminders between 1 and 30 days apart, and a signature type this install offers.",
+          localizedMessages.extracted.appApiEnvelopesIdSendRoute.chooseADeadlineBetween1And,
       },
       { status: 400 },
     );
@@ -129,7 +130,7 @@ export async function POST(
     });
 
     return NextResponse.json(
-      { error: "Unable to send this envelope." },
+      { error: localizedMessages.extracted.appApiEnvelopesIdSendRoute.unableToSendThisEnvelope },
       { status: 500 },
     );
   }

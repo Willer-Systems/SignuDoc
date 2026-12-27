@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireAdminSession } from "@/lib/auth/admin";
@@ -79,7 +80,7 @@ export async function POST(request: Request, context: PersonRouteContext) {
         break;
       default:
         return NextResponse.json(
-          { error: "Choose verify, revoke or unlock." },
+          { error: localizedMessages.extracted.appApiAdminPeopleIdPart11Route.chooseVerifyRevokeOrUnlock },
           { headers: noStore, status: 400 },
         );
     }
@@ -105,7 +106,7 @@ export async function POST(request: Request, context: PersonRouteContext) {
     });
 
     return NextResponse.json(
-      { error: "That change could not be saved." },
+      { error: localizedMessages.extracted.appApiAdminPeopleIdPart11Route.thatChangeCouldNotBeSaved },
       { headers: noStore, status: 500 },
     );
   }

@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { logRouteError } from "@/lib/security/logging";
@@ -36,7 +37,7 @@ export async function POST(request: Request) {
 
   if (!parsed.success) {
     return NextResponse.json(
-      { error: "Send the file's SHA-256 value." },
+      { error: localizedMessages.extracted.appApiVerifyRoute.sendTheFileSSha256 },
       { status: 400 },
     );
   }
@@ -53,7 +54,7 @@ export async function POST(request: Request) {
       path: getRequestPathname(request),
     });
     return NextResponse.json(
-      { error: "The file could not be checked right now." },
+      { error: localizedMessages.extracted.appApiVerifyRoute.theFileCouldNotBeChecked },
       { status: 500 },
     );
   }

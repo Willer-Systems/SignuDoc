@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { AuditExportError, exportEnvelopeAuditCsv } from "@/lib/audit-export";
@@ -83,7 +84,7 @@ export async function GET(
     });
 
     return NextResponse.json(
-      { error: "The audit trail could not be exported." },
+      { error: localizedMessages.extracted.appApiEnvelopesIdAuditRoute.theAuditTrailCouldNotBe },
       { status: 500 },
     );
   }

@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -29,8 +30,8 @@ function readSiteHost(): string | null {
 }
 
 export const metadata: Metadata = {
-  description: "Create the administrator account for this site.",
-  title: "Set up",
+  description: localizedMessages.extracted.appSetupPage.createTheAdministratorAccountForThis,
+  title: localizedMessages.extracted.appSetupPage.setUp,
 };
 
 async function loadView(): Promise<{

@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../i18n/index.ts";
 import { type Branding } from "../branding.ts";
 import { formatDeadline } from "../envelope-deadline.ts";
 import { escapeHtml } from "../utils/html.ts";
@@ -123,7 +124,7 @@ export function buildSigningInvitationEmail(
     ...(deadlineLine ? ["", deadlineLine] : []),
     "",
     accountLine,
-    "If you receive a newer invitation or reminder link, use the newest one.",
+    localizedMessages.extracted.libServicesSigningInvitationEmail.ifYouReceiveANewerInvitation,
   ].join("\n");
   const htmlBody = [
     `<p>Hi ${escapeHtml(input.signerName)},</p>`,
@@ -132,7 +133,7 @@ export function buildSigningInvitationEmail(
     sharedAddressLine ? `<p>${escapeHtml(sharedAddressLine)}</p>` : "",
     deadlineLine ? `<p>${escapeHtml(deadlineLine)}</p>` : "",
     `<p>${escapeHtml(accountLine)}</p>`,
-    "<p>If you receive a newer invitation or reminder link, use the newest one.</p>",
+    localizedMessages.extracted.libServicesSigningInvitationEmail.pIfYouReceiveANewer,
   ].join("");
   const legalFooter = withUserEmailLegalFooter(
     {

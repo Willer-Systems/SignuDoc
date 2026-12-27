@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { scheduleWebhookDrain } from "@/lib/webhooks/deliver";
@@ -14,7 +15,7 @@ export function POST(request: Request, context: RouteContext) {
 
     if (!(await resendWebhookDelivery(id))) {
       return NextResponse.json(
-        { error: "That delivery does not exist, or is being sent right now." },
+        { error: localizedMessages.extracted.appApiAdminWebhooksDeliveriesIdResendRoute.thatDeliveryDoesNotExistOr },
         { headers: noStore, status: 409 },
       );
     }

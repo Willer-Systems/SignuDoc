@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import {
@@ -46,7 +47,7 @@ export function PATCH(request: Request, context: RouteContext) {
         return NextResponse.json(
           {
             error:
-              "Choose at least one event, keep the description to 200 characters, and set enabled to true or false.",
+              localizedMessages.extracted.appApiAdminWebhooksIdRoute.chooseAtLeastOneEventKeep,
           },
           { headers: noStore, status: 400 },
         );

@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireAdminSession } from "@/lib/auth/admin";
@@ -81,7 +82,7 @@ export async function PUT(request: Request) {
     return NextResponse.json(
       {
         error:
-          "Say whether two-step sign-in should be required, or choose both session limits.",
+          localizedMessages.extracted.appApiAdminSecurityRoute.sayWhetherTwoStepSignIn,
       },
       { headers: noStore, status: 400 },
     );
@@ -89,7 +90,7 @@ export async function PUT(request: Request) {
 
   if ((await getSettings()).hosted) {
     return NextResponse.json(
-      { error: "This setting is for self-hosted installs." },
+      { error: localizedMessages.extracted.appApiAdminSecurityRoute.thisSettingIsForSelfHosted },
       { headers: noStore, status: 400 },
     );
   }
@@ -138,7 +139,7 @@ export async function PUT(request: Request) {
     });
 
     return NextResponse.json(
-      { error: "That change could not be saved." },
+      { error: localizedMessages.extracted.appApiAdminSecurityRoute.thatChangeCouldNotBeSaved },
       { headers: noStore, status: 500 },
     );
   }

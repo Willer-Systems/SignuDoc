@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
@@ -63,7 +64,7 @@ export async function POST(request: Request, context: ConsentRouteContext) {
   } catch (error) {
     if (error instanceof ZodError) {
       return NextResponse.json(
-        { error: "Invalid request." },
+        { error: localizedMessages.extracted.appApiSigningTokenConsentRoute.invalidRequest },
         { headers: NO_STORE, status: 400 },
       );
     }
@@ -94,7 +95,7 @@ export async function POST(request: Request, context: ConsentRouteContext) {
     });
 
     return NextResponse.json(
-      { error: "Your agreement could not be saved right now." },
+      { error: localizedMessages.extracted.appApiSigningTokenConsentRoute.yourAgreementCouldNotBeSaved },
       { headers: NO_STORE, status: 500 },
     );
   }

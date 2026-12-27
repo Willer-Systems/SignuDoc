@@ -1,4 +1,9 @@
 "use client";
+import { messages as coverageMessages } from "../../lib/i18n/index.ts";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { ChevronDownIcon, DownloadIcon } from "lucide-react";
 import Image from "next/image";
@@ -117,14 +122,14 @@ const defaultDeclineErrorMessage =
 /** What a signer sees once their decline is recorded. */
 export const declinedConfirmation = {
   description:
-    "Your decline has been recorded. No further action is needed, and this link no longer opens the document.",
-  title: "You declined to sign",
+    localizedMessages.extracted.componentsSigningSigningLiveShell.yourDeclineHasBeenRecordedNo,
+  title: localizedMessages.extracted.componentsSigningSigningLiveShell.youDeclinedToSign,
 };
 /** What an approver sees once their rejection is recorded. */
 export const rejectedConfirmation = {
   description:
-    "Your rejection has been recorded and the sender has been told. No further action is needed, and this link no longer opens the document.",
-  title: "You rejected this document",
+    localizedMessages.extracted.componentsSigningSigningLiveShell.yourRejectionHasBeenRecordedAnd,
+  title: localizedMessages.extracted.componentsSigningSigningLiveShell.youRejectedThisDocument,
 };
 const compactFieldHeightThreshold = 0.045;
 const compactFieldWidthThreshold = 0.12;
@@ -1200,7 +1205,7 @@ export function SigningLiveShell({
   const disclosureConsent = needsConsent ? (
     <>
       <div
-        aria-label="Electronic records and signatures disclosure"
+        aria-label={localizedMessages.extracted.componentsSigningSigningLiveShell.electronicRecordsAndSignaturesDisclosure}
         className="well max-h-[45vh] space-y-4 overflow-y-auto px-4 py-4 text-sm leading-6 text-(--secondary) sm:px-5"
         role="region"
         tabIndex={0}
@@ -1224,7 +1229,7 @@ export function SigningLiveShell({
       </div>
       <label className="flex items-start gap-3 text-sm leading-6 text-(--fg)">
         <Checkbox
-          aria-label="I agree to use electronic records and signatures"
+          aria-label={localizedMessages.extracted.componentsSigningSigningLiveShell.iAgreeToUseElectronicRecords}
           checked={isConsentChecked}
           className="mt-1"
           disabled={isSavingConsent}
@@ -1250,8 +1255,7 @@ export function SigningLiveShell({
               <p className="truncate text-sm font-bold text-(--fg)">
                 {record.envelopeTitle}
               </p>
-              <p className="mt-0.5 truncate text-[0.8125rem] text-(--tertiary)">
-                From {record.senderName}
+              <p className="mt-0.5 truncate text-[0.8125rem] text-(--tertiary)">{localizedMessages.extracted.componentsSigningSigningLiveShell.from}{record.senderName}
               </p>
             </div>
           </div>
@@ -1262,7 +1266,7 @@ export function SigningLiveShell({
               href={`${record.documentUrl}?download=1`}
             >
               <DownloadIcon aria-hidden="true" className="size-4" />
-              <span className="sr-only sm:not-sr-only">Download PDF</span>
+              <span className="sr-only sm:not-sr-only">{localizedMessages.extracted.componentsSigningSigningLiveShell.downloadPdf}</span>
             </a>
             <ShellButton
               className="min-h-11 px-4"
@@ -1282,10 +1286,7 @@ export function SigningLiveShell({
       <main className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-5 px-4 pb-8 pt-1 sm:px-6">
         {isApprover ? (
           <div className="notice notice-accent" role="status">
-            {record.senderName} asks you to review &ldquo;{record.envelopeTitle}
-            &rdquo; and approve or reject it. You have nothing to fill in, and
-            nothing of yours is added to the document.
-          </div>
+            {record.senderName}{localizedMessages.extracted.componentsSigningSigningLiveShell.asksYouToReview}{record.envelopeTitle}{localizedMessages.extracted.componentsSigningSigningLiveShell.andApproveOrRejectItYou}</div>
         ) : null}
         {signatureProblem && providerSignature ? (
           <div className="notice notice-danger" role="alert">
@@ -1318,7 +1319,7 @@ export function SigningLiveShell({
 
                 <div className="flex items-center justify-center gap-3">
                   <button
-                    aria-label="Previous page"
+                    aria-label={localizedMessages.extracted.componentsSigningSigningLiveShell.previousPage}
                     className="btn-quiet size-10 px-0"
                     disabled={activePage === 1}
                     onClick={() =>
@@ -1329,13 +1330,13 @@ export function SigningLiveShell({
                     <ChevronLeftIcon className="size-4" />
                   </button>
                   <div className="min-w-[7.5rem] text-center">
-                    <p className="sr-only">Document page</p>
+                    <p className="sr-only">{localizedMessages.extracted.componentsSigningSigningLiveShell.documentPage}</p>
                     <p className="text-sm font-bold text-(--fg)">
                       {`Page ${activePage} of ${record.pageCount}`}
                     </p>
                   </div>
                   <button
-                    aria-label="Next page"
+                    aria-label={localizedMessages.extracted.componentsSigningSigningLiveShell.nextPage}
                     className="btn-quiet size-10 px-0"
                     disabled={activePage === record.pageCount}
                     onClick={() =>
@@ -1476,7 +1477,7 @@ export function SigningLiveShell({
           <aside className="min-w-0 space-y-4 xl:sticky xl:top-[5.25rem] xl:self-start">
             <section className="panel rounded-[1.25rem] p-5">
               <p className="section-eyebrow">
-                {isApprover ? "Approver" : "Current signer"}
+                {isApprover ? "Approver" : coverageMessages.coverageUi.src_components_signing_signing_live_shell.m43757272656e74207369676e6572}
               </p>
               <div className="mt-3 flex items-center gap-3">
                 <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-(--accent-soft) text-[0.9375rem] font-bold text-(--accent-ink)">
@@ -1493,18 +1494,17 @@ export function SigningLiveShell({
               </div>
 
               <div className="well mt-5 p-4" hidden={isApprover}>
-                <p className="section-eyebrow">Ready to finish</p>
+                <p className="section-eyebrow">{localizedMessages.extracted.componentsSigningSigningLiveShell.readyToFinish}</p>
                 <p className="mt-1.5 text-[0.9375rem] font-bold text-(--fg)">
                   {remainingFields === 0
-                    ? "All required fields complete"
+                    ? coverageMessages.coverageUi.src_components_signing_signing_live_shell.m416c6c207265717569726564206669656c647320636f6d706c657465
                     : `${remainingFields} required field${remainingFields === 1 ? "" : "s"} remaining`}
                 </p>
                 {invalidNumberCount > 0 ? (
                   <p
                     className="mt-1.5 text-[0.8125rem] font-semibold leading-5 text-(--danger)"
                     role="alert"
-                  >
-                    A number field marked in red does not hold a number.{" "}
+                  >{localizedMessages.extracted.componentsSigningSigningLiveShell.aNumberFieldMarkedInRed}{" "}
                     {NUMBER_ENTRY_MESSAGE}
                   </p>
                 ) : null}
@@ -1512,8 +1512,7 @@ export function SigningLiveShell({
                   <p
                     className="mt-1.5 text-[0.8125rem] font-semibold leading-5 text-(--danger)"
                     role="alert"
-                  >
-                    Too many boxes are ticked in a checkbox group marked in red.{" "}
+                  >{localizedMessages.extracted.componentsSigningSigningLiveShell.tooManyBoxesAreTickedIn}{" "}
                     {describeCheckboxGroupProblem(overfilledCheckboxGroup)}
                   </p>
                 ) : null}
@@ -1522,12 +1521,9 @@ export function SigningLiveShell({
                     className="mt-1.5 text-[0.8125rem] font-semibold leading-5 text-(--danger)"
                     key={field.id}
                     role="alert"
-                  >
-                    A {field.type === "number" ? "number" : "text"} box on page{" "}
-                    {field.page} is full: shorten your answer to{" "}
-                    {tooLongAnswers[field.id]} characters or fewer so all of it
-                    fits on the document.
-                  </p>
+                  >{localizedMessages.extracted.componentsSigningSigningLiveShell.a}{field.type === "number" ? "number" : "text"}{localizedMessages.extracted.componentsSigningSigningLiveShell.boxOnPage}{" "}
+                    {field.page}{localizedMessages.extracted.componentsSigningSigningLiveShell.isFullShortenYourAnswerTo}{" "}
+                    {tooLongAnswers[field.id]}{localizedMessages.extracted.componentsSigningSigningLiveShell.charactersOrFewerSoAllOf}</p>
                 ))}
                 <div
                   aria-hidden="true"
@@ -1540,10 +1536,7 @@ export function SigningLiveShell({
                     style={{ width: `${completionPercent}%` }}
                   />
                 </div>
-                <p className="mt-3 text-[0.8125rem] leading-5 text-(--secondary)">
-                  Previous signer values stay visible but locked. Only your
-                  assigned fields are interactive.
-                </p>
+                <p className="mt-3 text-[0.8125rem] leading-5 text-(--secondary)">{localizedMessages.extracted.componentsSigningSigningLiveShell.previousSignerValuesStayVisibleBut}</p>
               </div>
 
               <div className="mt-4">
@@ -1565,7 +1558,7 @@ export function SigningLiveShell({
               hidden={isApprover}
             >
               <div className="flex items-center justify-between gap-3">
-                <p className="section-eyebrow">Assigned fields</p>
+                <p className="section-eyebrow">{localizedMessages.extracted.componentsSigningSigningLiveShell.assignedFields}</p>
                 <span className="pill pill-neutral">
                   {actionSummaryFields.length}
                 </span>
@@ -1658,7 +1651,7 @@ export function SigningLiveShell({
               ? `You are approving "${record.envelopeTitle}" from ${record.senderName}.`
               : `You are signing "${record.envelopeTitle}" from ${record.senderName}.`
           }
-          title={isApprover ? "Approve this document?" : "Finish signing?"}
+          title={isApprover ? coverageMessages.coverageUi.src_components_signing_signing_live_shell.m417070726f7665207468697320646f63756d656e743f : coverageMessages.coverageUi.src_components_signing_signing_live_shell.m46696e697368207369676e696e673f}
           onClose={() => {
             if (isSubmitting) {
               return;
@@ -1669,47 +1662,30 @@ export function SigningLiveShell({
           }}
         >
           {isApprover ? (
-            <p className="text-sm leading-6 text-(--secondary)">
-              By clicking Approve, you confirm that you reviewed this document
-              and approve it. Your approval is recorded in its audit trail and
-              certificate. You place no signature on the document.
-            </p>
+            <p className="text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSigningSigningLiveShell.byClickingApproveYouConfirmThat}</p>
           ) : providerSignature ? (
             <div className="grid gap-3 text-sm leading-6 text-(--secondary)">
-              <p>
-                This document asks for{" "}
+              <p>{localizedMessages.extracted.componentsSigningSigningLiveShell.thisDocumentAsksFor}{" "}
                 {providerSignature.level === "qualified"
                   ? "a qualified electronic signature"
-                  : "an advanced electronic signature"}
-                , made with a certificate in your own name.
-              </p>
-              <p>
-                Next, {providerSignature.providerName} asks you to confirm who
-                you are and to approve the signature. When it is done, you come
-                back here. By continuing, you confirm that your signature is
-                intended to be binding for this document.
-              </p>
+                  : "an advanced electronic signature"}{localizedMessages.extracted.componentsSigningSigningLiveShell.madeWithACertificateInYour}</p>
+              <p>{localizedMessages.extracted.componentsSigningSigningLiveShell.next}{providerSignature.providerName}{localizedMessages.extracted.componentsSigningSigningLiveShell.asksYouToConfirmWhoYou}</p>
             </div>
           ) : (
-            <p className="text-sm leading-6 text-(--secondary)">
-              By clicking Finish, you confirm that your electronic signature is
-              intended to be binding for this document.
-            </p>
+            <p className="text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSigningSigningLiveShell.byClickingFinishYouConfirmThat}</p>
           )}
           {needsConsentAtFinish ? disclosureConsent : null}
           {part11 ? (
             <div className="grid gap-4">
               <div className="well rounded-xl px-3.5 py-3">
-                <p className="text-xs font-semibold text-(--tertiary)">
-                  Meaning of your signature
-                </p>
+                <p className="text-xs font-semibold text-(--tertiary)">{localizedMessages.extracted.componentsSigningSigningLiveShell.meaningOfYourSignature}</p>
                 <p className="mt-0.5 text-sm font-semibold text-(--fg)">
                   {part11.meaningLabel}: {part11.meaningStatement}
                 </p>
               </div>
               <label className="flex items-start gap-3 text-sm leading-6 text-(--secondary)">
                 <Checkbox
-                  aria-label="I confirm the meaning of my signature"
+                  aria-label={localizedMessages.extracted.componentsSigningSigningLiveShell.iConfirmTheMeaningOfMy}
                   checked={isMeaningConfirmed}
                   className="mt-1"
                   disabled={isSubmitting}
@@ -1717,18 +1693,13 @@ export function SigningLiveShell({
                     setIsMeaningConfirmed(checked === true)
                   }
                 />
-                <span>
-                  I confirm this meaning. My name, the date and time, and this
-                  meaning will be printed with my signature.
-                </span>
+                <span>{localizedMessages.extracted.componentsSigningSigningLiveShell.iConfirmThisMeaningMyName}</span>
               </label>
-              <p className="text-sm leading-6 text-(--secondary)">
-                Enter your account&apos;s email address and password to sign.
-              </p>
+              <p className="text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSigningSigningLiveShell.enterYourAccountSEmailAddress}</p>
               <FieldShell
                 autoComplete="username"
                 disabled={isSubmitting}
-                label="Email address"
+                label={localizedMessages.extracted.componentsSigningSigningLiveShell.emailAddress}
                 name="reauth-email"
                 onChange={(event) => setReauthEmail(event.target.value)}
                 readOnly={false}
@@ -1738,7 +1709,7 @@ export function SigningLiveShell({
               <FieldShell
                 autoComplete="current-password"
                 disabled={isSubmitting}
-                label="Password"
+                label={localizedMessages.extracted.componentsSigningSigningLiveShell.password}
                 name="reauth-password"
                 onChange={(event) => setReauthPassword(event.target.value)}
                 readOnly={false}
@@ -1760,9 +1731,7 @@ export function SigningLiveShell({
                 setSubmitError(null);
               }}
               variant="secondary"
-            >
-              Back
-            </ShellButton>
+            >{localizedMessages.extracted.componentsSigningSigningLiveShell.back}</ShellButton>
             <ShellButton
               disabled={
                 !isReauthReady || (needsConsentAtFinish && !isConsentChecked)
@@ -1780,7 +1749,7 @@ export function SigningLiveShell({
                     : `Continue to ${providerSignature.providerName}`
                   : isSubmitting
                     ? "Finishing..."
-                    : "Finish signing"}
+                    : coverageMessages.coverageUi.src_components_signing_signing_live_shell.m46696e697368207369676e696e67}
             </ShellButton>
           </div>
         </DialogFrame>
@@ -1790,7 +1759,7 @@ export function SigningLiveShell({
         <DialogFrame
           description={`${record.senderName} sent you "${record.envelopeTitle}" to ${isApprover ? "review and approve" : "sign"} electronically.`}
           onClose={() => undefined}
-          title={isApprover ? "Before you approve" : "Before you sign"}
+          title={isApprover ? coverageMessages.coverageUi.src_components_signing_signing_live_shell.m4265666f726520796f7520617070726f7665 : coverageMessages.coverageUi.src_components_signing_signing_live_shell.m4265666f726520796f75207369676e}
         >
           {disclosureConsent}
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
@@ -1808,9 +1777,7 @@ export function SigningLiveShell({
               disabled={!isConsentChecked}
               loading={isSavingConsent}
               onClick={handleConsent}
-            >
-              Agree and continue
-            </ShellButton>
+            >{localizedMessages.extracted.componentsSigningSigningLiveShell.agreeAndContinue}</ShellButton>
           </div>
         </DialogFrame>
       ) : null}
@@ -1818,7 +1785,7 @@ export function SigningLiveShell({
       {isDeclineDialogOpen ? (
         <DialogFrame
           description={`The sender (${record.senderName}) will be notified that you ${isApprover ? "rejected it" : "declined"}. This ends the envelope for everyone and cannot be undone.`}
-          title={isApprover ? "Reject this document?" : "Decline to sign?"}
+          title={isApprover ? coverageMessages.coverageUi.src_components_signing_signing_live_shell.m52656a656374207468697320646f63756d656e743f : coverageMessages.coverageUi.src_components_signing_signing_live_shell.m4465636c696e6520746f207369676e3f}
           onClose={() => {
             if (isDeclining) {
               return;
@@ -1829,9 +1796,7 @@ export function SigningLiveShell({
           }}
         >
           <label className="grid gap-1.5">
-            <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Reason (optional)
-            </span>
+            <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsSigningSigningLiveShell.reasonOptional}</span>
             <Textarea
               autoFocus
               className="min-h-28"
@@ -1839,7 +1804,7 @@ export function SigningLiveShell({
               maxLength={MAX_DECLINE_REASON_LENGTH}
               name="signing-decline-reason"
               onChange={(event) => setDeclineReason(event.target.value)}
-              placeholder="I'd like to discuss some terms first..."
+              placeholder={localizedMessages.extracted.componentsSigningSigningLiveShell.iDLikeToDiscussSome}
               value={declineReason}
             />
           </label>
@@ -1856,9 +1821,7 @@ export function SigningLiveShell({
                 setIsDeclineDialogOpen(false);
               }}
               variant="secondary"
-            >
-              Cancel
-            </ShellButton>
+            >{localizedMessages.extracted.componentsSigningSigningLiveShell.cancel}</ShellButton>
             <ShellButton
               loading={isDeclining}
               onClick={handleDeclineSigning}
@@ -1870,7 +1833,7 @@ export function SigningLiveShell({
                   : "Reject"
                 : isDeclining
                   ? "Declining..."
-                  : "Decline to sign"}
+                  : coverageMessages.coverageUi.src_components_signing_signing_live_shell.m4465636c696e6520746f207369676e}
             </ShellButton>
           </div>
         </DialogFrame>
@@ -1922,15 +1885,15 @@ function SigningToolbarStatus({
       <div className="min-w-0">
         <p className="text-[0.8125rem] font-bold leading-tight text-(--fg)">
           {remainingFields === 0
-            ? "Ready to finish"
+            ? coverageMessages.coverageUi.src_components_signing_signing_live_shell.m526561647920746f2066696e697368
             : `${remainingFields} required remaining`}
         </p>
         <p className="text-xs leading-tight text-(--tertiary)">
           {pageHasNoFields
-            ? "No fields on this page"
+            ? coverageMessages.coverageUi.src_components_signing_signing_live_shell.m4e6f206669656c6473206f6e20746869732070616765
             : hasLockedFields
-              ? "Locked values visible"
-              : "Current signer view"}
+              ? coverageMessages.coverageUi.src_components_signing_signing_live_shell.m4c6f636b65642076616c7565732076697369626c65
+              : coverageMessages.coverageUi.src_components_signing_signing_live_shell.m43757272656e74207369676e65722076696577}
         </p>
       </div>
     </div>
@@ -2092,7 +2055,7 @@ function SignerFieldEditor({
           title={label}
         >
           {editor}
-          <ShellButton onClick={() => setOpen(false)}>Done</ShellButton>
+          <ShellButton onClick={() => setOpen(false)}>{localizedMessages.extracted.componentsSigningSigningLiveShell.done}</ShellButton>
         </DialogFrame>
       )}
     </div>
@@ -2549,9 +2512,9 @@ function SignatureModal({
 
   return (
     <DialogFrame
-      description="By signing, you agree that this electronic signature is the legal equivalent of your manual signature."
+      description={localizedMessages.extracted.componentsSigningSigningLiveShell.bySigningYouAgreeThatThis}
       title={
-        fieldType === "initials" ? "Add your initials" : "Add your signature"
+        fieldType === "initials" ? coverageMessages.coverageUi.src_components_signing_signing_live_shell.m41646420796f757220696e697469616c73 : coverageMessages.coverageUi.src_components_signing_signing_live_shell.m41646420796f7572207369676e6174757265
       }
       onClose={onClose}
     >
@@ -2574,9 +2537,7 @@ function SignatureModal({
                   onClearDrawnSignature();
                 }}
                 variant="ghost"
-              >
-                Clear
-              </ShellButton>
+              >{localizedMessages.extracted.componentsSigningSigningLiveShell.clear}</ShellButton>
             </div>
           </>
         }
@@ -2592,14 +2553,12 @@ function SignatureModal({
               <div className="flex h-[220px] items-center justify-center rounded-xl border-2 border-dashed border-(--border-strong) bg-white p-4">
                 {/* eslint-disable-next-line @next/next/no-img-element -- a data URL from this page */}
                 <img
-                  alt="Your saved signature"
+                  alt={localizedMessages.extracted.componentsSigningSigningLiveShell.yourSavedSignature}
                   className="max-h-full max-w-full object-contain"
                   src={savedSignature}
                 />
               </div>
-              <p className="text-xs text-(--tertiary)">
-                Kept from your last signature for this email address.
-              </p>
+              <p className="text-xs text-(--tertiary)">{localizedMessages.extracted.componentsSigningSigningLiveShell.keptFromYourLastSignatureFor}</p>
             </>
           ) : undefined
         }
@@ -2609,18 +2568,16 @@ function SignatureModal({
               {uploadedSignatureDataUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element -- a data URL made in this browser
                 <img
-                  alt="Uploaded signature"
+                  alt={localizedMessages.extracted.componentsSigningSigningLiveShell.uploadedSignature}
                   className="max-h-full max-w-full object-contain"
                   src={uploadedSignatureDataUrl}
                 />
               ) : (
-                <p className="text-center text-sm text-(--tertiary)">
-                  A photo or scan of your signature, dark ink on light paper
-                </p>
+                <p className="text-center text-sm text-(--tertiary)">{localizedMessages.extracted.componentsSigningSigningLiveShell.aPhotoOrScanOfYour}</p>
               )}
             </div>
             <label className="block">
-              <span className="sr-only">Choose a signature image</span>
+              <span className="sr-only">{localizedMessages.extracted.componentsSigningSigningLiveShell.chooseASignatureImage}</span>
               <input
                 accept="image/png,image/jpeg,image/webp"
                 className="block w-full text-sm text-(--secondary) file:mr-3 file:rounded-lg file:border-0 file:bg-(--surface-strong) file:px-3 file:py-2 file:text-sm file:font-semibold"
@@ -2634,7 +2591,7 @@ function SignatureModal({
           <>
             <label className="grid gap-1.5">
               <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                {fieldType === "initials" ? "Type initials" : "Type signature"}
+                {fieldType === "initials" ? coverageMessages.coverageUi.src_components_signing_signing_live_shell.m5479706520696e697469616c73 : coverageMessages.coverageUi.src_components_signing_signing_live_shell.m54797065207369676e6174757265}
               </span>
               <input
                 autoFocus
@@ -2661,9 +2618,7 @@ function SignatureModal({
               >
                 {normalizedTypedSignatureValue || typedPlaceholder}
               </p>
-              <p className="mt-4 text-xs font-medium text-(--tertiary)">
-                Rendered in signature style
-              </p>
+              <p className="mt-4 text-xs font-medium text-(--tertiary)">{localizedMessages.extracted.componentsSigningSigningLiveShell.renderedInSignatureStyle}</p>
             </div>
           </>
         }
@@ -2675,9 +2630,7 @@ function SignatureModal({
             checked={rememberSignature}
             onChange={(event) => setRememberSignature(event.target.checked)}
             type="checkbox"
-          />
-          Save this signature to my account
-        </label>
+          />{localizedMessages.extracted.componentsSigningSigningLiveShell.saveThisSignatureToMyAccount}</label>
       ) : null}
 
       {uploadError ? (
@@ -2687,11 +2640,9 @@ function SignatureModal({
       ) : null}
 
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-        <ShellButton onClick={onClose} variant="secondary">
-          Cancel
-        </ShellButton>
+        <ShellButton onClick={onClose} variant="secondary">{localizedMessages.extracted.componentsSigningSigningLiveShell.cancel}</ShellButton>
         <ShellButton disabled={!canApply} onClick={handleApply}>
-          {fieldType === "initials" ? "Apply initials" : "Apply signature"}
+          {fieldType === "initials" ? coverageMessages.coverageUi.src_components_signing_signing_live_shell.m4170706c7920696e697469616c73 : coverageMessages.coverageUi.src_components_signing_signing_live_shell.m4170706c79207369676e6174757265}
         </ShellButton>
       </div>
     </DialogFrame>
@@ -2867,7 +2818,7 @@ function SignatureDrawCanvas({
   return (
     <div className="relative overflow-hidden rounded-xl border-2 border-dashed border-(--border-strong) bg-white">
       <canvas
-        aria-label="Draw signature canvas"
+        aria-label={localizedMessages.extracted.componentsSigningSigningLiveShell.drawSignatureCanvas}
         className="h-[220px] w-full touch-none"
         onPointerCancel={handlePointerEnd}
         onPointerDown={handlePointerDown}
@@ -2973,7 +2924,7 @@ function FieldStatusRow({
               : "pill-accent"
         }`}
       >
-        {isInvalid ? "Fix this" : isComplete ? "Complete" : "Required"}
+        {isInvalid ? coverageMessages.coverageUi.src_components_signing_signing_live_shell.m4669782074686973 : isComplete ? "Complete" : "Required"}
       </span>
     </div>
   );

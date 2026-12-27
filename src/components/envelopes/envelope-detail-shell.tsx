@@ -1,4 +1,9 @@
 "use client";
+import { messages as coverageMessages } from "../../lib/i18n/index.ts";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import {
   CheckIcon,
@@ -200,13 +205,11 @@ export function EnvelopeDetailShell({
   if (initialState === "error") {
     return (
       <StatusPanel
-        description="Couldn't load this envelope. Please try again."
+        description={localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.couldnTLoadThisEnvelopePlease}
         footer={
-          <ShellButton onClick={handleRetry} variant="secondary">
-            Retry
-          </ShellButton>
+          <ShellButton onClick={handleRetry} variant="secondary">{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.retry}</ShellButton>
         }
-        title="Couldn't load this envelope"
+        title={localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.couldnTLoadThisEnvelope}
         tone="error"
       />
     );
@@ -215,10 +218,10 @@ export function EnvelopeDetailShell({
   if (initialState === "not-found") {
     return (
       <StatusPanel
-        action={{ href: "/dashboard", label: "Back to documents" }}
-        description="We couldn't find this envelope, or you no longer have access to it."
+        action={{ href: "/dashboard", label: localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.backToDocuments }}
+        description={localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.weCouldnTFindThisEnvelope}
         eyebrow="Unavailable"
-        title="This envelope is unavailable"
+        title={localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.thisEnvelopeIsUnavailable}
         tone="error"
       />
     );
@@ -227,13 +230,11 @@ export function EnvelopeDetailShell({
   if (!record) {
     return (
       <StatusPanel
-        description="Couldn't load this envelope. Please try again."
+        description={localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.couldnTLoadThisEnvelopePlease}
         footer={
-          <ShellButton onClick={handleRetry} variant="secondary">
-            Retry
-          </ShellButton>
+          <ShellButton onClick={handleRetry} variant="secondary">{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.retry}</ShellButton>
         }
-        title="Couldn't load this envelope"
+        title={localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.couldnTLoadThisEnvelope}
         tone="error"
       />
     );
@@ -256,8 +257,7 @@ export function EnvelopeDetailShell({
   const reminderHelperText =
     activeRecord.status === "sent" &&
     typeof manualReminderState?.nextAvailableAt === "number" ? (
-      <>
-        You can send another reminder after{" "}
+      <>{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.youCanSendAnotherReminderAfter}{" "}
         <LocalTime timestamp={manualReminderState.nextAvailableAt} />.
       </>
     ) : null;
@@ -642,13 +642,11 @@ export function EnvelopeDetailShell({
                 >
                   {isExpired ? "Expired" : statusLabelMap[activeRecord.status]}
                 </span>
-                <p className="text-sm text-(--secondary)">
-                  Created{" "}
+                <p className="text-sm text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.created}{" "}
                   <LocalTime format="date" timestamp={activeRecord.createdAt} />
                 </p>
                 {ownerLabel ? (
-                  <p className="text-sm text-(--secondary)">
-                    Sent by {ownerLabel}
+                  <p className="text-sm text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.sentBy}{ownerLabel}
                   </p>
                 ) : null}
                 {record.signatureTypeLabel ? (
@@ -667,9 +665,7 @@ export function EnvelopeDetailShell({
                   aria-hidden="true"
                   className="size-[1.125rem]"
                   strokeWidth={2.2}
-                />
-                View document
-              </ShellButton>
+                />{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.viewDocument}</ShellButton>
             ) : null}
 
             {isOwnEnvelope && activeRecord.status === "draft" ? (
@@ -677,12 +673,8 @@ export function EnvelopeDetailShell({
                 <ShellButton
                   onClick={() => setActiveModal("delete-draft")}
                   variant="secondary"
-                >
-                  Delete draft
-                </ShellButton>
-                <ShellButton href={`/envelopes/${envelopeId}/prepare`}>
-                  Continue editing
-                </ShellButton>
+                >{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.deleteDraft}</ShellButton>
+                <ShellButton href={`/envelopes/${envelopeId}/prepare`}>{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.continueEditing}</ShellButton>
               </>
             ) : null}
 
@@ -691,16 +683,12 @@ export function EnvelopeDetailShell({
                 <ShellButton
                   onClick={() => setActiveModal("void-envelope")}
                   variant="secondary"
-                >
-                  Void envelope
-                </ShellButton>
+                >{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.voidEnvelope}</ShellButton>
                 <ShellButton
                   disabled={!activeSigner || reminderLimited}
                   loading={isSendingReminder}
                   onClick={handleSendReminder}
-                >
-                  Send reminder
-                </ShellButton>
+                >{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.sendReminder}</ShellButton>
               </>
             ) : null}
 
@@ -709,17 +697,13 @@ export function EnvelopeDetailShell({
                 <ShellButton
                   onClick={() => handleDownload("evidence")}
                   variant="secondary"
-                >
-                  Download certificate
-                </ShellButton>
+                >{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.downloadCertificate}</ShellButton>
                 <ShellButton onClick={() => handleDownload("signed")}>
                   <DownloadIcon
                     aria-hidden="true"
                     className="size-[1.125rem]"
                     strokeWidth={2.2}
-                  />
-                  Download signed PDF
-                </ShellButton>
+                  />{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.downloadSignedPdf}</ShellButton>
               </>
             ) : null}
 
@@ -728,9 +712,7 @@ export function EnvelopeDetailShell({
               <ShellButton
                 onClick={() => handleDownload("evidence")}
                 variant="secondary"
-              >
-                Download certificate
-              </ShellButton>
+              >{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.downloadCertificate}</ShellButton>
             ) : null}
 
             {activeRecord.status !== "draft" ? (
@@ -742,9 +724,7 @@ export function EnvelopeDetailShell({
                       setActiveModal("copy-draft");
                     }}
                     variant="secondary"
-                  >
-                    Copy to new draft
-                  </ShellButton>
+                  >{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.copyToNewDraft}</ShellButton>
                 ) : null}
                 <ShellButton
                   onClick={() =>
@@ -755,9 +735,7 @@ export function EnvelopeDetailShell({
                     )
                   }
                   variant="secondary"
-                >
-                  Export audit trail
-                </ShellButton>
+                >{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.exportAuditTrail}</ShellButton>
               </>
             ) : null}
 
@@ -768,9 +746,7 @@ export function EnvelopeDetailShell({
                   setActiveModal("cancel-deletion");
                 }}
                 variant="secondary"
-              >
-                Cancel deletion
-              </ShellButton>
+              >{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.cancelDeletion}</ShellButton>
             ) : null}
 
             {canDeleteFinished &&
@@ -784,9 +760,7 @@ export function EnvelopeDetailShell({
                   setActiveModal("delete-finished");
                 }}
                 variant="secondary"
-              >
-                Delete envelope
-              </ShellButton>
+              >{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.deleteEnvelope}</ShellButton>
             ) : null}
           </div>
         </div>
@@ -796,8 +770,7 @@ export function EnvelopeDetailShell({
             className="mt-4 rounded-xl border border-(--border) bg-(--danger-soft) px-4 py-3 text-sm leading-6 text-(--fg)"
             role="status"
           >
-            <p className="font-semibold">
-              Scheduled to be deleted on{" "}
+            <p className="font-semibold">{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.scheduledToBeDeletedOn}{" "}
               <LocalTime
                 format="date"
                 timestamp={scheduledDeletion.deleteAfter}
@@ -809,8 +782,7 @@ export function EnvelopeDetailShell({
                 : `An administrator (${scheduledDeletion.requestedByEmail}) asked for it. Download ${describeFilesToKeep(record.status)} before then if you need to keep ${keepPronoun(record.status)}.`}
             </p>
             {scheduledDeletion.reason ? (
-              <p className="text-(--secondary)">
-                Reason: {scheduledDeletion.reason}
+              <p className="text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.reason}{scheduledDeletion.reason}
               </p>
             ) : null}
           </div>
@@ -844,7 +816,7 @@ export function EnvelopeDetailShell({
                 }}
                 type="button"
               >
-                {isExpired ? "Set a new deadline" : "Change deadline"}
+                {isExpired ? coverageMessages.coverageUi.src_components_envelopes_envelope_detail_shell.m5365742061206e657720646561646c696e65 : coverageMessages.coverageUi.src_components_envelopes_envelope_detail_shell.m4368616e676520646561646c696e65}
               </button>
             ) : null}
           </div>
@@ -863,9 +835,7 @@ export function EnvelopeDetailShell({
                   setActiveModal("change-reminders");
                 }}
                 type="button"
-              >
-                Change reminders
-              </button>
+              >{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.changeReminders}</button>
             ) : null}
           </div>
         ) : null}
@@ -877,13 +847,11 @@ export function EnvelopeDetailShell({
             }`}
             role="status"
           >
-            <p>Saved as the template &ldquo;{savedTemplateName}&rdquo;.</p>
+            <p>{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.savedAsTheTemplate}{savedTemplateName}&rdquo;.</p>
             <Link
               className="shrink-0 underline underline-offset-4"
               href="/templates"
-            >
-              View templates
-            </Link>
+            >{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.viewTemplates}</Link>
           </div>
         ) : isOwnEnvelope && activeRecord.signers.length > 0 ? (
           <div
@@ -891,10 +859,7 @@ export function EnvelopeDetailShell({
               deadlineText || deadline ? "mt-3" : "mt-5"
             }`}
           >
-            <p className="text-sm leading-6 text-(--secondary)">
-              Send this kind of document often? Keep its fields and signing
-              order as a template.
-            </p>
+            <p className="text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.sendThisKindOfDocumentOften}</p>
             <button
               className="btn-quiet shrink-0"
               onClick={() => {
@@ -902,9 +867,7 @@ export function EnvelopeDetailShell({
                 setActiveModal("save-template");
               }}
               type="button"
-            >
-              Save as template
-            </button>
+            >{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.saveAsTemplate}</button>
           </div>
         ) : null}
 
@@ -922,10 +885,9 @@ export function EnvelopeDetailShell({
       >
         <article className="panel p-5 sm:p-7">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg font-extrabold text-(--fg)">Signers</h2>
+            <h2 className="text-lg font-extrabold text-(--fg)">{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.signers}</h2>
             <span className="pill pill-neutral">
-              {activeRecord.signers.length} total
-            </span>
+              {activeRecord.signers.length}{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.total}</span>
           </div>
 
           <ol className="mt-4 space-y-3">
@@ -1010,9 +972,7 @@ export function EnvelopeDetailShell({
                                 aria-hidden="true"
                                 className="size-3.5"
                                 strokeWidth={2.4}
-                              />
-                              Change
-                            </button>
+                              />{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.change}</button>
                           ) : null}
                         </div>
                       </div>
@@ -1029,9 +989,7 @@ export function EnvelopeDetailShell({
 
           {record.copyRecipients && record.copyRecipients.length > 0 ? (
             <div className="mt-6">
-              <h3 className="text-[0.9375rem] font-extrabold text-(--fg)">
-                Receives a copy
-              </h3>
+              <h3 className="text-[0.9375rem] font-extrabold text-(--fg)">{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.receivesACopy}</h3>
               <p className="mt-1 text-sm leading-6 text-(--secondary)">
                 {describeCopyRecipientDelivery(activeRecord.status)}
               </p>
@@ -1053,10 +1011,9 @@ export function EnvelopeDetailShell({
 
         <article className="panel p-5 sm:p-7">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg font-extrabold text-(--fg)">Timeline</h2>
+            <h2 className="text-lg font-extrabold text-(--fg)">{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.timeline}</h2>
             <span className="pill pill-neutral">
-              {activeRecord.timeline.length} events
-            </span>
+              {activeRecord.timeline.length}{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.events}</span>
           </div>
 
           <ol className="mt-5 space-y-5">
@@ -1082,8 +1039,7 @@ export function EnvelopeDetailShell({
                   {event.deadlineAt === undefined ? (
                     event.description
                   ) : (
-                    <>
-                      Deadline set to <LocalTime timestamp={event.deadlineAt} />
+                    <>{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.deadlineSetTo}<LocalTime timestamp={event.deadlineAt} />
                     </>
                   )}
                 </p>
@@ -1168,7 +1124,7 @@ export function EnvelopeDetailShell({
           onCancel={() => setActiveModal(null)}
           onConfirm={handleConfirmDeleteDraft}
           processing={isDeletingDraft}
-          title="Delete this draft?"
+          title={localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.deleteThisDraft}
         />
       ) : null}
 
@@ -1189,11 +1145,11 @@ export function EnvelopeDetailShell({
           onCancel={() => setActiveModal(null)}
           onConfirm={handleConfirmDeleteFinished}
           processing={isDeletingFinished}
-          title="Schedule this envelope for deletion?"
+          title={localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.scheduleThisEnvelopeForDeletion}
         >
           <label className="grid gap-2 text-sm">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              {record.part11 ? "Reason (required)" : "Reason (optional)"}
+              {record.part11 ? coverageMessages.coverageUi.src_components_envelopes_envelope_detail_shell.m526561736f6e2028726571756972656429 : coverageMessages.coverageUi.src_components_envelopes_envelope_detail_shell.m526561736f6e20286f7074696f6e616c29}
             </span>
             <Textarea
               disabled={isDeletingFinished}
@@ -1202,9 +1158,7 @@ export function EnvelopeDetailShell({
               rows={3}
               value={deleteReason}
             />
-            <span className="text-xs leading-5 text-(--tertiary)">
-              Kept in the install&apos;s audit log.
-            </span>
+            <span className="text-xs leading-5 text-(--tertiary)">{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.keptInTheInstallSAudit}</span>
           </label>
         </ConfirmationDialog>
       ) : null}
@@ -1224,7 +1178,7 @@ export function EnvelopeDetailShell({
           onCancel={() => setActiveModal(null)}
           onConfirm={handleConfirmCancelDeletion}
           processing={isCancellingDeletion}
-          title="Cancel this deletion?"
+          title={localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.cancelThisDeletion}
         />
       ) : null}
 
@@ -1241,11 +1195,11 @@ export function EnvelopeDetailShell({
           onCancel={() => setActiveModal(null)}
           onConfirm={handleConfirmVoidEnvelope}
           processing={isVoidingEnvelope}
-          title="Void this envelope?"
+          title={localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.voidThisEnvelope}
         >
           <label className="grid gap-2 text-sm">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              {record.part11 ? "Reason (required)" : "Reason (optional)"}
+              {record.part11 ? coverageMessages.coverageUi.src_components_envelopes_envelope_detail_shell.m526561736f6e2028726571756972656429 : coverageMessages.coverageUi.src_components_envelopes_envelope_detail_shell.m526561736f6e20286f7074696f6e616c29}
             </span>
             <Textarea
               disabled={isVoidingEnvelope}
@@ -1254,9 +1208,7 @@ export function EnvelopeDetailShell({
               rows={3}
               value={voidReason}
             />
-            <span className="text-xs leading-5 text-(--tertiary)">
-              Kept in the envelope&apos;s audit trail.
-            </span>
+            <span className="text-xs leading-5 text-(--tertiary)">{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.keptInTheEnvelopeSAudit}</span>
           </label>
         </ConfirmationDialog>
       ) : null}
@@ -1289,19 +1241,12 @@ function CopyDraftDialog({
       <DialogContent className="max-w-md sm:p-8" showCloseButton={false}>
         <div className="space-y-4">
           <DialogHeader className="space-y-3">
-            <DialogTitle>Copy to a new draft</DialogTitle>
+            <DialogTitle>{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.copyToANewDraft}</DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-2 text-sm leading-6 text-(--secondary)">
-                <p>
-                  This starts a new draft with the same document, the same
-                  people and the same fields. Nothing that was filled in is
-                  copied.
-                </p>
-                <p>
-                  Access codes are not copied: they are stored hashed, so they
-                  cannot be brought across. You can set new ones before sending.
-                </p>
-                <p>Nobody is emailed, and this envelope is left as it is.</p>
+                <p>{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.thisStartsANewDraftWith}</p>
+                <p>{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.accessCodesAreNotCopiedThey}</p>
+                <p>{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.nobodyIsEmailedAndThisEnvelope}</p>
               </div>
             </DialogDescription>
           </DialogHeader>
@@ -1317,11 +1262,9 @@ function CopyDraftDialog({
               disabled={processing}
               onClick={onCancel}
               variant="secondary"
-            >
-              Cancel
-            </ShellButton>
+            >{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.cancel}</ShellButton>
             <ShellButton loading={processing} onClick={onConfirm}>
-              {processing ? "Copying..." : "Copy to new draft"}
+              {processing ? "Copying..." : coverageMessages.coverageUi.src_components_envelopes_envelope_detail_shell.m436f707920746f206e6577206472616674}
             </ShellButton>
           </div>
         </div>
@@ -1362,7 +1305,7 @@ function DeadlineDialog({
         <div className="space-y-4">
           <DialogHeader className="space-y-3">
             <DialogTitle>
-              {expired ? "Set a new deadline" : "Change the deadline"}
+              {expired ? coverageMessages.coverageUi.src_components_envelopes_envelope_detail_shell.m5365742061206e657720646561646c696e65 : coverageMessages.coverageUi.src_components_envelopes_envelope_detail_shell.m4368616e67652074686520646561646c696e65}
             </DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-2 text-sm leading-6 text-(--secondary)">
@@ -1372,9 +1315,7 @@ function DeadlineDialog({
           </DialogHeader>
 
           <label className="grid gap-1.5">
-            <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Signing deadline
-            </span>
+            <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.signingDeadline}</span>
             <select
               autoFocus
               className="field-input"
@@ -1384,8 +1325,7 @@ function DeadlineDialog({
             >
               {ENVELOPE_DEADLINE_DAY_OPTIONS.map((option) => (
                 <option key={option} value={option}>
-                  {option} days from now
-                </option>
+                  {option}{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.daysFromNow}</option>
               ))}
             </select>
           </label>
@@ -1401,11 +1341,9 @@ function DeadlineDialog({
               disabled={processing}
               onClick={onCancel}
               variant="secondary"
-            >
-              Cancel
-            </ShellButton>
+            >{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.cancel}</ShellButton>
             <ShellButton loading={processing} onClick={() => onConfirm(days)}>
-              {processing ? "Saving..." : "Save deadline"}
+              {processing ? "Saving..." : coverageMessages.coverageUi.src_components_envelopes_envelope_detail_shell.m5361766520646561646c696e65}
             </ShellButton>
           </div>
         </div>
@@ -1452,22 +1390,16 @@ function RemindersDialog({
       <DialogContent className="max-w-md sm:p-8" showCloseButton={false}>
         <div className="space-y-4">
           <DialogHeader className="space-y-3">
-            <DialogTitle>Automatic reminders</DialogTitle>
+            <DialogTitle>{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.automaticReminders}</DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-2 text-sm leading-6 text-(--secondary)">
-                <p>
-                  A reminder goes to the signer whose turn it is when they have
-                  not heard from you for this long. Reminders stop once everyone
-                  has signed or the deadline passes.
-                </p>
+                <p>{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.aReminderGoesToTheSigner}</p>
               </div>
             </DialogDescription>
           </DialogHeader>
 
           <label className="grid gap-1.5">
-            <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Send a reminder
-            </span>
+            <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.sendAReminder}</span>
             <select
               autoFocus
               className="field-input"
@@ -1501,14 +1433,12 @@ function RemindersDialog({
               disabled={processing}
               onClick={onCancel}
               variant="secondary"
-            >
-              Cancel
-            </ShellButton>
+            >{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.cancel}</ShellButton>
             <ShellButton
               loading={processing}
               onClick={() => onConfirm(intervalDays)}
             >
-              {processing ? "Saving..." : "Save reminders"}
+              {processing ? "Saving..." : coverageMessages.coverageUi.src_components_envelopes_envelope_detail_shell.m536176652072656d696e64657273}
             </ShellButton>
           </div>
         </div>
@@ -1549,22 +1479,16 @@ function CorrectSignerDialog({
       <DialogContent className="max-w-md sm:p-8" showCloseButton={false}>
         <div className="space-y-4">
           <DialogHeader className="space-y-3">
-            <DialogTitle>Correct this signer</DialogTitle>
+            <DialogTitle>{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.correctThisSigner}</DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-2 text-sm leading-6 text-(--secondary)">
-                <p>
-                  The signing link already sent to this person will stop
-                  working. If it is their turn, a new invitation goes to the
-                  corrected address.
-                </p>
+                <p>{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.theSigningLinkAlreadySentTo}</p>
               </div>
             </DialogDescription>
           </DialogHeader>
 
           <label className="grid gap-1.5">
-            <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Name
-            </span>
+            <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.name}</span>
             <input
               autoFocus
               className="field-input"
@@ -1575,9 +1499,7 @@ function CorrectSignerDialog({
           </label>
 
           <label className="grid gap-1.5">
-            <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Email
-            </span>
+            <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.email}</span>
             <input
               className="field-input"
               disabled={processing}
@@ -1598,9 +1520,7 @@ function CorrectSignerDialog({
               disabled={processing}
               onClick={onCancel}
               variant="secondary"
-            >
-              Cancel
-            </ShellButton>
+            >{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.cancel}</ShellButton>
             <ShellButton
               loading={processing}
               onClick={() => onConfirm({ email: nextEmail, name: nextName })}
@@ -1672,9 +1592,7 @@ function ConfirmationDialog({
               disabled={processing}
               onClick={onCancel}
               variant="secondary"
-            >
-              Cancel
-            </ShellButton>
+            >{localizedMessages.extracted.componentsEnvelopesEnvelopeDetailShell.cancel}</ShellButton>
             <ShellButton
               disabled={confirmDisabled}
               loading={processing}

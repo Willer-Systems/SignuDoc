@@ -1,4 +1,9 @@
 "use client";
+import { messages as coverageMessages } from "../../lib/i18n/index.ts";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useRef, useState, type ChangeEvent } from "react";
 
@@ -152,13 +157,13 @@ const SIGNER_CHECK_CHOICES: readonly {
   label: string;
   value: SignerCheckChoice;
 }[] = [
-  { label: "No extra check", value: "none" },
+  { label: localizedMessages.extracted.componentsEnvelopesSignersShell.noExtraCheck, value: "none" },
   {
-    label: "Email them a one-time code when they open the link",
+    label: localizedMessages.extracted.componentsEnvelopesSignersShell.emailThemAOneTimeCode,
     value: "email_code",
   },
   {
-    label: "Ask for an access code you give them yourself",
+    label: localizedMessages.extracted.componentsEnvelopesSignersShell.askForAnAccessCodeYou,
     value: "access_code",
   },
 ];
@@ -527,8 +532,7 @@ function SignerCard({
                 aria-hidden="true"
                 className="size-2 rounded-full"
                 style={{ backgroundColor: palette.color }}
-              />
-              Signer {order}
+              />{localizedMessages.extracted.componentsEnvelopesSignersShell.signer}{order}
               {signer.role === "approver" && !part11Mode ? " · Approver" : ""}
               {showStep ? ` · Step ${String(step)}` : ""}
             </span>
@@ -548,10 +552,8 @@ function SignerCard({
                   }
                   value={signer.role}
                 >
-                  <option value="signer">Signs the document</option>
-                  <option value="approver">
-                    Approves or rejects it (no fields)
-                  </option>
+                  <option value="signer">{localizedMessages.extracted.componentsEnvelopesSignersShell.signsTheDocument}</option>
+                  <option value="approver">{localizedMessages.extracted.componentsEnvelopesSignersShell.approvesOrRejectsItNoFields}</option>
                 </select>
               </label>
             ) : null}
@@ -565,8 +567,7 @@ function SignerCard({
                     onTogetherChange(event.target.checked)
                   }
                   type="checkbox"
-                />
-                Sign at the same time as Signer {order - 1}
+                />{localizedMessages.extracted.componentsEnvelopesSignersShell.signAtTheSameTimeAs}{order - 1}
               </label>
             ) : null}
           </div>
@@ -579,18 +580,14 @@ function SignerCard({
               onClick={() => onMove("earlier")}
               type="button"
             >
-              <ChevronLeftIcon aria-hidden="true" className="-ml-1 size-4" />
-              Earlier
-            </button>
+              <ChevronLeftIcon aria-hidden="true" className="-ml-1 size-4" />{localizedMessages.extracted.componentsEnvelopesSignersShell.earlier}</button>
             <button
               aria-label={`Move signer ${order} later`}
               className="btn-quiet"
               disabled={disabled || !canMoveLater}
               onClick={() => onMove("later")}
               type="button"
-            >
-              Later
-              <ChevronRightIcon aria-hidden="true" className="-mr-1 size-4" />
+            >{localizedMessages.extracted.componentsEnvelopesSignersShell.later}<ChevronRightIcon aria-hidden="true" className="-mr-1 size-4" />
             </button>
             <button
               aria-label={`Remove signer ${order}`}
@@ -598,17 +595,13 @@ function SignerCard({
               disabled={disabled || !canRemove}
               onClick={onRemove}
               type="button"
-            >
-              Remove
-            </button>
+            >{localizedMessages.extracted.componentsEnvelopesSignersShell.remove}</button>
           </div>
         </div>
 
         <div className="grid gap-x-4 gap-y-1 md:grid-cols-2">
           <label className="grid auto-rows-min gap-1.5">
-            <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Name
-            </span>
+            <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesSignersShell.name}</span>
             <input
               aria-invalid={nameError ? true : undefined}
               aria-label={`Signer ${order} name`}
@@ -634,9 +627,7 @@ function SignerCard({
           </label>
 
           <label className="grid auto-rows-min gap-1.5">
-            <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Email
-            </span>
+            <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesSignersShell.email}</span>
             <input
               aria-invalid={emailError ? true : undefined}
               aria-label={`Signer ${order} email`}
@@ -668,15 +659,8 @@ function SignerCard({
 
         {part11Mode ? (
           <label className="grid gap-2 rounded-2xl bg-white p-4 text-sm text-(--fg) sm:p-5">
-            <span className="font-bold text-(--fg)">
-              What this signature means
-            </span>
-            <span className="text-[0.8125rem] leading-5 text-(--secondary)">
-              Part 11 mode is on. The meaning is printed beside the signature
-              with the signer&apos;s name and the time. The signer needs an
-              account here with a confirmed email address, and an administrator
-              must have confirmed who they are.
-            </span>
+            <span className="font-bold text-(--fg)">{localizedMessages.extracted.componentsEnvelopesSignersShell.whatThisSignatureMeans}</span>
+            <span className="text-[0.8125rem] leading-5 text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesSignersShell.part11ModeIsOnThe}</span>
             <select
               aria-invalid={!signer.signatureMeaning ? true : undefined}
               aria-label={`Signer ${order} signature meaning`}
@@ -693,7 +677,7 @@ function SignerCard({
               }
               value={signer.signatureMeaning ?? ""}
             >
-              <option value="">Choose a meaning</option>
+              <option value="">{localizedMessages.extracted.componentsEnvelopesSignersShell.chooseAMeaning}</option>
               {signatureMeanings.map((meaning) => (
                 <option key={meaning} value={meaning}>
                   {SIGNATURE_MEANING_DETAILS[meaning].label}
@@ -709,20 +693,13 @@ function SignerCard({
         ) : null}
 
         <fieldset className="grid gap-3 rounded-2xl bg-white p-4 text-sm text-(--fg) sm:p-5">
-          <legend className="sr-only">Extra check before signing</legend>
-          <p className="font-bold text-(--fg)">
-            Extra check before signing{" "}
-            <span className="font-normal text-(--secondary)">(optional)</span>
+          <legend className="sr-only">{localizedMessages.extracted.componentsEnvelopesSignersShell.extraCheckBeforeSigning}</legend>
+          <p className="font-bold text-(--fg)">{localizedMessages.extracted.componentsEnvelopesSignersShell.extraCheckBeforeSigning}{" "}
+            <span className="font-normal text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesSignersShell.optional}</span>
           </p>
-          <p className="text-[0.8125rem] leading-5 text-(--secondary)">
-            By default anyone holding the emailed link can sign. Pick a check
-            when the signer&apos;s identity matters.
-          </p>
+          <p className="text-[0.8125rem] leading-5 text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesSignersShell.byDefaultAnyoneHoldingTheEmailed}</p>
           {checkChoice === "both" ? (
-            <p className="text-[0.8125rem] leading-5 text-(--secondary)">
-              This signer has both an emailed code and an access code, so they
-              must pass both. Picking one option below removes the other.
-            </p>
+            <p className="text-[0.8125rem] leading-5 text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesSignersShell.thisSignerHasBothAnEmailed}</p>
           ) : null}
           <div className="grid gap-2" role="radiogroup">
             {SIGNER_CHECK_CHOICES.map((choice) => (
@@ -743,9 +720,7 @@ function SignerCard({
           </div>
           {signer.wantsAccessCode ? (
             <label className="grid gap-2">
-              <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                Access code you will give them yourself, for example by phone
-                {keepsSavedCode
+              <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesSignersShell.accessCodeYouWillGiveThem}{keepsSavedCode
                   ? " (a code is set; type a new one to change it)"
                   : ""}
               </span>
@@ -760,7 +735,7 @@ function SignerCard({
                   onChecksChange({ accessCode: event.target.value })
                 }
                 placeholder={
-                  keepsSavedCode ? "••••••" : "At least 4 characters"
+                  keepsSavedCode ? "••••••" : coverageMessages.coverageUi.src_components_envelopes_signers_shell.m4174206c6561737420342063686172616374657273
                 }
                 type="text"
                 value={signer.accessCode}
@@ -806,23 +781,19 @@ function CopyRecipientCard({
     <li className="well p-4 sm:p-5">
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3">
-          <span className="pill pill-neutral">Copy {position}</span>
+          <span className="pill pill-neutral">{localizedMessages.extracted.componentsEnvelopesSignersShell.copy}{position}</span>
           <button
             aria-label={`Remove copy recipient ${position}`}
             className="btn-quiet btn-quiet-danger"
             disabled={disabled}
             onClick={onRemove}
             type="button"
-          >
-            Remove
-          </button>
+          >{localizedMessages.extracted.componentsEnvelopesSignersShell.remove}</button>
         </div>
 
         <div className="grid gap-x-4 gap-y-1 md:grid-cols-2">
           <label className="grid auto-rows-min gap-1.5">
-            <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Name
-            </span>
+            <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesSignersShell.name}</span>
             <input
               aria-invalid={nameError ? true : undefined}
               aria-label={`Copy recipient ${position} name`}
@@ -832,7 +803,7 @@ function CopyRecipientCard({
               onChange={(event: ChangeEvent<HTMLInputElement>) =>
                 onChange("name", event.target.value)
               }
-              placeholder="Alex Jones"
+              placeholder={localizedMessages.extracted.componentsEnvelopesSignersShell.alexJones}
               type="text"
               value={recipient.name}
             />
@@ -848,9 +819,7 @@ function CopyRecipientCard({
           </label>
 
           <label className="grid auto-rows-min gap-1.5">
-            <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Email
-            </span>
+            <span className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesSignersShell.email}</span>
             <input
               aria-invalid={emailError ? true : undefined}
               aria-label={`Copy recipient ${position} email`}
@@ -1143,8 +1112,8 @@ export function SignersShell({
     return (
       <div className="space-y-5">
         <PageHeader
-          description="Step 2 of 4 - Add signers"
-          title="New envelope"
+          description={localizedMessages.extracted.componentsEnvelopesSignersShell.step2Of4AddSigners}
+          title={localizedMessages.extracted.componentsEnvelopesSignersShell.newEnvelope}
         />
         <StepIndicator current={2} steps={envelopeSteps} />
         <StatusPanel
@@ -1152,8 +1121,8 @@ export function SignersShell({
             href: `/envelopes/${envelopeId}/signers`,
             label: "Retry",
           }}
-          description="We couldn't load this draft's signer list. Try again and confirm the upload step completed successfully."
-          title="Couldn't load signer setup"
+          description={localizedMessages.extracted.componentsEnvelopesSignersShell.weCouldnTLoadThisDraft}
+          title={localizedMessages.extracted.componentsEnvelopesSignersShell.couldnTLoadSignerSetup}
           tone="error"
         />
       </div>
@@ -1163,8 +1132,8 @@ export function SignersShell({
   return (
     <div className="space-y-5">
       <PageHeader
-        description="Step 2 of 4 - Add signers"
-        title="New envelope"
+        description={localizedMessages.extracted.componentsEnvelopesSignersShell.step2Of4AddSigners}
+        title={localizedMessages.extracted.componentsEnvelopesSignersShell.newEnvelope}
       />
 
       <StepIndicator current={2} steps={envelopeSteps} />
@@ -1176,14 +1145,11 @@ export function SignersShell({
       >
         <div className="space-y-5">
           <div className="space-y-1">
-            <h2 className="text-lg font-extrabold text-(--fg)">
-              Signers will receive the document in this order.
-            </h2>
-            <p className="text-sm leading-6 text-(--secondary)">
-              Up to {maxSigners} signers per document.{" "}
+            <h2 className="text-lg font-extrabold text-(--fg)">{localizedMessages.extracted.componentsEnvelopesSignersShell.signersWillReceiveTheDocumentIn}</h2>
+            <p className="text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesSignersShell.upTo}{maxSigners}{localizedMessages.extracted.componentsEnvelopesSignersShell.signersPerDocument}{" "}
               {part11Mode
-                ? "In Part 11 mode each signer signs after the one before."
-                : "Signers who sign at the same time are invited together, and the next signer is invited once they have all signed."}
+                ? coverageMessages.coverageUi.src_components_envelopes_signers_shell.m496e2050617274203131206d6f64652065616368207369676e6572207369676e7320616674657220746865206f6e65206265666f72652e
+                : coverageMessages.coverageUi.src_components_envelopes_signers_shell.m5369676e6572732077686f207369676e206174207468652073616d652074696d652061726520696e766974656420746f6765746865722c20616e6420746865206e657874207369676e657220697320696e7669746564206f6e63652074686579206861766520616c6c207369676e65642e}
             </p>
           </div>
 
@@ -1262,28 +1228,18 @@ export function SignersShell({
               disabled={!canAddSigner || isSubmitting}
               onClick={handleAddSigner}
               type="button"
-            >
-              + Add another signer
-            </button>
+            >{localizedMessages.extracted.componentsEnvelopesSignersShell.addAnotherSigner}</button>
             {!canAddSigner ? (
-              <p className="text-[0.8125rem] font-semibold text-(--tertiary)">
-                Maximum reached
-              </p>
+              <p className="text-[0.8125rem] font-semibold text-(--tertiary)">{localizedMessages.extracted.componentsEnvelopesSignersShell.maximumReached}</p>
             ) : null}
           </div>
 
           <div className="space-y-3 pt-3">
             <div className="space-y-1">
-              <h2 className="text-lg font-extrabold text-(--fg)">
-                Send a copy to{" "}
-                <span className="text-sm font-normal text-(--secondary)">
-                  (optional)
-                </span>
+              <h2 className="text-lg font-extrabold text-(--fg)">{localizedMessages.extracted.componentsEnvelopesSignersShell.sendACopyTo}{" "}
+                <span className="text-sm font-normal text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesSignersShell.optional}</span>
               </h2>
-              <p className="text-sm leading-6 text-(--secondary)">
-                These people do not sign. They receive the finished document and
-                its certificate once everyone has signed.
-              </p>
+              <p className="text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsEnvelopesSignersShell.thesePeopleDoNotSignThey}</p>
             </div>
 
             {copyRecipients.length > 0 ? (
@@ -1331,13 +1287,9 @@ export function SignersShell({
                 disabled={!canAddCopyRecipient || isSubmitting}
                 onClick={handleAddCopyRecipient}
                 type="button"
-              >
-                + Add a copy recipient
-              </button>
+              >{localizedMessages.extracted.componentsEnvelopesSignersShell.addACopyRecipient}</button>
               {!canAddCopyRecipient ? (
-                <p className="text-[0.8125rem] font-semibold text-(--tertiary)">
-                  Maximum reached
-                </p>
+                <p className="text-[0.8125rem] font-semibold text-(--tertiary)">{localizedMessages.extracted.componentsEnvelopesSignersShell.maximumReached}</p>
               ) : null}
             </div>
           </div>
@@ -1346,16 +1298,12 @@ export function SignersShell({
             {/* The document is part of the draft and is not uploaded again,
                 so Back goes to this draft's own page, where it can be
                 continued or deleted, not to a blank upload form. */}
-            <ShellButton href={`/envelopes/${envelopeId}`} variant="secondary">
-              ← Back
-            </ShellButton>
+            <ShellButton href={`/envelopes/${envelopeId}`} variant="secondary">{localizedMessages.extracted.componentsEnvelopesSignersShell.back}</ShellButton>
             <ShellButton
               disabled={!canContinue}
               loading={isSubmitting}
               onClick={handleContinue}
-            >
-              Next →
-            </ShellButton>
+            >{localizedMessages.extracted.componentsEnvelopesSignersShell.next}</ShellButton>
           </div>
         </div>
       </section>

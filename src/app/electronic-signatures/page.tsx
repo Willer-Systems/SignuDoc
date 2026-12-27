@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 
@@ -14,8 +15,8 @@ import { getBranding, resolveSettings } from "@/lib/settings";
 
 export const metadata: Metadata = {
   description:
-    "Which documents can be signed here, and what kind of electronic signature this is.",
-  title: "Electronic signatures: what this is for",
+    localizedMessages.extracted.appElectronicSignaturesPage.whichDocumentsCanBeSignedHere,
+  title: localizedMessages.extracted.appElectronicSignaturesPage.electronicSignaturesWhatThisIsFor,
 };
 
 function List({ items }: { items: string[] }) {
@@ -47,7 +48,7 @@ export default async function ElectronicSignaturesPage() {
     <PublicDocumentShell
       description={`${productName} uses SignuDoc to collect electronic signatures. This page says which documents that is meant for, and which it is not.`}
       lastUpdated={PERMITTED_USE_VERSION}
-      title="What this is for"
+      title={localizedMessages.extracted.appElectronicSignaturesPage.whatThisIsFor}
     >
       <section className="space-y-3">
         <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
@@ -64,37 +65,21 @@ export default async function ElectronicSignaturesPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          Do not send these documents (United States)
-        </h2>
-        <p>
-          The federal ESIGN Act (15 U.S.C. 7003) and the Uniform Electronic
-          Transactions Act adopted by the states leave these out, so an
-          electronic signature may not make them valid:
-        </p>
+        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.appElectronicSignaturesPage.doNotSendTheseDocumentsUnited}</h2>
+        <p>{localizedMessages.extracted.appElectronicSignaturesPage.theFederalEsignAct15U}</p>
         <List items={US_EXCLUDED_DOCUMENTS} />
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          Take care with these (European Union)
-        </h2>
-        <p>
-          eIDAS lets member states decide which documents need a stronger form.
-          Commonly these do:
-        </p>
+        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.appElectronicSignaturesPage.takeCareWithTheseEuropeanUnion}</h2>
+        <p>{localizedMessages.extracted.appElectronicSignaturesPage.eidasLetsMemberStatesDecideWhich}</p>
         <List items={EU_LIMITS} />
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          Who decides
-        </h2>
+        <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.appElectronicSignaturesPage.whoDecides}</h2>
         <p>
-          {productName} runs this site and decides what it may be used for.
-          Before each send, the sender confirms the document is not one of the
-          kinds listed here. This page is general information, not legal advice.
-        </p>
+          {productName}{localizedMessages.extracted.appElectronicSignaturesPage.runsThisSiteAndDecidesWhat}</p>
       </section>
     </PublicDocumentShell>
   );

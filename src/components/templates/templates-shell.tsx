@@ -1,4 +1,9 @@
 "use client";
+import { messages as residualMessages } from "@/lib/i18n";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -101,13 +106,13 @@ export function TemplatesShell({
             {template.name}
           </h3>
           <p className="text-sm leading-6 text-(--secondary)">
-            {template.pageCountLabel} · {template.fieldCountLabel} · Saved{" "}
+            {template.pageCountLabel} · {template.fieldCountLabel}{localizedMessages.extracted.componentsTemplatesTemplatesShell.saved}{" "}
             {template.createdAtLabel}
             {template.owner ? ` by ${describeOwner(template.owner)}` : null}
           </p>
           {isOwn && template.sharedWithTeams ? (
             <p>
-              <span className="pill pill-accent">Shared with your teams</span>
+              <span className="pill pill-accent">{localizedMessages.extracted.componentsTemplatesTemplatesShell.sharedWithYourTeams}</span>
             </p>
           ) : null}
           <ul
@@ -125,7 +130,7 @@ export function TemplatesShell({
           </ul>
           {template.notReady ? (
             <p className="flex flex-wrap items-center gap-2 text-sm leading-6 text-(--secondary)">
-              <span className="pill pill-warning">Not ready</span>
+              <span className="pill pill-warning">{localizedMessages.extracted.componentsTemplatesTemplatesShell.notReady}</span>
               {template.notReady}
             </p>
           ) : null}
@@ -145,9 +150,7 @@ export function TemplatesShell({
                 setPendingDelete(template);
               }}
               type="button"
-            >
-              Delete
-            </button>
+            >{localizedMessages.extracted.componentsTemplatesTemplatesShell.delete}</button>
           ) : null}
           {isOwn && (canShare || template.sharedWithTeams) ? (
             <button
@@ -162,32 +165,26 @@ export function TemplatesShell({
               type="button"
             >
               {sharingId === template.id
-                ? "Saving..."
+                ? residualMessages.residualUi.src_components_templates_templates_shell.m536176696e672e2e2e
                 : template.sharedWithTeams
-                  ? "Stop sharing"
-                  : "Share with my teams"}
+                  ? residualMessages.residualUi.src_components_templates_templates_shell.m53746f702073686172696e67
+                  : residualMessages.residualUi.src_components_templates_templates_shell.m53686172652077697468206d79207465616d73}
             </button>
           ) : null}
           {template.setUpHref ? (
             // Not ready to send, so the way on is to finish it.
-            <ShellButton className="min-h-11" href={template.setUpHref}>
-              Finish setting up
-            </ShellButton>
+            <ShellButton className="min-h-11" href={template.setUpHref}>{localizedMessages.extracted.componentsTemplatesTemplatesShell.finishSettingUp}</ShellButton>
           ) : template.notReady ? null : (
             <>
               <ShellButton
                 className="min-h-11"
                 href={`/templates/${template.id}/send-many`}
                 variant="secondary"
-              >
-                Send to many
-              </ShellButton>
+              >{localizedMessages.extracted.componentsTemplatesTemplatesShell.sendToMany}</ShellButton>
               <ShellButton
                 className="min-h-11"
                 href={`/templates/${template.id}/use`}
-              >
-                Use template
-              </ShellButton>
+              >{localizedMessages.extracted.componentsTemplatesTemplatesShell.useTemplate}</ShellButton>
             </>
           )}
         </div>
@@ -235,11 +232,11 @@ export function TemplatesShell({
   if (initialState === "error") {
     return (
       <div className="space-y-5">
-        <PageHeader description={pageDescription} title="Templates" />
+        <PageHeader description={pageDescription} title={localizedMessages.extracted.componentsTemplatesTemplatesShell.templates} />
         <StatusPanel
           action={{ href: "/templates", label: "Retry" }}
-          description="We couldn't load your templates. Try again in a moment."
-          title="Couldn't load templates"
+          description={localizedMessages.extracted.componentsTemplatesTemplatesShell.weCouldnTLoadYourTemplates}
+          title={localizedMessages.extracted.componentsTemplatesTemplatesShell.couldnTLoadTemplates}
           tone="error"
         />
       </div>
@@ -250,12 +247,10 @@ export function TemplatesShell({
     <div className="space-y-5">
       <PageHeader
         action={
-          <ShellButton className="min-h-11" href="/templates/new">
-            New template
-          </ShellButton>
+          <ShellButton className="min-h-11" href="/templates/new">{localizedMessages.extracted.componentsTemplatesTemplatesShell.newTemplate}</ShellButton>
         }
         description={pageDescription}
-        title="Templates"
+        title={localizedMessages.extracted.componentsTemplatesTemplatesShell.templates}
       />
 
       {templates.length === 0 ? (
@@ -269,20 +264,12 @@ export function TemplatesShell({
               <DocumentThumbnail title="" />
             </span>
             <div className="space-y-2">
-              <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-(--fg)">
-                No templates yet
-              </h2>
-              <p className="text-[0.9375rem] leading-6 text-(--secondary)">
-                Upload a PDF and place its fields once, or open any document you
-                have prepared or sent and choose Save as template. Next time,
-                you only name the people who sign.
-              </p>
+              <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-(--fg)">{localizedMessages.extracted.componentsTemplatesTemplatesShell.noTemplatesYet}</h2>
+              <p className="text-[0.9375rem] leading-6 text-(--secondary)">{localizedMessages.extracted.componentsTemplatesTemplatesShell.uploadAPdfAndPlaceIts}</p>
             </div>
             <div className="flex flex-wrap justify-center gap-3">
-              <ShellButton href="/templates/new">New template</ShellButton>
-              <ShellButton href="/dashboard" variant="secondary">
-                Go to documents
-              </ShellButton>
+              <ShellButton href="/templates/new">{localizedMessages.extracted.componentsTemplatesTemplatesShell.newTemplate}</ShellButton>
+              <ShellButton href="/dashboard" variant="secondary">{localizedMessages.extracted.componentsTemplatesTemplatesShell.goToDocuments}</ShellButton>
             </div>
           </div>
         </section>
@@ -295,23 +282,17 @@ export function TemplatesShell({
           {teamTemplates.length > 0 ? (
             <div className="space-y-6">
               <div className="space-y-3">
-                <h2 className="text-lg font-extrabold text-(--fg)">
-                  My templates
-                </h2>
+                <h2 className="text-lg font-extrabold text-(--fg)">{localizedMessages.extracted.componentsTemplatesTemplatesShell.myTemplates}</h2>
                 {ownTemplates.length > 0 ? (
                   <ul className="space-y-3">
                     {ownTemplates.map(renderTemplate)}
                   </ul>
                 ) : (
-                  <p className="text-sm leading-6 text-(--secondary)">
-                    You have not saved any templates yet.
-                  </p>
+                  <p className="text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsTemplatesTemplatesShell.youHaveNotSavedAnyTemplates}</p>
                 )}
               </div>
               <div className="space-y-3">
-                <h2 className="text-lg font-extrabold text-(--fg)">
-                  From my teams
-                </h2>
+                <h2 className="text-lg font-extrabold text-(--fg)">{localizedMessages.extracted.componentsTemplatesTemplatesShell.fromMyTeams}</h2>
                 <ul className="space-y-3">
                   {teamTemplates.map(renderTemplate)}
                 </ul>
@@ -335,22 +316,17 @@ export function TemplatesShell({
           <DialogContent className="max-w-md sm:p-8" showCloseButton={false}>
             <div className="space-y-4">
               <DialogHeader className="space-y-3">
-                <DialogTitle>Delete this template?</DialogTitle>
+                <DialogTitle>{localizedMessages.extracted.componentsTemplatesTemplatesShell.deleteThisTemplate}</DialogTitle>
                 <DialogDescription asChild>
                   <div className="space-y-2 text-sm leading-6 text-(--secondary)">
                     <p>
-                      &ldquo;{pendingDelete.name}&rdquo; will be removed for
-                      good.
-                    </p>
-                    <p>Documents you already made from it are not affected.</p>
+                      &ldquo;{pendingDelete.name}{localizedMessages.extracted.componentsTemplatesTemplatesShell.willBeRemovedForGood}</p>
+                    <p>{localizedMessages.extracted.componentsTemplatesTemplatesShell.documentsYouAlreadyMadeFromIt}</p>
                     {pendingDelete.owner ? (
                       <p>
-                        {describeOwner(pendingDelete.owner)} saved it and shared
-                        it with their teams. It goes for them and everyone they
-                        shared it with.
-                      </p>
+                        {describeOwner(pendingDelete.owner)}{localizedMessages.extracted.componentsTemplatesTemplatesShell.savedItAndSharedItWith}</p>
                     ) : pendingDelete.sharedWithTeams ? (
-                      <p>Your teammates will no longer be able to use it.</p>
+                      <p>{localizedMessages.extracted.componentsTemplatesTemplatesShell.yourTeammatesWillNoLongerBe}</p>
                     ) : null}
                   </div>
                 </DialogDescription>
@@ -367,15 +343,13 @@ export function TemplatesShell({
                   disabled={isDeleting}
                   onClick={() => setPendingDelete(null)}
                   variant="secondary"
-                >
-                  Cancel
-                </ShellButton>
+                >{localizedMessages.extracted.componentsTemplatesTemplatesShell.cancel}</ShellButton>
                 <ShellButton
                   loading={isDeleting}
                   onClick={handleConfirmDelete}
                   variant="danger"
                 >
-                  {isDeleting ? "Deleting..." : "Delete template"}
+                  {isDeleting ? residualMessages.residualUi.src_components_templates_templates_shell.m44656c6574696e672e2e2e : residualMessages.residualUi.src_components_templates_templates_shell.m44656c6574652074656d706c617465}
                 </ShellButton>
               </div>
             </div>

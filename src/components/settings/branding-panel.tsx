@@ -1,4 +1,9 @@
 "use client";
+import { messages as residualMessages } from "@/lib/i18n";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useRouter } from "next/navigation";
 import { useRef, useState, type CSSProperties, type ChangeEvent } from "react";
@@ -107,34 +112,24 @@ export function BrandingPanel({
   return (
     <div className="space-y-5 border-t border-(--border) pt-8">
       <div className="space-y-2">
-        <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-          Logo and color
-        </h3>
-        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-          Optional. Your logo goes in the header of this site, on the pages
-          signers see and at the top of emails. Your color is used for buttons
-          and links.
-        </p>
+        <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsSettingsBrandingPanel.logoAndColor}</h3>
+        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsBrandingPanel.optionalYourLogoGoesInThe}</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="well space-y-4 p-4">
-          <p className="text-[0.8125rem] font-semibold text-(--secondary)">
-            Logo
-          </p>
+          <p className="text-[0.8125rem] font-semibold text-(--secondary)">{localizedMessages.extracted.componentsSettingsBrandingPanel.logo}</p>
           <div className="flex min-h-16 items-center rounded-xl bg-(--paper) px-4 py-3">
             {logoUrl ? (
               <BrandLogo src={logoUrl} />
             ) : (
-              <span className="text-sm leading-6 text-(--tertiary)">
-                No logo yet. The header shows your organization&rsquo;s name.
-              </span>
+              <span className="text-sm leading-6 text-(--tertiary)">{localizedMessages.extracted.componentsSettingsBrandingPanel.noLogoYetTheHeaderShows}</span>
             )}
           </div>
           <div className="flex flex-wrap gap-2">
             <input
               accept={LOGO_CONTENT_TYPES.join(",")}
-              aria-label="Logo image"
+              aria-label={localizedMessages.extracted.componentsSettingsBrandingPanel.logoImage}
               className="hidden"
               disabled={busy}
               onChange={handleFileChosen}
@@ -149,10 +144,10 @@ export function BrandingPanel({
               type="button"
             >
               {logoBusy === "uploading"
-                ? "Uploading..."
+                ? residualMessages.residualUi.src_components_settings_branding_panel.m55706c6f6164696e672e2e2e
                 : logoUrl
-                  ? "Replace logo"
-                  : "Upload a logo"}
+                  ? residualMessages.residualUi.src_components_settings_branding_panel.m5265706c616365206c6f676f
+                  : residualMessages.residualUi.src_components_settings_branding_panel.m55706c6f61642061206c6f676f}
             </button>
             {logoUrl ? (
               <button
@@ -161,7 +156,7 @@ export function BrandingPanel({
                 onClick={() => void sendLogo(null)}
                 type="button"
               >
-                {logoBusy === "removing" ? "Removing..." : "Remove logo"}
+                {logoBusy === "removing" ? residualMessages.residualUi.src_components_settings_branding_panel.m52656d6f76696e672e2e2e : residualMessages.residualUi.src_components_settings_branding_panel.m52656d6f7665206c6f676f}
               </button>
             ) : null}
           </div>
@@ -170,10 +165,7 @@ export function BrandingPanel({
               {logoError}
             </p>
           ) : (
-            <p className="text-xs leading-5 text-(--tertiary)">
-              PNG, JPEG or WebP, up to 512 KB. A wide logo on a transparent
-              background works best. It is saved as soon as you choose it.
-            </p>
+            <p className="text-xs leading-5 text-(--tertiary)">{localizedMessages.extracted.componentsSettingsBrandingPanel.pngJpegOrWebpUpTo}</p>
           )}
         </div>
 
@@ -181,12 +173,10 @@ export function BrandingPanel({
           <label
             className="block text-[0.8125rem] font-semibold text-(--secondary)"
             htmlFor="brand-color"
-          >
-            Brand color
-          </label>
+          >{localizedMessages.extracted.componentsSettingsBrandingPanel.brandColor}</label>
           <div className="flex flex-wrap items-center gap-2">
             <input
-              aria-label="Color picker"
+              aria-label={localizedMessages.extracted.componentsSettingsBrandingPanel.colorPicker}
               className="size-12 shrink-0 cursor-pointer rounded-xl border-[1.5px] border-(--border-strong) bg-(--paper) p-1 disabled:cursor-not-allowed"
               disabled={disabled}
               onChange={(event) => onBrandColorChange(event.target.value)}
@@ -214,9 +204,7 @@ export function BrandingPanel({
                 disabled={disabled}
                 onClick={() => onBrandColorChange("")}
                 type="button"
-              >
-                Use the default
-              </button>
+              >{localizedMessages.extracted.componentsSettingsBrandingPanel.useTheDefault}</button>
             ) : null}
           </div>
           {/* What the color will look like, before it is saved. */}
@@ -225,13 +213,9 @@ export function BrandingPanel({
             className="flex flex-wrap items-center gap-3 rounded-xl bg-(--paper) px-4 py-3"
             style={brandPaletteVariables(palette) as CSSProperties}
           >
-            <span className="inline-flex min-h-9 items-center rounded-[0.75rem] bg-(--accent) px-3.5 text-[0.8125rem] font-bold text-white">
-              Button
-            </span>
-            <span className="pill pill-accent">Status</span>
-            <span className="text-[0.8125rem] font-semibold text-(--accent-ink) underline decoration-[rgb(var(--accent-rgb)/0.35)] underline-offset-4">
-              Link
-            </span>
+            <span className="inline-flex min-h-9 items-center rounded-[0.75rem] bg-(--accent) px-3.5 text-[0.8125rem] font-bold text-white">{localizedMessages.extracted.componentsSettingsBrandingPanel.button}</span>
+            <span className="pill pill-accent">{localizedMessages.extracted.componentsSettingsBrandingPanel.status}</span>
+            <span className="text-[0.8125rem] font-semibold text-(--accent-ink) underline decoration-[rgb(var(--accent-rgb)/0.35)] underline-offset-4">{localizedMessages.extracted.componentsSettingsBrandingPanel.link}</span>
           </div>
           {brandColorError ? (
             <p
@@ -247,8 +231,8 @@ export function BrandingPanel({
               id="brand-color-description"
             >
               {darkened
-                ? "This color is too light for white text to be read on it, so a darker shade of it is used."
-                : "Six letters and digits, such as #1a73e8. Leave empty for the default. Saved with the button below."}
+                ? residualMessages.residualUi.src_components_settings_branding_panel.m5468697320636f6c6f7220697320746f6f206c6967687420666f72207768697465207465787420746f2062652072656164206f6e2069742c20736f2061206461726b6572207368616465206f6620697420697320757365642e
+                : residualMessages.residualUi.src_components_settings_branding_panel.m536978206c65747465727320616e64206469676974732c207375636820617320233161373365382e204c6561766520656d70747920666f72207468652064656661756c742e20536176656420776974682074686520627574746f6e2062656c6f772e}
             </p>
           )}
         </div>

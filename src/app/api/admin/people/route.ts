@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireAdminSession } from "@/lib/auth/admin";
@@ -33,7 +34,7 @@ export async function GET(request: Request) {
     });
 
     return NextResponse.json(
-      { error: "The list of people could not be loaded." },
+      { error: localizedMessages.extracted.appApiAdminPeopleRoute.theListOfPeopleCouldNot },
       { status: 500 },
     );
   }

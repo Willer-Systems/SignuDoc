@@ -1,4 +1,6 @@
 "use client";
+import { messages as coverageMessages } from "../../lib/i18n/index.ts";
+
 
 import { useEffect, useRef, useState } from "react";
 
@@ -266,13 +268,13 @@ export function PdfPageCanvas({
           <div className="well max-w-[320px] px-5 py-4">
             <p className="text-sm font-bold text-(--fg)">
               {renderState === "error"
-                ? "We couldn't render this PDF page."
-                : "Rendering document page..."}
+                ? coverageMessages.coverageUi.src_components_envelopes_pdf_page_canvas.m576520636f756c646e27742072656e64657220746869732050444620706167652e
+                : coverageMessages.coverageUi.src_components_envelopes_pdf_page_canvas.m52656e646572696e6720646f63756d656e7420706167652e2e2e}
             </p>
             <p className="mt-1.5 text-sm leading-6 text-(--secondary)">
               {renderState === "error"
-                ? "Reload the page or try this draft again in a moment."
-                : "Preparing the source PDF so placed fields stay aligned with the stored page size."}
+                ? coverageMessages.coverageUi.src_components_envelopes_pdf_page_canvas.m52656c6f6164207468652070616765206f7220747279207468697320647261667420616761696e20696e2061206d6f6d656e742e
+                : coverageMessages.coverageUi.src_components_envelopes_pdf_page_canvas.m507265706172696e672074686520736f757263652050444620736f20706c61636564206669656c6473207374617920616c69676e65642077697468207468652073746f72656420706167652073697a652e}
             </p>
           </div>
         </div>

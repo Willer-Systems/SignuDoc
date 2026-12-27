@@ -1,4 +1,9 @@
 "use client";
+import { messages as residualMessages } from "@/lib/i18n";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useState } from "react";
 
@@ -57,12 +62,9 @@ export function UpdatesPanel({
     >
       <div className="space-y-6">
         <div className="space-y-2">
-          <p className="section-eyebrow">Administrator</p>
-          <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-(--fg)">
-            SignuDoc
-          </h2>
-          <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-            This site runs SignuDoc version{" "}
+          <p className="section-eyebrow">{localizedMessages.extracted.componentsSettingsUpdatesPanel.administrator}</p>
+          <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-(--fg)">{localizedMessages.extracted.componentsSettingsUpdatesPanel.signudoc}</h2>
+          <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsUpdatesPanel.thisSiteRunsSignudocVersion}{" "}
             <span
               className="font-bold text-(--fg)"
               data-testid="running-version"
@@ -71,19 +73,15 @@ export function UpdatesPanel({
             </span>
             {status.commit ? (
               <>
-                {" "}
-                (commit <code className="text-(--fg)">{status.commit}</code>)
+                {" "}{localizedMessages.extracted.componentsSettingsUpdatesPanel.commit}<code className="text-(--fg)">{status.commit}</code>)
               </>
-            ) : null}
-            . New versions are published on{" "}
+            ) : null}{localizedMessages.extracted.componentsSettingsUpdatesPanel.newVersionsArePublishedOn}{" "}
             <a
               className={linkClassName}
               href={status.releasesUrl}
               rel="noreferrer"
               target="_blank"
-            >
-              GitHub
-            </a>
+            >{localizedMessages.extracted.componentsSettingsUpdatesPanel.github}</a>
             .
           </p>
         </div>
@@ -94,7 +92,7 @@ export function UpdatesPanel({
           onClick={checkNow}
           variant="secondary"
         >
-          {isChecking ? "Checking..." : "Check for updates"}
+          {isChecking ? residualMessages.residualUi.src_components_settings_updates_panel.m436865636b696e672e2e2e : residualMessages.residualUi.src_components_settings_updates_panel.m436865636b20666f722075706461746573}
         </ShellButton>
 
         {error ? (
@@ -108,14 +106,12 @@ export function UpdatesPanel({
             check.updateAvailable ? (
               <div className="space-y-4" role="status">
                 <p className="notice notice-accent">
-                  <strong>{check.latest.name}</strong> is out. This site runs{" "}
+                  <strong>{check.latest.name}</strong>{localizedMessages.extracted.componentsSettingsUpdatesPanel.isOutThisSiteRuns}{" "}
                   {check.current}.
                 </p>
                 {check.latest.notes ? (
                   <div className="space-y-2">
-                    <h3 className="text-base font-extrabold text-(--fg)">
-                      What&apos;s new
-                    </h3>
+                    <h3 className="text-base font-extrabold text-(--fg)">{localizedMessages.extracted.componentsSettingsUpdatesPanel.whatSNew}</h3>
                     <div className="max-h-80 space-y-1 overflow-y-auto rounded-2xl bg-(--surface) px-5 py-4 text-sm leading-6 text-(--secondary)">
                       <ReleaseNotes notes={check.latest.notes} />
                     </div>
@@ -126,15 +122,10 @@ export function UpdatesPanel({
                   href={check.latest.url}
                   rel="noreferrer"
                   target="_blank"
-                >
-                  Read the release on GitHub
-                </a>
+                >{localizedMessages.extracted.componentsSettingsUpdatesPanel.readTheReleaseOnGithub}</a>
               </div>
             ) : (
-              <p className="notice notice-success" role="status">
-                You are up to date. {check.latest.version} is the latest
-                release.
-              </p>
+              <p className="notice notice-success" role="status">{localizedMessages.extracted.componentsSettingsUpdatesPanel.youAreUpToDate}{check.latest.version}{localizedMessages.extracted.componentsSettingsUpdatesPanel.isTheLatestRelease}</p>
             )
           ) : (
             <p className="notice notice-warning" role="status">
@@ -144,9 +135,7 @@ export function UpdatesPanel({
                 href={status.releasesUrl}
                 rel="noreferrer"
                 target="_blank"
-              >
-                See the releases
-              </a>
+              >{localizedMessages.extracted.componentsSettingsUpdatesPanel.seeTheReleases}</a>
             </p>
           )
         ) : null}
@@ -198,14 +187,11 @@ function HowToUpdate({ status }: { status: UpdateStatus }) {
 
   return (
     <div className="space-y-3 border-t border-(--border) pt-6">
-      <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-        How to update
-      </h3>
+      <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsSettingsUpdatesPanel.howToUpdate}</h3>
       {repository && !repository.isUpstream ? (
         <>
           <ol className="max-w-2xl list-decimal space-y-2 pl-5 text-sm leading-6 text-(--secondary)">
-            <li>
-              In your repository{" "}
+            <li>{localizedMessages.extracted.componentsSettingsUpdatesPanel.inYourRepository}{" "}
               <a
                 className={linkClassName}
                 href={repository.url}
@@ -213,74 +199,45 @@ function HowToUpdate({ status }: { status: UpdateStatus }) {
                 target="_blank"
               >
                 {repository.owner}/{repository.slug}
-              </a>
-              , open the Update SignuDoc workflow and press{" "}
-              <strong className="text-(--fg)">Run workflow</strong>. It also
-              runs by itself once a week.
-            </li>
-            <li>
-              It opens a pull request with the new version, and Vercel builds a
-              preview of it. Your own changes to the code are kept; if they
-              clash with the update, the workflow says which files.
-            </li>
-            <li>
-              Merge the pull request. Vercel deploys it, and the build applies
-              any database changes the new version needs.
-            </li>
+              </a>{localizedMessages.extracted.componentsSettingsUpdatesPanel.openTheUpdateSignudocWorkflowAnd}{" "}
+              <strong className="text-(--fg)">{localizedMessages.extracted.componentsSettingsUpdatesPanel.runWorkflow}</strong>{localizedMessages.extracted.componentsSettingsUpdatesPanel.itAlsoRunsByItselfOnce}</li>
+            <li>{localizedMessages.extracted.componentsSettingsUpdatesPanel.itOpensAPullRequestWith}</li>
+            <li>{localizedMessages.extracted.componentsSettingsUpdatesPanel.mergeThePullRequestVercelDeploys}</li>
           </ol>
           <a
             className="btn-quiet min-h-12 w-fit px-5 text-sm"
             href={repository.actionsUrl}
             rel="noreferrer"
             target="_blank"
-          >
-            Open the update workflow
-          </a>
-          <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-            No such workflow? Copies made before version 0.2.0 do not have it.{" "}
+          >{localizedMessages.extracted.componentsSettingsUpdatesPanel.openTheUpdateWorkflow}</a>
+          <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsUpdatesPanel.noSuchWorkflowCopiesMadeBefore}{" "}
             <a
               className={linkClassName}
               href={repository.addWorkflowUrl}
               rel="noreferrer"
               target="_blank"
-            >
-              Create the file
-            </a>{" "}
-            in your repository once and paste in{" "}
+            >{localizedMessages.extracted.componentsSettingsUpdatesPanel.createTheFile}</a>{" "}{localizedMessages.extracted.componentsSettingsUpdatesPanel.inYourRepositoryOnceAndPaste}{" "}
             <a
               className={linkClassName}
               href={status.workflowSourceUrl}
               rel="noreferrer"
               target="_blank"
-            >
-              its contents
-            </a>
-            . The{" "}
+            >{localizedMessages.extracted.componentsSettingsUpdatesPanel.itsContents}</a>{localizedMessages.extracted.componentsSettingsUpdatesPanel.the}{" "}
             <a
               className={linkClassName}
               href={status.docsUrl}
               rel="noreferrer"
               target="_blank"
-            >
-              update guide
-            </a>{" "}
-            has the details.
-          </p>
+            >{localizedMessages.extracted.componentsSettingsUpdatesPanel.updateGuide}</a>{" "}{localizedMessages.extracted.componentsSettingsUpdatesPanel.hasTheDetails}</p>
         </>
       ) : (
-        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-          Bring the new release into the repository this site is built from,
-          then deploy it. The{" "}
+        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsUpdatesPanel.bringTheNewReleaseIntoThe}{" "}
           <a
             className={linkClassName}
             href={status.docsUrl}
             rel="noreferrer"
             target="_blank"
-          >
-            update guide
-          </a>{" "}
-          shows how, including a GitHub workflow that does it for you.
-        </p>
+          >{localizedMessages.extracted.componentsSettingsUpdatesPanel.updateGuide}</a>{" "}{localizedMessages.extracted.componentsSettingsUpdatesPanel.showsHowIncludingAGithubWorkflow}</p>
       )}
     </div>
   );

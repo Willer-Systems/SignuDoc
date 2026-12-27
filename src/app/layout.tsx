@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { messages } from "@/lib/i18n";
 
 import "./globals.css";
 import { notoSansThai } from "./fonts";
@@ -15,8 +16,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: "SignuDoc",
-  description:
-    "Free e-signature software for small businesses. Upload, send, sign — no enterprise circus required.",
+  description: messages.metadata.description,
   icons: {
     icon: "/icon.svg",
   },

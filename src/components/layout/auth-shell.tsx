@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { Brand } from "@/components/layout/brand";
+import { messages } from "@/lib/i18n";
 import { useBranding } from "@/components/layout/branding-provider";
 import { PublicLegalFooter } from "@/components/layout/public-legal-links";
 import { PublicSessionMenu } from "@/components/layout/public-session-menu";
@@ -22,13 +23,13 @@ function getAuthNavAction(pathname: string): AuthNavAction {
   if (pathname === "/signup") {
     return {
       href: "/login",
-      label: "Log in",
+      label: messages.auth.navigation.logIn,
     };
   }
 
   return {
     href: "/signup",
-    label: "Sign up",
+    label: messages.auth.navigation.signUp,
   };
 }
 
@@ -45,7 +46,7 @@ export function AuthShell({ children }: AuthShellProps) {
         <div className="page-width flex items-center justify-between gap-4 py-4">
           <Brand href="/" />
           <nav
-            aria-label="Public navigation"
+            aria-label={messages.auth.navigation.publicNavigation}
             className="flex items-center gap-3"
           >
             <PublicSessionMenu>

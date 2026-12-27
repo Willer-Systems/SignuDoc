@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { exportSystemAuditCsv } from "@/lib/audit-export";
@@ -72,7 +73,7 @@ export async function GET(request: Request) {
     });
 
     return NextResponse.json(
-      { error: "The audit trail could not be read." },
+      { error: localizedMessages.extracted.appApiAdminAuditRoute.theAuditTrailCouldNotBe },
       { headers: noStore, status: 500 },
     );
   }

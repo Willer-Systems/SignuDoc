@@ -1,4 +1,9 @@
 "use client";
+import { messages as residualMessages } from "@/lib/i18n";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 
@@ -576,8 +581,8 @@ export function SettingsShell({
   return (
     <div className="space-y-5">
       <PageHeader
-        description="Manage your sender profile, password, two-step sign-in and account lifecycle."
-        title="Settings"
+        description={localizedMessages.extracted.componentsSettingsSettingsShell.manageYourSenderProfilePasswordTwo}
+        title={localizedMessages.extracted.componentsSettingsSettingsShell.settings}
       />
 
       {feedback ? <SettingsFeedback feedback={feedback} /> : null}
@@ -585,14 +590,14 @@ export function SettingsShell({
       <section data-animate="enter" data-animate-delay="1">
         <div className="space-y-5">
           <div className="panel space-y-5 p-6 sm:p-8">
-            <SectionHeading title="Profile" />
+            <SectionHeading title={localizedMessages.extracted.componentsSettingsSettingsShell.profile} />
 
             <form className="space-y-5" onSubmit={handleProfileSubmit}>
               <div className="grid gap-4 sm:grid-cols-2">
                 <FieldShell
                   disabled={isBusy}
                   error={profileErrors.fullName}
-                  label="Full name"
+                  label={localizedMessages.extracted.componentsSettingsSettingsShell.fullName}
                   name="fullName"
                   onChange={handleProfileChange("fullName")}
                   readOnly={false}
@@ -601,7 +606,7 @@ export function SettingsShell({
                 <FieldShell
                   disabled={isBusy}
                   error={profileErrors.email}
-                  label="Email"
+                  label={localizedMessages.extracted.componentsSettingsSettingsShell.email}
                   name="email"
                   onChange={handleProfileChange("email")}
                   readOnly={false}
@@ -609,31 +614,28 @@ export function SettingsShell({
                   value={profileValues.email}
                 />
               </div>
-              <p className="text-sm leading-6 text-(--secondary)">
-                Email changes are verified through your current inbox first,
-                then the new inbox.
-              </p>
+              <p className="text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsSettingsShell.emailChangesAreVerifiedThroughYour}</p>
 
               <ShellButton
                 className="w-fit"
                 loading={pendingAction === "profile"}
                 type="submit"
               >
-                {pendingAction === "profile" ? "Saving..." : "Save changes"}
+                {pendingAction === "profile" ? residualMessages.residualUi.src_components_settings_settings_shell.m536176696e672e2e2e : residualMessages.residualUi.src_components_settings_settings_shell.m53617665206368616e676573}
               </ShellButton>
             </form>
           </div>
 
           <div className="panel p-6 sm:p-8">
             <div className="space-y-5">
-              <SectionHeading title="Password" />
+              <SectionHeading title={localizedMessages.extracted.componentsSettingsSettingsShell.password} />
 
               <form className="space-y-5" onSubmit={handlePasswordSubmit}>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <FieldShell
                     disabled={isBusy}
                     error={passwordErrors.currentPassword}
-                    label="Current password"
+                    label={localizedMessages.extracted.componentsSettingsSettingsShell.currentPassword}
                     name="currentPassword"
                     onChange={handlePasswordChange("currentPassword")}
                     placeholder="••••••••••"
@@ -644,8 +646,8 @@ export function SettingsShell({
                   <FieldShell
                     disabled={isBusy}
                     error={passwordErrors.newPassword}
-                    helper="Must be at least 15 characters"
-                    label="New password"
+                    helper={residualMessages.residualUi.src_components_settings_settings_shell.m4d757374206265206174206c656173742031352063686172616374657273}
+                    label={localizedMessages.extracted.componentsSettingsSettingsShell.newPassword}
                     name="newPassword"
                     onChange={handlePasswordChange("newPassword")}
                     placeholder="•••••••••••••••"
@@ -662,8 +664,8 @@ export function SettingsShell({
                     type="submit"
                   >
                     {pendingAction === "password"
-                      ? "Updating..."
-                      : "Update password"}
+                      ? residualMessages.residualUi.src_components_settings_settings_shell.m5570646174696e672e2e2e
+                      : residualMessages.residualUi.src_components_settings_settings_shell.m5570646174652070617373776f7264}
                   </ShellButton>
                   <ShellButton
                     disabled={isBusy}
@@ -672,8 +674,8 @@ export function SettingsShell({
                     variant="secondary"
                   >
                     {pendingAction === "reset"
-                      ? "Sending..."
-                      : "Email me a reset link"}
+                      ? residualMessages.residualUi.src_components_settings_settings_shell.m53656e64696e672e2e2e
+                      : residualMessages.residualUi.src_components_settings_settings_shell.m456d61696c206d652061207265736574206c696e6b}
                   </ShellButton>
                 </div>
               </form>
@@ -691,7 +693,7 @@ export function SettingsShell({
 
           <div className="panel p-6 sm:p-8">
             <div className="space-y-5">
-              <SectionHeading title="Danger zone" />
+              <SectionHeading title={localizedMessages.extracted.componentsSettingsSettingsShell.dangerZone} />
               <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
                 {closureCopy}
               </p>
@@ -705,9 +707,7 @@ export function SettingsShell({
                   disabled={isBusy}
                   onClick={openClosureDialog}
                   variant="secondary"
-                >
-                  Request account closure
-                </ShellButton>
+                >{localizedMessages.extracted.componentsSettingsSettingsShell.requestAccountClosure}</ShellButton>
               )}
             </div>
           </div>
@@ -792,7 +792,7 @@ function AccountClosureDialog({
       <DialogContent className="max-w-lg sm:p-8" showCloseButton={false}>
         <div className="space-y-5">
           <DialogHeader className="space-y-3">
-            <DialogTitle>Request account closure?</DialogTitle>
+            <DialogTitle>{localizedMessages.extracted.componentsSettingsSettingsShell.requestAccountClosure1}</DialogTitle>
             <DialogDescription className="text-sm leading-6 text-(--secondary)">
               {closureCopy}
             </DialogDescription>
@@ -803,10 +803,10 @@ function AccountClosureDialog({
               className="text-[0.8125rem] font-semibold text-(--secondary)"
               htmlFor="close-account-confirmation"
             >
-              Type &quot;close my account&quot; to confirm:
+              {residualMessages.residualUi.src_components_settings_settings_shell.m547970652022636c6f7365206d79206163636f756e742220746f20636f6e6669726d3a}
             </FieldLabel>
             <Input
-              aria-label='Type "close my account" to confirm:'
+              aria-label={residualMessages.residualUi.src_components_settings_settings_shell.m547970652022636c6f7365206d79206163636f756e742220746f20636f6e6669726d3a}
               disabled={isSubmitting}
               id="close-account-confirmation"
               onChange={(event) => onChange(event.target.value)}
@@ -820,16 +820,14 @@ function AccountClosureDialog({
               disabled={isSubmitting}
               onClick={onCancel}
               variant="secondary"
-            >
-              Cancel
-            </ShellButton>
+            >{localizedMessages.extracted.componentsSettingsSettingsShell.cancel}</ShellButton>
             <ShellButton
               disabled={!isReady}
               loading={isSubmitting}
               onClick={onConfirm}
               variant="danger"
             >
-              {isSubmitting ? "Requesting..." : "Request closure"}
+              {isSubmitting ? residualMessages.residualUi.src_components_settings_settings_shell.m52657175657374696e672e2e2e : residualMessages.residualUi.src_components_settings_settings_shell.m5265717565737420636c6f73757265}
             </ShellButton>
           </div>
         </div>

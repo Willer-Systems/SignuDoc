@@ -1,5 +1,8 @@
 "use client";
 
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
+
 import Link from "next/link";
 
 import { useBranding } from "@/components/layout/branding-provider";
@@ -81,7 +84,7 @@ export function PublicLegalFooter({
 
           {links.length > 0 ? (
             <nav
-              aria-label="Footer"
+              aria-label={localizedMessages.extracted.componentsLayoutPublicLegalLinks.footer}
               className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
             >
               {links.map((link) =>
@@ -114,8 +117,7 @@ export function PublicLegalFooter({
               href={SIGNUDOC_URL}
               rel="noreferrer"
               target="_blank"
-            >
-              Powered by {SIGNUDOC_NAME}
+            >{localizedMessages.extracted.componentsLayoutPublicLegalLinks.poweredBy}{SIGNUDOC_NAME}
             </a>
           )}
         </div>

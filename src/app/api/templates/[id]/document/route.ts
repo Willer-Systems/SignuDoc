@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireVerifiedSenderSession } from "@/lib/auth/route-session";
@@ -64,7 +65,7 @@ export async function GET(
     });
 
     return NextResponse.json(
-      { error: "Unable to open this template's document." },
+      { error: localizedMessages.extracted.appApiTemplatesIdDocumentRoute.unableToOpenThisTemplateS },
       { status: 500 },
     );
   }

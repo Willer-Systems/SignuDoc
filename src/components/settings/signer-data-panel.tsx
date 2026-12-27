@@ -1,4 +1,9 @@
 "use client";
+import { messages as residualMessages } from "@/lib/i18n";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useState } from "react";
 
@@ -75,20 +80,12 @@ export function SignerDataPanel() {
   return (
     <div className="space-y-5 border-t border-(--border) pt-8">
       <div className="space-y-2">
-        <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-          Signer data requests
-        </h3>
-        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-          When a signer asks what you hold about them, download it here. When
-          they ask for it to be erased, you can delete every finished envelope
-          they signed, with its files, audit trail and stored webhook
-          deliveries. Signed records are often ones you must keep, so erase only
-          when no law or open dispute requires them.
-        </p>
+        <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">{localizedMessages.extracted.componentsSettingsSignerDataPanel.signerDataRequests}</h3>
+        <p className="max-w-2xl text-sm leading-6 text-(--secondary)">{localizedMessages.extracted.componentsSettingsSignerDataPanel.whenASignerAsksWhatYou}</p>
       </div>
       <div className="grid max-w-xl gap-4">
         <FieldShell
-          label="Signer's email"
+          label={localizedMessages.extracted.componentsSettingsSignerDataPanel.signerSEmail}
           name="signer-data-email"
           onChange={(event) => setEmail(event.target.value)}
           placeholder="jane@company.com"
@@ -103,12 +100,10 @@ export function SignerDataPanel() {
           }`}
           download
           href={exportHref}
-        >
-          Download their data (JSON)
-        </a>
+        >{localizedMessages.extracted.componentsSettingsSignerDataPanel.downloadTheirDataJson}</a>
         <FieldShell
-          helper="Type the email again to confirm erasure. This cannot be undone."
-          label="Confirm erasure"
+          helper={residualMessages.residualUi.src_components_settings_signer_data_panel.m547970652074686520656d61696c20616761696e20746f20636f6e6669726d20657261737572652e20546869732063616e6e6f7420626520756e646f6e652e}
+          label={localizedMessages.extracted.componentsSettingsSignerDataPanel.confirmErasure}
           name="signer-data-confirm"
           onChange={(event) => setConfirmation(event.target.value)}
           readOnly={false}
@@ -123,9 +118,7 @@ export function SignerDataPanel() {
           loading={isErasing}
           onClick={erase}
           variant="secondary"
-        >
-          Erase this signer&apos;s records
-        </ShellButton>
+        >{localizedMessages.extracted.componentsSettingsSignerDataPanel.eraseThisSignerSRecords}</ShellButton>
         {message ? (
           <p
             className={`notice ${

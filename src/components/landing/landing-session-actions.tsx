@@ -1,4 +1,9 @@
 "use client";
+import { messages as coverageMessages } from "../../lib/i18n/index.ts";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import Link from "next/link";
 
@@ -33,7 +38,7 @@ export function LandingSessionPrimaryAction({
       href={authenticated ? "/dashboard" : "/signup"}
       prefetch
     >
-      {authenticated ? "Go to dashboard" : "Start free"}
+      {authenticated ? coverageMessages.coverageUi.src_components_landing_landing_session_actions.m476f20746f2064617368626f617264 : coverageMessages.coverageUi.src_components_landing_landing_session_actions.m53746172742066726565}
     </Link>
   );
 }
@@ -58,8 +63,6 @@ export function LandingSessionLoginAction({
       )}
       href="/login"
       prefetch
-    >
-      Log in
-    </Link>
+    >{localizedMessages.extracted.componentsLandingLandingSessionActions.logIn}</Link>
   );
 }

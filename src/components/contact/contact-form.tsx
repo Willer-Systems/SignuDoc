@@ -1,4 +1,9 @@
 "use client";
+import { messages as coverageMessages } from "../../lib/i18n/index.ts";
+
+
+import { messages as localizedMessages } from "../../lib/i18n/index.ts";
+
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 
@@ -167,7 +172,7 @@ export function ContactForm() {
           aria-hidden="true"
           className="pointer-events-none absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
         >
-          <label htmlFor="company">Company</label>
+          <label htmlFor="company">{localizedMessages.extracted.componentsContactContactForm.company}</label>
           <input
             autoComplete="off"
             id="company"
@@ -191,10 +196,10 @@ export function ContactForm() {
             autoComplete="name"
             disabled={isSubmitting}
             error={errors.name}
-            label="Name"
+            label={localizedMessages.extracted.componentsContactContactForm.name}
             name="contact-name"
             onChange={handleChange("name")}
-            placeholder="Your name"
+            placeholder={localizedMessages.extracted.componentsContactContactForm.yourName}
             readOnly={false}
             value={values.name}
           />
@@ -202,7 +207,7 @@ export function ContactForm() {
             autoComplete="email"
             disabled={isSubmitting}
             error={errors.email}
-            label="Email"
+            label={localizedMessages.extracted.componentsContactContactForm.email}
             name="contact-email"
             onChange={handleChange("email")}
             placeholder="you@example.com"
@@ -216,9 +221,7 @@ export function ContactForm() {
           <FieldLabel
             className="text-[0.8125rem] font-semibold text-(--secondary)"
             htmlFor="contact-message"
-          >
-            Message
-          </FieldLabel>
+          >{localizedMessages.extracted.componentsContactContactForm.message}</FieldLabel>
           <Textarea
             aria-describedby="contact-message-description"
             aria-invalid={errors.message ? true : undefined}
@@ -227,7 +230,7 @@ export function ContactForm() {
             id="contact-message"
             name="contact-message"
             onChange={handleChange("message")}
-            placeholder="Tell us what you need, and include any account email, sender name, document title, or link that helps us identify the request."
+            placeholder={localizedMessages.extracted.componentsContactContactForm.tellUsWhatYouNeedAnd}
             value={values.message}
           />
           {errors.message ? (
@@ -242,7 +245,7 @@ export function ContactForm() {
 
         <div className="flex pt-1 sm:justify-end">
           <ShellButton loading={isSubmitting} type="submit">
-            {isSubmitting ? "Sending..." : "Send message"}
+            {isSubmitting ? "Sending..." : coverageMessages.coverageUi.src_components_contact_contact_form.m53656e64206d657373616765}
           </ShellButton>
         </div>
       </form>

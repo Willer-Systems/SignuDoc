@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireAdminSession } from "@/lib/auth/admin";
@@ -35,7 +36,7 @@ async function authorize(request: Request) {
   // The hosted service runs under its own name and mark.
   if (isHostedMode()) {
     return NextResponse.json(
-      { error: "This site does not use its own logo." },
+      { error: localizedMessages.extracted.appApiAdminLogoRoute.thisSiteDoesNotUseIts },
       { headers: privateNoStore, status: 409 },
     );
   }
@@ -108,7 +109,7 @@ export async function PUT(request: Request) {
     });
 
     return NextResponse.json(
-      { error: "The logo could not be saved." },
+      { error: localizedMessages.extracted.appApiAdminLogoRoute.theLogoCouldNotBeSaved },
       { headers: privateNoStore, status: 500 },
     );
   }
@@ -141,7 +142,7 @@ export async function DELETE(request: Request) {
     });
 
     return NextResponse.json(
-      { error: "The logo could not be removed." },
+      { error: localizedMessages.extracted.appApiAdminLogoRoute.theLogoCouldNotBeRemoved },
       { headers: privateNoStore, status: 500 },
     );
   }

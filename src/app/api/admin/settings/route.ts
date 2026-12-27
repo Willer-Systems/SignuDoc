@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { requireAdminSession } from "@/lib/auth/admin";
@@ -112,7 +113,7 @@ export async function PUT(request: Request) {
     });
 
     return NextResponse.json(
-      { error: "The settings could not be saved." },
+      { error: localizedMessages.extracted.appApiAdminSettingsRoute.theSettingsCouldNotBeSaved },
       { status: 500 },
     );
   }

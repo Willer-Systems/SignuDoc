@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import { getDb } from "@/lib/db/connection";
@@ -89,7 +90,7 @@ export async function GET(request: Request, context: SigningRouteContext) {
 
     return NextResponse.json(
       {
-        error: "Unable to load this signing link.",
+        error: localizedMessages.extracted.appApiSigningTokenRoute.unableToLoadThisSigningLink,
       },
       {
         headers: {

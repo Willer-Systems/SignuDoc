@@ -1,3 +1,5 @@
+import { messages } from "../i18n/index.ts";
+
 import { APIError, betterAuth } from "better-auth";
 import { createAuthMiddleware } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
@@ -331,7 +333,7 @@ export function createAppAuth({
       ? [
           haveIBeenPwned({
             customPasswordCompromisedMessage:
-              "This password has appeared in a breach. Choose a different password.",
+              messages.auth.serverSecurity.compromisedPassword,
           }),
         ]
       : []),
@@ -478,7 +480,7 @@ export function createAppAuth({
         ) {
           throw new APIError("FORBIDDEN", {
             code: "PASSWORD_SIGN_IN_OFF",
-            message: `Password sign-in is turned off here. Continue with ${sso.name} instead.`,
+            message: messages.auth.serverSecurity.passwordSignInOff(sso.name),
           });
         }
 

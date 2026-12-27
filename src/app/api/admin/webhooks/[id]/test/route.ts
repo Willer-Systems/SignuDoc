@@ -1,3 +1,4 @@
+import { messages as localizedMessages } from "../../../../../../lib/i18n/index.ts";
 import { NextResponse } from "next/server";
 
 import {
@@ -31,14 +32,14 @@ export function POST(request: Request, context: RouteContext) {
 
     if (!endpoint) {
       return NextResponse.json(
-        { error: "That endpoint does not exist." },
+        { error: localizedMessages.extracted.appApiAdminWebhooksIdTestRoute.thatEndpointDoesNotExist },
         { headers: noStore, status: 404 },
       );
     }
 
     if (!endpoint.enabled) {
       return NextResponse.json(
-        { error: "Turn the endpoint on first." },
+        { error: localizedMessages.extracted.appApiAdminWebhooksIdTestRoute.turnTheEndpointOnFirst },
         { headers: noStore, status: 409 },
       );
     }
