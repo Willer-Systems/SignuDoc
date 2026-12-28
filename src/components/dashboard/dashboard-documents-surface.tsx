@@ -25,9 +25,9 @@ export type DashboardView = "all" | "mine" | "team";
 const dashboardViews: readonly DashboardView[] = ["mine", "team", "all"];
 
 const viewLabels: Record<DashboardView, string> = {
-  all: "Everyone's",
-  mine: "Mine",
-  team: "My team",
+  all: localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.everyones,
+  mine: localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.mine,
+  team: localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.myTeam,
 };
 
 /** The view named in the address, or one's own envelopes. */
@@ -72,7 +72,7 @@ export const dashboardStatusFilterMap: Record<
 };
 
 const documentsDescription =
-  "Track drafts, sent envelopes, and completed agreements in one place.";
+  localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.documentsDescription;
 
 const statusLabelMap: Record<EnvelopeStatus, string> = {
   completed: "Completed",
@@ -164,7 +164,7 @@ export function DashboardDocumentsHeader({
             ? coverageMessages.coverageUi.src_components_dashboard_dashboard_documents_surface.m416c6c20656e76656c6f706573
             : view === "team"
               ? coverageMessages.coverageUi.src_components_dashboard_dashboard_documents_surface.m5465616d20656e76656c6f706573
-              : "Documents"
+              : localizedMessages.extracted.componentsDashboardDashboardDocumentsSurface.documents
         }
       />
       {view && interactive && views.length > 1 ? (

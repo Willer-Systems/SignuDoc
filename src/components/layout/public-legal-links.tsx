@@ -48,7 +48,7 @@ export function PublicLegalFooter({
               {
                 external: true,
                 href: branding.termsUrl,
-                label: labelVariant === "long" ? "Terms of Service" : "Terms",
+                label: labelVariant === "long" ? "Terms of Service" : localizedMessages.extracted.componentsLayoutPublicLegalLinks.terms,
               },
             ]
           : []),
@@ -58,12 +58,12 @@ export function PublicLegalFooter({
           ? {
               external: true,
               href: branding.privacyUrl,
-              label: labelVariant === "long" ? "Privacy Policy" : "Privacy",
+              label: labelVariant === "long" ? "Privacy Policy" : localizedMessages.extracted.componentsLayoutPublicLegalLinks.privacy,
             }
           : {
               external: false,
               href: "/signer-privacy",
-              label: labelVariant === "long" ? "Privacy notice" : "Privacy",
+              label: labelVariant === "long" ? "Privacy notice" : localizedMessages.extracted.componentsLayoutPublicLegalLinks.privacy,
             },
       ];
 

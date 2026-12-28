@@ -715,6 +715,11 @@ export const ptBR = {
       "tellUsWhatYouNeedAnd": "Conte o que precisa e inclua o e-mail da conta, nome do remetente, título do documento ou link que ajude a identificar a solicitação."
     },
     "componentsDashboardDashboardDocumentsSurface": {
+      "everyones": "De todos",
+      "mine": "Meus",
+      "myTeam": "Minha equipe",
+      "documents": "Documentos",
+      "documentsDescription": "Acompanhe rascunhos, envelopes enviados e documentos concluídos em um só lugar.",
       "newEnvelope": "Novo envelope",
       "whoseEnvelopes": "Envelopes de quem",
       "filterDocuments": "Filtrar documentos",
@@ -999,6 +1004,9 @@ export const ptBR = {
       "finishEmailSetup": "Concluir configuração de e-mail"
     },
     "componentsLayoutNavItems": {
+      "documents": "Documentos",
+      "templates": "Modelos",
+      "settings": "Configurações",
       "newEnvelope": "Novo envelope"
     },
     "componentsLayoutPublicDocumentShell": {
@@ -1006,6 +1014,8 @@ export const ptBR = {
     },
     "componentsLayoutPublicLegalLinks": {
       "footer": "Rodapé",
+      "terms": "Termos",
+      "privacy": "Privacidade",
       "poweredBy": "Tecnologia de "
     },
     "componentsLayoutPublicSessionMenu": {

@@ -715,6 +715,11 @@ export const en = {
       "tellUsWhatYouNeedAnd": "Tell us what you need, and include any account email, sender name, document title, or link that helps us identify the request."
     },
     "componentsDashboardDashboardDocumentsSurface": {
+      "everyones": "Everyone's",
+      "mine": "Mine",
+      "myTeam": "My team",
+      "documents": "Documents",
+      "documentsDescription": "Track drafts, sent envelopes, and completed agreements in one place.",
       "newEnvelope": "New envelope",
       "whoseEnvelopes": "Whose envelopes",
       "filterDocuments": "Filter documents",
@@ -999,6 +1004,9 @@ export const en = {
       "finishEmailSetup": "Finish email setup"
     },
     "componentsLayoutNavItems": {
+      "documents": "Documents",
+      "templates": "Templates",
+      "settings": "Settings",
       "newEnvelope": "New envelope"
     },
     "componentsLayoutPublicDocumentShell": {
@@ -1006,6 +1014,8 @@ export const en = {
     },
     "componentsLayoutPublicLegalLinks": {
       "footer": "Footer",
+      "terms": "Terms",
+      "privacy": "Privacy",
       "poweredBy": "Powered by "
     },
     "componentsLayoutPublicSessionMenu": {
