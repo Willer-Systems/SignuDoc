@@ -1,5 +1,8 @@
 import { messages as localizedMessages } from "../i18n/index.ts";
-import { SIGNUDOC_NAME, type Branding } from "../branding.ts";
+import type { Branding } from "../branding.ts";
+import { PERMITTED_USE_PATH } from "../permitted-uses.ts";
+
+const EMAIL_PRODUCT_NAME = "e-SignDoc PRO";
 import { getEnv, type EnvSource } from "../utils/env.ts";
 import { escapeHtml } from "../utils/html.ts";
 import { requireConfigValue } from "./service-config.ts";
@@ -24,7 +27,7 @@ function buildFooterLinks(branding: Branding, env: EnvSource): FooterLink[] {
     branding.privacyUrl || branding.hosted
       ? [localizedMessages.extracted.libServicesEmailLegalFooter.privacyPolicy, branding.privacyUrl]
       : [localizedMessages.extracted.libServicesEmailLegalFooter.privacyNotice, getEnv(env).appUrl ? "/signer-privacy" : null],
-    ["Contact", branding.contactUrl],
+    [localizedMessages.extracted.libServicesEmailLegalFooter.contact, branding.contactUrl],
   ];
   const links = candidates.filter((candidate): candidate is [string, string] =>
     Boolean(candidate[1]),
@@ -87,19 +90,36 @@ export function withUserEmailLegalFooter(
   }
 
   if (!branding.hosted) {
+    const copy = localizedMessages.extracted.libServicesEmailLegalFooter;
+
     if (branding.supportAddress) {
-      textLines.push("", `Questions? Contact ${branding.supportAddress}.`);
+      textLines.push("", `${copy.supportPrefix}${branding.supportAddress}.`);
       htmlLines.push(
-        `Questions? Contact <a href="mailto:${escapeHtml(branding.supportAddress)}">${escapeHtml(branding.supportAddress)}</a>.`,
+        `${escapeHtml(copy.supportPrefix)}<a href="mailto:${escapeHtml(branding.supportAddress)}">${escapeHtml(branding.supportAddress)}</a>.`,
       );
     }
 
-    const sentBy = branding.organizationName
-      ? `Sent by ${branding.organizationName} using ${SIGNUDOC_NAME}.`
-      : `Sent using ${SIGNUDOC_NAME}.`;
+    const prefix = branding.organizationName
+      ? `${copy.sentByPrefix}${branding.organizationName}${copy.usingProduct}`
+      : copy.sentUsing;
 
-    textLines.push("", sentBy);
-    htmlLines.push(escapeHtml(sentBy));
+    const appUrl = getEnv(env).appUrl;
+    const productUrl = appUrl
+      ? new URL(PERMITTED_USE_PATH, appUrl).toString()
+      : null;
+
+    textLines.push("", `${prefix}${EMAIL_PRODUCT_NAME}.`);
+
+    if (productUrl) {
+      textLines.push(productUrl);
+    }
+
+    const productLabel = `<strong>${escapeHtml(EMAIL_PRODUCT_NAME)}</strong>`;
+    const productHtml = productUrl
+      ? `<a href="${escapeHtml(productUrl)}">${productLabel}</a>`
+      : productLabel;
+
+    htmlLines.push(`${escapeHtml(prefix)}${productHtml}.`);
   }
 
   if (htmlLines.length === 0) {

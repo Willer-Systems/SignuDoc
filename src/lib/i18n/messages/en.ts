@@ -427,7 +427,7 @@ export const en = {
       "unableToDeleteThisDraftEnvelope": "Unable to delete this draft envelope."
     },
     "appApiEnvelopesIdSendRoute": {
-      "confirmThatThisEnvelopeIsAn": "Confirm that this envelope is an ordinary business agreement before sending.",
+      "confirmThatThisEnvelopeIsAn": "Confirm that this envelope complies with the e-SignDoc PRO permitted-use policy before sending.",
       "chooseADeadlineBetween1And": "Choose a deadline between 1 and 365 days from now, reminders between 1 and 30 days apart, and a signature type this install offers.",
       "unableToSendThisEnvelope": "Unable to send this envelope."
     },
@@ -888,8 +888,8 @@ export const en = {
       "days1": " days.",
       "signatureType2": "Signature type: ",
       "itCannotBeChangedOnceThe": ". It cannot be changed once the envelope is sent.",
-      "bySendingYouConfirmThisDocument": "By sending, you confirm this document is an ordinary business agreement and not a will, court order, legally required consumer disclosure, or other",
-      "documentThatCannotBeSignedElectronically": "document that cannot be signed electronically",
+      "bySendingYouConfirmThisDocument": "By sending, you confirm this document is permitted under the",
+      "documentThatCannotBeSignedElectronically": "e-SignDoc PRO permitted-use policy",
       "cancel": "Cancel"
     },
     "componentsEnvelopesSignersShell": {
@@ -1077,6 +1077,11 @@ export const en = {
       "sitesAllowedToEmbedSigning": "Sites allowed to embed signing"
     },
     "componentsSettingsOrganizationSettings": {
+      "testEmailSent": "Test email sent to {recipient}. Check that inbox.",
+      "smtpCheckDelivery": "Check that email gets through",
+      "smtpDeliveryDescription": "Emails are sent from {senderAddress} through the SMTP server {host}. The server decides which senders it accepts, so the domain must be verified there.",
+      "smtpTestPending": "No test email has got through this server with this sender and login yet. Send yourself one. If it arrives, email is working.",
+      "smtpTestSucceeded": "A test email from this sender got through this server.",
       "signersAgreeBeforeTheDocumentOpens": "Signers agree before the document opens. Choose this if you send consumers anything a law says they must get in writing, such as loan or insurance notices.",
       "beforeTheySeeTheDocument": "Before they see the document",
       "signersOpenTheDocumentStraightAway": "Signers open the document straight away and agree in the Finish dialog, just before they sign. Approvers, Part 11 envelopes and certificate signatures still agree first.",
@@ -1456,8 +1461,8 @@ export const en = {
       "sendTheseEnvelopes": "Send these envelopes?",
       "willBeSentAs": "\" will be sent as ",
       "eachEnvelopeIsSentOnIts": ". Each envelope is sent on its own, so one failure does not take the others with it.",
-      "bySendingYouConfirmTheseDocuments": "By sending, you confirm these documents are ordinary business agreements and not a will, court order, legally required consumer disclosure, or other",
-      "documentThatCannotBeSignedElectronically": "document that cannot be signed electronically"
+      "bySendingYouConfirmTheseDocuments": "By sending, you confirm all these documents are permitted under the",
+      "documentThatCannotBeSignedElectronically": "e-SignDoc PRO permitted-use policy"
     },
     "componentsTemplatesSaveTemplateDialog": {
       "saveAsATemplate": "Save as a template",
@@ -1556,7 +1561,18 @@ export const en = {
       "toUtc": "To (UTC)",
       "hashChainCheckWholeTrail": "Hash chain check (whole trail)"
     },
+    "libEmailTest": {
+      "subject": "Test email from {productName}",
+      "greeting": "Hi {name},",
+      "body": "This is a test message from {productName}. If you are reading it, email is working.",
+      "failure": "The test email could not be sent.",
+    },
     "libServicesEmailLegalFooter": {
+      "contact": "Contact",
+      "supportPrefix": "Questions? Contact ",
+      "sentByPrefix": "Sent by ",
+      "usingProduct": " using ",
+      "sentUsing": "Sent using ",
       "termsOfService": "Terms of Service",
       "privacyPolicy": "Privacy Policy",
       "privacyNotice": "Privacy notice"

@@ -328,7 +328,7 @@ export function buildOpenApiDocument(
             permittedUseConfirmed: {
               const: true,
               description:
-                "Confirms the envelope is an ordinary business agreement, as the web app's send button does.",
+                "Confirms the envelope complies with the permitted-use policy, as the web app's send button does.",
             },
             reminderIntervalDays: {
               description: "Days between reminders, or null for none.",

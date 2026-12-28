@@ -184,10 +184,8 @@ Things to know:
   draft's fields, so add the missing ones in the web app, or delete the draft
   and create it again.
 - **Sending** needs `"permittedUseConfirmed": true`: your app confirms, as the
-  web app's send button asks a person to, that the envelope is an ordinary
-  business agreement and not one of the kinds of document that the law does
-  not let be signed electronically (see `/electronic-signatures` on your
-  install). `expiresInDays` (1 to 365) and `reminderIntervalDays` (1 to 30)
+  web app's send button asks a person to, that the envelope complies with the permitted-use policy (see
+  `/e-signdoc-pro` on your install). `expiresInDays` (1 to 365) and `reminderIntervalDays` (1 to 30)
   are as in the web app, and `signatureLevel` is `advanced` or `qualified` on
   installs with a signing provider. `"delivery": "embedded"` sends no
   emails and has your app show the signing page instead (see

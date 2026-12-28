@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
+
 import { LoginShell } from "@/components/auth/login-shell";
 import { redirectIfSignedIn } from "@/lib/auth/server";
 import { readPasswordSignInPolicy, readSsoConfig } from "@/lib/auth/sso";
+
+export const metadata: Metadata = {
+  title: "e-SignDoc PRO",
+};
 
 type LoginPageProps = {
   searchParams?: Promise<{

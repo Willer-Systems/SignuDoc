@@ -800,7 +800,7 @@ export async function bulkSendFromTemplate(
 
   if (parsedInput.confirm && parsedInput.permittedUseConfirmed !== true) {
     throw new BulkSendError(
-      "Confirm that these envelopes are ordinary business agreements before sending.",
+      "Confirm that these envelopes comply with the permitted-use policy before sending.",
       400,
     );
   }

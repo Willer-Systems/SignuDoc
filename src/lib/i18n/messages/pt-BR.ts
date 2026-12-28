@@ -427,7 +427,7 @@ export const ptBR = {
       "unableToDeleteThisDraftEnvelope": "Não foi possível excluir este envelope em rascunho."
     },
     "appApiEnvelopesIdSendRoute": {
-      "confirmThatThisEnvelopeIsAn": "Antes de enviar, confirme que este envelope contém um acordo comercial comum.",
+      "confirmThatThisEnvelopeIsAn": "Antes de enviar, confirme que este envelope está de acordo com a política de utilização do e-SignDoc PRO.",
       "chooseADeadlineBetween1And": "Escolha um prazo de 1 a 365 dias a partir de agora, um intervalo de 1 a 30 dias entre lembretes e um tipo de assinatura disponível nesta instalação.",
       "unableToSendThisEnvelope": "Não foi possível enviar este envelope."
     },
@@ -888,8 +888,8 @@ export const ptBR = {
       "days1": " dias.",
       "signatureType2": "Tipo de assinatura: ",
       "itCannotBeChangedOnceThe": ". Após o envio do envelope, não será possível alterar o tipo.",
-      "bySendingYouConfirmThisDocument": "Ao enviar, você confirma que este documento é um acordo comercial comum e não um testamento, ordem judicial, divulgação obrigatória ao consumidor ou outro",
-      "documentThatCannotBeSignedElectronically": "documento que não pode ser assinado eletronicamente",
+      "bySendingYouConfirmThisDocument": "Ao enviar, você confirma que este documento está de acordo com a",
+      "documentThatCannotBeSignedElectronically": "política de utilização do e-SignDoc PRO",
       "cancel": "Cancelar"
     },
     "componentsEnvelopesSignersShell": {
@@ -1016,7 +1016,7 @@ export const ptBR = {
       "footer": "Rodapé",
       "terms": "Termos",
       "privacy": "Privacidade",
-      "poweredBy": "Tecnologia de "
+      "poweredBy": "Tecnologia "
     },
     "componentsLayoutPublicSessionMenu": {
       "openAccountMenu": "Abrir menu da conta",
@@ -1077,6 +1077,11 @@ export const ptBR = {
       "sitesAllowedToEmbedSigning": "Sites autorizados a incorporar a assinatura"
     },
     "componentsSettingsOrganizationSettings": {
+      "testEmailSent": "E-mail de teste enviado para {recipient}. Verifique sua caixa de entrada.",
+      "smtpCheckDelivery": "Verifique se os e-mails estão sendo entregues",
+      "smtpDeliveryDescription": "Os e-mails são enviados a partir de {senderAddress} por meio do servidor SMTP {host}. O servidor determina quais remetentes são aceitos; portanto, o domínio precisa ser verificado nele.",
+      "smtpTestPending": "Ainda não foi possível entregar nenhum e-mail de teste através deste servidor com este remetente e login. Tente enviar um e-mail para si mesmo. Se ele chegar, significa que o sistema de e-mail está funcionando.",
+      "smtpTestSucceeded": "Um e-mail de teste deste remetente foi enviado com sucesso por meio deste servidor.",
       "signersAgreeBeforeTheDocumentOpens": "Os signatários dão o aceite antes de abrir o documento. Escolha esta opção se enviar a consumidores informações que a lei exige por escrito, como avisos sobre empréstimos ou seguros.",
       "beforeTheySeeTheDocument": "Antes de visualizar o documento",
       "signersOpenTheDocumentStraightAway": "Os signatários abrem o documento imediatamente e dão o aceite na janela de conclusão, logo antes de assinar. O aceite prévio continua obrigatório para aprovadores, envelopes Part 11 e assinaturas com certificado.",
@@ -1456,8 +1461,8 @@ export const ptBR = {
       "sendTheseEnvelopes": "Enviar estes envelopes?",
       "willBeSentAs": "\" será enviado como ",
       "eachEnvelopeIsSentOnIts": ". Os envelopes são enviados individualmente. Uma falha não afeta os demais.",
-      "bySendingYouConfirmTheseDocuments": "Ao enviar, você confirma que estes documentos são acordos comerciais comuns e que nenhum deles é testamento, ordem judicial, divulgação obrigatória ao consumidor ou outro",
-      "documentThatCannotBeSignedElectronically": "documento que não pode ser assinado eletronicamente"
+      "bySendingYouConfirmTheseDocuments": "Ao enviar, você confirma que todos estes documentos estão de acordo com a",
+      "documentThatCannotBeSignedElectronically": "política de utilização do e-SignDoc PRO"
     },
     "componentsTemplatesSaveTemplateDialog": {
       "saveAsATemplate": "Salvar como um modelo",
@@ -1556,7 +1561,18 @@ export const ptBR = {
       "toUtc": "Até (UTC)",
       "hashChainCheckWholeTrail": "Verificação da cadeia de hashes (trilha completa)"
     },
+    "libEmailTest": {
+      "subject": "E-mail de teste de {productName}",
+      "greeting": "Olá, {name},",
+      "body": "Esta é uma mensagem de teste de {productName}. Se você está lendo esta mensagem, significa que o sistema de e-mail está funcionando.",
+      "failure": "Não foi possível enviar o e-mail de teste.",
+    },
     "libServicesEmailLegalFooter": {
+      "contact": "Contato",
+      "supportPrefix": "Dúvidas? Entre em contato pelo e-mail ",
+      "sentByPrefix": "Enviado por ",
+      "usingProduct": " utilizando o ",
+      "sentUsing": "Enviado utilizando o ",
       "termsOfService": "Termos de Serviço",
       "privacyPolicy": "Política de Privacidade",
       "privacyNotice": "Aviso de privacidade"
@@ -1578,7 +1594,7 @@ export const ptBR = {
   },
   auth: {
     login: {
-      welcomeBack: "Que bom ter você de volta",
+      welcomeBack: "Que bom ter você de volta!",
       or: "ou",
       email: "E-mail",
       password: "Senha",

@@ -1,4 +1,5 @@
 import type { EmailStatus } from "./email-status.ts";
+import { messages as localizedMessages } from "./i18n/index.ts";
 import {
   extractEmailAddress,
   isResendTestSender,
@@ -39,14 +40,13 @@ export async function sendTestEmail({
   try {
     const branding = await getBranding(env);
     const { productName } = branding;
-    const textBody = [
-      `Hi ${name},`,
-      "",
-      `This is a test message from ${productName}. If you are reading it, email is working.`,
-    ].join("\n");
+    const copy = localizedMessages.extracted.libEmailTest;
+    const greeting = copy.greeting.replace("{name}", () => name);
+    const message = copy.body.replace("{productName}", () => productName);
+    const textBody = [greeting, "", message].join("\n");
     const htmlBody = [
-      `<p>Hi ${escapeHtml(name)},</p>`,
-      `<p>This is a test message from ${escapeHtml(productName)}. If you are reading it, email is working.</p>`,
+      `<p>${escapeHtml(greeting)}</p>`,
+      `<p>${escapeHtml(message)}</p>`,
     ].join("");
     const content = withUserEmailLegalFooter(
       { htmlBody, textBody },
@@ -61,7 +61,7 @@ export async function sendTestEmail({
 
     await (emailService ?? createEmailService({ env })).send({
       htmlBody: content.htmlBody,
-      subject: `Test email from ${productName}`,
+      subject: copy.subject.replace("{productName}", () => productName),
       template: "test_email",
       textBody: content.textBody,
       to,
@@ -89,7 +89,7 @@ export async function sendTestEmail({
       message:
         error instanceof Error && error.message
           ? error.message
-          : "The test email could not be sent.",
+          : localizedMessages.extracted.libEmailTest.failure,
       sent: false,
     };
   }

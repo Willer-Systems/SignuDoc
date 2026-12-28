@@ -6,7 +6,6 @@ import { messages as localizedMessages } from "../../lib/i18n/index.ts";
 import Link from "next/link";
 
 import { useBranding } from "@/components/layout/branding-provider";
-import { SIGNUDOC_NAME, SIGNUDOC_URL } from "@/lib/branding";
 import { PUBLIC_COPYRIGHT_YEAR, publicFooterLinks } from "@/lib/legal";
 import { cn } from "@/lib/cn";
 import { PERMITTED_USE_PATH } from "@/lib/permitted-uses";
@@ -71,7 +70,7 @@ export function PublicLegalFooter({
   links.push({
     external: false,
     href: PERMITTED_USE_PATH,
-    label: labelVariant === "long" ? "What this is for" : "E-signatures",
+    label: "e-SignDoc PRO",
   });
 
   return (
@@ -79,7 +78,7 @@ export function PublicLegalFooter({
       <div className={cn("page-width py-7", contentClassName)}>
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="text-[0.8125rem] text-(--tertiary)">
-            © {PUBLIC_COPYRIGHT_YEAR} {branding.productName}
+            © {PUBLIC_COPYRIGHT_YEAR}
           </p>
 
           {links.length > 0 ? (
@@ -114,10 +113,10 @@ export function PublicLegalFooter({
           {branding.hosted ? null : (
             <a
               className={resolvedLinkClassName}
-              href={SIGNUDOC_URL}
+              href="https://willer.systems/"
               rel="noreferrer"
               target="_blank"
-            >{localizedMessages.extracted.componentsLayoutPublicLegalLinks.poweredBy}{SIGNUDOC_NAME}
+            >{localizedMessages.extracted.componentsLayoutPublicLegalLinks.poweredBy}w · systems
             </a>
           )}
         </div>

@@ -101,6 +101,12 @@ test("a sender sends a PDF and a recipient signs it", async ({
     // Replies and questions go to the address given at setup.
     expect(testEmail.replyTo).toBe(supportEmail);
     expect(testEmail.text).toContain(`Questions? Contact ${supportEmail}.`);
+    expect(testEmail.text).toContain(
+      `Sent by ${ORGANIZATION_NAME} using e-SignDoc PRO.`,
+    );
+    expect(testEmail.text).toContain(
+      new URL("/e-signdoc-pro", baseURL).toString(),
+    );
 
     // The organization puts its own logo and color on the site. The logo
     // is saved the moment it is chosen, the color with the form.
@@ -194,6 +200,7 @@ test("a sender sends a PDF and a recipient signs it", async ({
     // hosted service's name, or link to pages only the hosted service has.
     for (const publicPath of [
       "/signer-privacy",
+      "/e-signdoc-pro",
       "/electronic-signatures",
       "/verify",
       "/download/not-a-real-link",
@@ -269,9 +276,9 @@ test("a sender sends a PDF and a recipient signs it", async ({
       to: senderEmail,
     });
 
-    // Emails carry the organization's name, not the product's.
+    // Emails identify the organization and the e-SignDoc PRO platform.
     expect(verificationEmail.text).toContain(
-      `Sent by ${ORGANIZATION_NAME} using SignuDoc.`,
+      `Sent by ${ORGANIZATION_NAME} using e-SignDoc PRO.`,
     );
 
     await page.goto(

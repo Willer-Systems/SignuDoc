@@ -699,10 +699,14 @@ function EmailSetupPanel() {
       }
 
       if (payload?.test) {
+        const recipient = payload.test.sent ? payload.test.to : "";
         setTestResult(
           payload.test.sent
             ? {
-                message: `Test email sent to ${payload.test.to}. Check that inbox.`,
+                message: localizedMessages.extracted.componentsSettingsOrganizationSettings.testEmailSent.replace(
+                  "{recipient}",
+                  () => recipient,
+                ),
                 tone: "success",
               }
             : { message: payload.test.message, tone: "error" },
@@ -1002,15 +1006,18 @@ function describeEmailStatus(status: EmailStatus): {
     case "smtp":
       return {
         lines: [
-          `Emails are sent from ${status.senderAddress} through the SMTP server ${status.host}. The server decides which senders it accepts, so the domain must be verified there.`,
+          localizedMessages.extracted.componentsSettingsOrganizationSettings.smtpDeliveryDescription.replace(
+            /\{(senderAddress|host)\}/g,
+            (_, key) => key === "senderAddress" ? status.senderAddress : status.host,
+          ),
           status.verified
-            ? "A test email from this sender got through this server."
-            : "No test email has got through this server with this sender and login yet. Send yourself one. If it arrives, email is working.",
+            ? localizedMessages.extracted.componentsSettingsOrganizationSettings.smtpTestSucceeded
+            : localizedMessages.extracted.componentsSettingsOrganizationSettings.smtpTestPending,
         ],
         ready: status.verified,
         title: status.verified
-          ? "Email is working"
-          : "Check that email gets through",
+          ? localizedMessages.extracted.componentsSettingsOrganizationSettings.emailIsWorking
+          : localizedMessages.extracted.componentsSettingsOrganizationSettings.smtpCheckDelivery,
       };
     case "ready":
       return {
